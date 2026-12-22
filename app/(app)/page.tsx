@@ -122,9 +122,6 @@ function Hero({ d }: { d: DashboardData }) {
               <span className="hero__unit">cm</span>
             </p>
             <Deltas s={w} k="waistCm" unit="cm" />
-            {w.current.reliability !== "fiavel" && (
-              <p className="hero__note">Mede a cintura todos os dias: com 4 medições em 7 dias a média fica fiável.</p>
-            )}
           </>
         ) : (
           <p className="hero__empty">Sem registos ainda. Regista a cintura de hoje para a média começar.</p>
@@ -173,15 +170,11 @@ function Ritual({ d }: { d: DashboardData }) {
           : `feito há ${since} ${since === 1 ? "dia" : "dias"}`,
     },
   ];
-  const pending = items.filter((i) => !i.done).length;
 
   return (
     <section className="ritual" aria-labelledby="ritual-title">
       <header className="section-head">
         <h2 id="ritual-title">Hoje</h2>
-        <p className="section-head__meta">
-          {pending === 0 ? "Tudo feito. Amanhã de manhã outra vez." : pending === 1 ? "Falta uma coisa." : `Faltam ${pending} coisas.`}
-        </p>
       </header>
       <div className="ritual__grid">
         <ol className="pills">
@@ -292,7 +285,6 @@ function Weekly({ d }: { d: DashboardData }) {
     <section className="weekly" aria-labelledby="weekly-title">
       <header className="section-head">
         <h2 id="weekly-title">Semana</h2>
-        <p className="section-head__meta">Braço, peito e ombros 1× por semana. A conclusão faz-se a 4 semanas.</p>
       </header>
       <div className="weekly__grid">
         <WeeklyStat
@@ -391,7 +383,6 @@ function Ratios({ d }: { d: DashboardData }) {
     <section aria-labelledby="ratios-title">
       <header className="section-head">
         <h2 id="ratios-title">Proporções</h2>
-        <p className="section-head__meta">Ombros a dividir pela cintura, e cintura a dividir pela altura (sempre com a média de 7 dias da cintura).</p>
       </header>
       <div className="ratios">
         <div className="ratio">

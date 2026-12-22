@@ -134,12 +134,6 @@ export function AssistantCard({
       )}
 
       <AtypicalToggle key={`${week.atypical}-${week.reason ?? ""}`} atypical={week.atypical} reason={week.reason} />
-
-      <p className="assistant__note">
-        Só sugiro cortes se a média da cintura subir ≥ 0,5 cm e a do peso ≥ 0,2 kg, ou se a cintura subir duas
-        semanas seguidas. Erro de medição: diferenças abaixo de 0,5 cm (valor isolado) ou 0,3 cm (média de 7 dias)
-        contam como iguais.
-      </p>
     </Card>
   );
 }

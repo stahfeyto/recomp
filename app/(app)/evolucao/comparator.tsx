@@ -91,7 +91,6 @@ export function Comparator({
       <header className="evo-card__head">
         <div className="grid gap-1">
           <h2 className="text-xl">Antes / Agora</h2>
-          <p className="text-sm text-ink-2">Peso e cintura em média de 7 dias até cada data; o resto é o último registo.</p>
         </div>
       </header>
 

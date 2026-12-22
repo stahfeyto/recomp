@@ -233,9 +233,6 @@ export function GoalEditor({
       <Button type="submit" variant="primary" size="lg" loading={pending} className="justify-self-start">
         {pending ? "A guardar…" : "Guardar nova meta"}
       </Button>
-      <p className="-mt-2 text-sm text-ink-2">
-        Fica uma nova entrada no histórico; as metas antigas não são apagadas.
-      </p>
     </form>
   );
 }

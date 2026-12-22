@@ -20,7 +20,7 @@ export const metadata: Metadata = { title: "Registar · RECOMP" };
 export default function RegistarPage() {
   return (
     <div className="stagger registar">
-      <PageHeader eyebrow="Registo" title="Registar hoje" description="Peso e cintura todas as manhãs. Braço, peito e ombros 1× por semana." />
+      <PageHeader title="Registar hoje" />
       <Suspense fallback={<RegistarSkeleton />}>
         <RegistarContent />
       </Suspense>

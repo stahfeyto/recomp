@@ -15,9 +15,7 @@ export default function MetasPage() {
   return (
     <div className="stagger">
       <PageHeader
-        eyebrow="Nutrição"
         title="Metas"
-        description="Calorias e macros, o assistente de check-in e o histórico de ajustes."
       />
       <Suspense fallback={<MetasSkeleton />}>
         <MetasContent />

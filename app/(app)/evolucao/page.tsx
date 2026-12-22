@@ -13,9 +13,7 @@ export default function EvolucaoPage() {
   return (
     <div className="stagger">
       <PageHeader
-        eyebrow="Gráficos"
         title="Evolução"
-        description="Cintura e peso dia a dia com a média de 7 dias, braço semanal, proporção e o comparador Antes / Agora."
       />
       <Suspense fallback={<EvolucaoSkeleton />}>
         <EvolucaoContent />

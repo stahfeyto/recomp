@@ -17,9 +17,7 @@ export default function MedidasPage() {
   return (
     <div className="stagger">
       <PageHeader
-        eyebrow="Medidas"
         title="Histórico"
-        description="Todos os registos, do mais recente para o mais antigo. Toca no lápis para corrigir."
         actions={
           <ButtonLink href="/registar" variant="primary">
             <Plus /> Registar hoje

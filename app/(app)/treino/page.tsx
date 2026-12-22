@@ -13,9 +13,7 @@ export default function TreinoPage() {
   return (
     <div className="stagger">
       <PageHeader
-        eyebrow="Plano semanal"
         title="Treino"
-        description="Toca num dia para mudar o tipo, as notas e os exercícios."
       />
       <Suspense fallback={<TreinoSkeleton />}>
         <TreinoContent />

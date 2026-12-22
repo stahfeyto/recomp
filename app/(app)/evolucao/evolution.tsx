@@ -10,7 +10,7 @@ import type { GoalMark, WaistArmRow } from "@/components/charts/waist-arm-chart"
 import { Card } from "@/components/ui/card";
 import { SHOULDER_WAIST_IDEAL, isoToTime, periodStart } from "@/lib/calculations";
 import type { EvolutionData } from "@/lib/data/evolution";
-import { formatDate, formatDayMonth, formatSigned } from "@/lib/format";
+import { formatDate, formatSigned } from "@/lib/format";
 import { MEASURES } from "@/lib/measures";
 import {
   armAverage,
@@ -138,11 +138,6 @@ export function Evolution({ data }: { data: EvolutionData }) {
         <header className="evo-card__head">
           <div className="grid gap-1">
             <h2 className="text-xl">Cintura vs braço</h2>
-            <p className="text-sm text-ink-2">
-              Variação em cm desde{" "}
-              {formatDate(view.waistArm[0] ? new Date(view.waistArm[0].t).toISOString().slice(0, 10) : view.start)}. Cintura em
-              média de 7 dias, braço nos registos semanais. A cintura decide.
-            </p>
           </div>
           <Legend
             items={[
@@ -197,7 +192,6 @@ export function Evolution({ data }: { data: EvolutionData }) {
           <header className="evo-card__head">
             <div className="grid gap-1">
               <h2 className="text-xl">Cintura</h2>
-              <p className="text-sm text-ink-2">Medições diárias e média de 7 dias. Os registos semanais antigos contam como medição única.</p>
             </div>
             <Legend
               items={[
@@ -225,7 +219,6 @@ export function Evolution({ data }: { data: EvolutionData }) {
           <header className="evo-card__head">
             <div className="grid gap-1">
               <h2 className="text-xl">Peso</h2>
-              <p className="text-sm text-ink-2">Pesagens diárias e média de 7 dias.</p>
             </div>
             <Legend
               items={[
@@ -254,7 +247,6 @@ export function Evolution({ data }: { data: EvolutionData }) {
         <header className="evo-card__head">
           <div className="grid gap-1">
             <h2 className="text-xl">Ombros / cintura</h2>
-            <p className="text-sm text-ink-2">Ombros (último registo) a dividir pela média de 7 dias da cintura.</p>
           </div>
         </header>
         {view.ratios.length >= 2 ? (
@@ -263,18 +255,6 @@ export function Evolution({ data }: { data: EvolutionData }) {
           <EmptyChart canWiden={canWiden} />
         )}
       </Card>
-
-      {view.goals.length > 0 && (
-        <p className="text-sm text-ink-2">
-          As linhas verticais marcam mudanças de metas:{" "}
-          {view.goals.map((g, i) => (
-            <span key={g.t}>
-              {i > 0 && " · "}
-              {g.label} ({formatDayMonth(new Date(g.t).toISOString().slice(0, 10))})
-            </span>
-          ))}
-        </p>
-      )}
 
       {/* Medidas semanais */}
       <section aria-labelledby="medidas-h" className="grid gap-4">
