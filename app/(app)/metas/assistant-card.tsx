@@ -43,12 +43,12 @@ export function AssistantCard({
     <Card className="assistant" data-tone={TONE[rec.kind]} spotlight={false}>
       <div className="flex items-center justify-between gap-3">
         <p className="eyebrow">Assistente de check-in</p>
-        <Sparkles className="size-5 text-lime-400" aria-hidden="true" />
+        <Sparkles className="size-5 text-lime-700" aria-hidden="true" />
       </div>
 
       <div className="grid gap-2">
         <h2 className="assistant__title">{rec.title}</h2>
-        <p className="max-w-2xl text-ice-100/90">{rec.message}</p>
+        <p className="max-w-2xl text-ink/90">{rec.message}</p>
       </div>
 
       {(rec.waist || rec.weight || rec.arm) && (
@@ -117,7 +117,7 @@ export function AssistantCard({
           <span className="num">{active.calories}</span>
           <ArrowRight aria-hidden="true" />
           <span className="num font-semibold">{next.calories} kcal</span>
-          <span className="text-sm text-ice-300">
+          <span className="text-sm text-ink-2">
             hidratos {active.carbsG} → {next.carbsG} g · proteína e gordura mantêm-se
           </span>
         </div>
@@ -126,8 +126,8 @@ export function AssistantCard({
       {rec.due ? (
         next ? <ApplyButton /> : null
       ) : (
-        <p className="text-sm text-ice-300">
-          Próximo check-in daqui a <span className="num text-ice-100">{rec.daysUntilDue}</span>{" "}
+        <p className="text-sm text-ink-2">
+          Próximo check-in daqui a <span className="num text-ink">{rec.daysUntilDue}</span>{" "}
           {rec.daysUntilDue === 1 ? "dia" : "dias"} ({formatDayMonth(dueDate.toISOString().slice(0, 10))}).
           {next ? " Nessa altura podes aplicar o ajuste." : ""}
         </p>

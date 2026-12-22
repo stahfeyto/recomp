@@ -42,7 +42,7 @@ async function MedidasContent() {
           <h2 id="historico-h" className="text-xl">
             Medidas
           </h2>
-          <p className="text-sm text-ice-300">
+          <p className="text-sm text-ink-2">
             {data.measurements.length} {data.measurements.length === 1 ? "registo" : "registos"}
           </p>
         </div>

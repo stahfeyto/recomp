@@ -38,7 +38,7 @@ export function MacroDonut({ macros, calories }: { macros: Macros; calories: num
       </svg>
       <div className="donut__center">
         <span className="num font-display text-3xl font-medium leading-none">{calories}</span>
-        <span className="text-xs text-ice-300">kcal / dia</span>
+        <span className="text-xs text-ink-2">kcal / dia</span>
       </div>
     </div>
   );

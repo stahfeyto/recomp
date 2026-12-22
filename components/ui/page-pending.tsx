@@ -15,7 +15,7 @@ export function PagePending({
     <div className="stagger">
       <PageHeader eyebrow={`Fase ${phase}`} title={title} description={summary} />
       <Card className="grid min-h-48 place-items-center p-8 text-center">
-        <p className="text-ice-300">Esta página é construída na fase {phase}.</p>
+        <p className="text-ink-2">Esta página é construída na fase {phase}.</p>
       </Card>
     </div>
   );

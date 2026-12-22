@@ -331,22 +331,22 @@ function TodayTraining({ d }: { d: DashboardData }) {
             <p className="training__name">{t.title}</p>
             <TypeBadge type={t.type} />
           </div>
-          {t.notes && <p className="text-ice-300">{t.notes}</p>}
+          {t.notes && <p className="text-ink-2">{t.notes}</p>}
           {t.exercises.length > 0 ? (
             <ol className="exercise-list">
               {t.exercises.map((e, i) => (
                 <li key={e.id}>
                   <span className="exercise-list__n num">{i + 1}</span>
                   <span className="font-medium">{e.name}</span>
-                  <span className="num ml-auto text-sm text-ice-300">
+                  <span className="num ml-auto text-sm text-ink-2">
                     {[e.sets && `${e.sets} ×`, e.reps].filter(Boolean).join(" ")}
-                    {e.toFailure && <span className="text-lime-400"> · até à falha</span>}
+                    {e.toFailure && <span className="text-lime-700"> · até à falha</span>}
                   </span>
                 </li>
               ))}
             </ol>
           ) : (
-            <p className="text-sm text-ice-300">
+            <p className="text-sm text-ink-2">
               {t.type === "descanso" ? "Dia de descanso: recupera, dorme bem." : "Ainda sem exercícios para este dia."}
             </p>
           )}

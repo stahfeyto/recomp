@@ -58,7 +58,7 @@ export function MeasurementHistory({
 
   if (rows.length === 0) {
     return (
-      <Card className="p-6 text-ice-300">
+      <Card className="p-6 text-ink-2">
         Ainda não há registos. O primeiro fica guardado assim que gravares o formulário acima.
       </Card>
     );
@@ -100,9 +100,9 @@ export function MeasurementHistory({
                     const c = prev ? comparePoints({ date: row.date, value }, prev) : null;
                     return (
                       <div key={m.key} className="history__cell">
-                        <dt className="text-sm text-ice-300">{m.short}</dt>
+                        <dt className="text-sm text-ink-2">{m.short}</dt>
                         <dd className="num text-lg font-medium">
-                          {formatDecimal(value)} <span className="text-sm text-ice-300">{m.unit}</span>
+                          {formatDecimal(value)} <span className="text-sm text-ink-2">{m.unit}</span>
                         </dd>
                         {c && (
                           <dd>

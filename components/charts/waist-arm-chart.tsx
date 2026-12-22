@@ -108,7 +108,7 @@ export function WaistArmChart({
               domain={[ticks[0], ticks[ticks.length - 1]]}
               ticks={ticks}
             />
-            <ReferenceLine y={0} stroke="rgba(243,240,255,0.22)" />
+            <ReferenceLine y={0} stroke="rgba(21,16,42,0.22)" />
             {goals.map((g) => (
               <ReferenceLine
                 key={g.t}
@@ -118,7 +118,7 @@ export function WaistArmChart({
               />
             ))}
             <Tooltip
-              cursor={{ stroke: "rgba(243,240,255,0.35)", strokeWidth: 1 }}
+              cursor={{ stroke: "rgba(21,16,42,0.35)", strokeWidth: 1 }}
               content={(p) => {
                 const { active, label, payload } = p as unknown as TP;
                 if (!active || !payload?.length || label === undefined) return null;

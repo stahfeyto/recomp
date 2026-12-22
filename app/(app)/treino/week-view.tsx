@@ -99,7 +99,7 @@ export function WeekView({ week, todayWeekday }: { week: TrainingDayRow[]; today
                 </div>
                 <h2 className="day-card__title">{d.title}</h2>
                 <TypeBadge type={d.type} />
-                {d.notes && <p className="text-sm text-ice-300">{d.notes}</p>}
+                {d.notes && <p className="text-sm text-ink-2">{d.notes}</p>}
                 {d.exercises.length > 0 ? (
                   <ol className="day-card__list">
                     {d.exercises.map((e) => (

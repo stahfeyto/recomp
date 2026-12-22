@@ -1,45 +1,48 @@
 @import "tailwindcss";
 
 /* ============================================================================
- * RECOMP — design system
- * Fundo "void" com tinta violeta, superfícies ameixa. Violeta faz a estrutura
- * (botões, item ativo, linhas); lima aparece só onde há vitória ou ação
- * (variações boas, recordes, "Guardar", o ponto de hoje); coral só na
- * tendência má. Movimento: hover 150/120 ms, press 90 ms; molas só a responder
- * ao toque; uma sequência de entrada por página, nunca ao fazer scroll.
+ * RECOMP — design system (tema claro)
+ * Papel "branco sujo" e tinta ameixa. Violeta faz a estrutura (botões, item
+ * ativo, linhas); lima aparece só onde há vitória ou ação, como preenchimento
+ * com texto escuro (em texto usa-se o lima escuro); coral só na tendência má.
+ * Movimento: hover 150/120 ms, press 90 ms; molas só a responder ao toque; uma
+ * sequência de entrada por página, nunca ao fazer scroll.
  * ========================================================================== */
 
 :root {
-  /* Fundos */
-  --ink-950: #07060b;
-  --ink-900: #0e0b17;
-  --ink-800: #181327;
-  --ink-700: #241c3a;
+  /* Papel: fundo "branco sujo" quente e superfícies */
+  --paper: #f3f1eb; /* fundo da página */
+  --paper-2: #faf9f6; /* superfícies elevadas, campos */
+  --paper-3: #ebe8e0; /* faixas, pílulas feitas, pistas */
+  --paper-4: #e1ddd3;
+
+  /* Tinta: texto */
+  --ink: #15102a; /* texto principal (ameixa quase preto) */
+  --ink-2: #625c78; /* texto secundário (≈ 6:1 sobre papel) */
 
   /* Violeta: estrutura */
-  --violet-600: #6a2bd9; /* pressionado, fim de gradiente */
+  --violet-600: #6a2bd9; /* texto violeta (≈ 7:1), pressionado */
   --violet-500: #7d39eb; /* botão primário (texto branco ≈ 5,8:1) */
-  --violet-400: #9b6bff; /* brilhos, linhas de gráfico, ícones, texto grande */
-  --violet-300: #b99cff; /* texto pequeno violeta (≈ 8:1 sobre ink) */
+  --violet-400: #9b6bff; /* brilhos, linhas de gráfico, ícones */
+  --violet-300: #b99cff; /* só em brilhos e tintas */
 
-  /* Lima: vitória e ação principal */
-  --lime-400: #c6ff33; /* texto preto por cima ≈ 16:1 */
+  /* Lima: vitória e ação principal. Como preenchimento (texto escuro por cima);
+     em texto usa-se o lima escuro, porque o claro não se lê sobre papel. */
+  --lime-400: #c6ff33;
   --lime-300: #d9ff70;
+  --lime-700: #4f7a00; /* texto "bom" (≈ 5:1) */
 
   /* Coral: tendência má */
-  --coral-500: #ff5c6c;
+  --coral-500: #ff5c6c; /* preenchimentos */
+  --coral-700: #c2283d; /* texto (≈ 5,7:1) */
   --coral-300: #ff93a0;
 
-  /* Texto */
-  --ice-100: #f3f0ff;
-  --ice-300: #b8b0d4; /* secundário (≈ 8,8:1 sobre ameixa; lê-se ao sol) */
-
   /* Superfícies */
-  --line: rgb(243 240 255 / 0.12);
-  --line-strong: rgb(243 240 255 / 0.2);
-  --glass-bg: rgb(24 19 39 / 0.78);
-  --glass-bg-strong: rgb(20 16 34 / 0.9);
-  --field-bg: rgb(7 6 11 / 0.55);
+  --line: rgb(21 16 42 / 0.12);
+  --line-strong: rgb(21 16 42 / 0.2);
+  --glass-bg: rgb(255 255 255 / 0.72);
+  --glass-bg-strong: rgb(255 255 255 / 0.9);
+  --field-bg: rgb(255 255 255 / 0.75);
 
   /* Raios */
   --r-sm: 10px;
@@ -59,7 +62,7 @@
   --dock-h: 72px;
   --rail-w: 96px;
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 @media (min-width: 768px) {
@@ -74,20 +77,22 @@
 }
 
 @theme inline {
-  --color-ink-950: var(--ink-950);
-  --color-ink-900: var(--ink-900);
-  --color-ink-800: var(--ink-800);
-  --color-ink-700: var(--ink-700);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-paper-4: var(--paper-4);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
   --color-violet-600: var(--violet-600);
   --color-violet-500: var(--violet-500);
   --color-violet-400: var(--violet-400);
   --color-violet-300: var(--violet-300);
   --color-lime-400: var(--lime-400);
   --color-lime-300: var(--lime-300);
+  --color-lime-700: var(--lime-700);
   --color-coral-500: var(--coral-500);
+  --color-coral-700: var(--coral-700);
   --color-coral-300: var(--coral-300);
-  --color-ice-100: var(--ice-100);
-  --color-ice-300: var(--ice-300);
   --color-line: var(--line);
 
   /* Macros: proteína = violeta, hidratos = lima, gordura = coral */
@@ -110,13 +115,13 @@
 /* ---------------------------------------------------------------- base */
 
 html {
-  background: var(--ink-950);
+  background: var(--paper);
   -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--ink-950);
-  color: var(--ice-100);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.5;
@@ -145,12 +150,12 @@ input,
 }
 
 :focus-visible {
-  outline: 2px solid var(--lime-400);
+  outline: 2px solid var(--violet-500);
   outline-offset: 2px;
 }
 
 ::selection {
-  background: rgb(125 57 235 / 0.55);
+  background: rgb(125 57 235 / 0.28);
 }
 
 .skip-link {
@@ -161,7 +166,7 @@ input,
   padding: 10px 16px;
   border-radius: var(--r-sm);
   background: var(--lime-400);
-  color: var(--ink-950);
+  color: var(--ink);
   font-weight: 600;
   transform: translateY(-200%);
 }
@@ -181,7 +186,7 @@ input,
   font-weight: 800;
   font-size: 1.0625rem;
   letter-spacing: -0.02em;
-  color: var(--ice-100);
+  color: var(--ink);
 }
 .mark {
   flex: none;
@@ -217,8 +222,8 @@ input,
     border-radius: var(--r-lg);
     backdrop-filter: blur(18px) saturate(1.25);
     box-shadow:
-      inset 0 1px 0 rgb(243 240 255 / 0.06),
-      0 24px 60px -24px rgb(0 0 0 / 0.7);
+      inset 0 1px 0 rgb(21 16 42 / 0.06),
+      0 24px 60px -24px rgb(21 16 42 / 0.14);
   }
 
   /* Borda de 1px em gradiente: luz em cima à esquerda, violeta em baixo à direita */
@@ -231,8 +236,8 @@ input,
     border-radius: inherit;
     background: linear-gradient(
       160deg,
-      rgb(243 240 255 / 0.22),
-      rgb(243 240 255 / 0.05) 38%,
+      rgb(21 16 42 / 0.22),
+      rgb(21 16 42 / 0.05) 38%,
       rgb(155 107 255 / 0.06) 62%,
       rgb(155 107 255 / 0.4)
     );
@@ -273,7 +278,7 @@ input,
   /* Cartão-herói (os dois números principais do Painel): uma luz violeta no canto */
   .glass--hero {
     background:
-      radial-gradient(120% 90% at 0% 0%, rgb(125 57 235 / 0.34), transparent 58%),
+      radial-gradient(120% 90% at 0% 0%, rgb(125 57 235 / 0.15), transparent 58%),
       var(--glass-bg);
   }
 
@@ -292,8 +297,8 @@ input,
 
   .btn {
     --btn-bg: transparent;
-    --btn-bg-hover: rgb(243 240 255 / 0.08);
-    --btn-fg: var(--ice-100);
+    --btn-bg-hover: rgb(21 16 42 / 0.08);
+    --btn-fg: var(--ink);
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -356,24 +361,24 @@ input,
     }
   }
   .btn--secondary {
-    --btn-bg: rgb(243 240 255 / 0.05);
-    --btn-bg-hover: rgb(243 240 255 / 0.11);
+    --btn-bg: rgb(21 16 42 / 0.05);
+    --btn-bg-hover: rgb(21 16 42 / 0.11);
     border: 1px solid var(--line-strong);
   }
   .btn--ghost {
-    --btn-bg-hover: rgb(243 240 255 / 0.08);
+    --btn-bg-hover: rgb(21 16 42 / 0.08);
     padding: 0 12px;
   }
   .btn--danger {
     --btn-bg: var(--coral-500);
     --btn-bg-hover: #ff7a88;
-    --btn-fg: var(--ink-950);
+    --btn-fg: var(--ink);
   }
   /* A ação principal da página: lima, texto preto, brilho lima */
   .btn--lime {
     --btn-bg: var(--lime-400);
     --btn-bg-hover: var(--lime-300);
-    --btn-fg: var(--ink-950);
+    --btn-fg: var(--ink);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.35),
       0 10px 28px -10px rgb(198 255 51 / 0.7);
@@ -415,15 +420,15 @@ input,
   .field__label {
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--ice-300);
+    color: var(--ink-2);
   }
   .field__hint {
     font-size: 0.8125rem;
-    color: var(--ice-300);
+    color: var(--ink-2);
   }
   .field__error {
     font-size: 0.8125rem;
-    color: var(--coral-300);
+    color: var(--coral-700);
   }
 
   .input {
@@ -431,16 +436,16 @@ input,
     height: 48px;
     padding: 0 14px;
     border-radius: var(--r-md);
-    border: 1px solid rgb(243 240 255 / 0.16);
+    border: 1px solid rgb(21 16 42 / 0.16);
     background: var(--field-bg);
-    color: var(--ice-100);
+    color: var(--ink);
     font-size: 1rem;
     transition:
       border-color 140ms var(--ease),
       box-shadow 140ms var(--ease);
   }
   .input::placeholder {
-    color: rgb(184 176 212 / 0.5);
+    color: rgb(98 92 120 / 0.5);
   }
   .input:focus-visible {
     outline: none;
@@ -479,7 +484,7 @@ input,
   .input-affix__unit {
     position: absolute;
     right: 16px;
-    color: var(--ice-300);
+    color: var(--ink-2);
     font-size: 0.9375rem;
     pointer-events: none;
   }
@@ -489,7 +494,7 @@ input,
     align-items: center;
     gap: 10px;
     min-height: 44px;
-    color: var(--ice-300);
+    color: var(--ink-2);
     cursor: pointer;
   }
   .check input {
@@ -504,7 +509,7 @@ input,
     position: relative;
     overflow: hidden;
     border-radius: var(--r-sm);
-    background: rgb(243 240 255 / 0.06);
+    background: rgb(21 16 42 / 0.06);
   }
   .skeleton::after {
     content: "";
@@ -513,7 +518,7 @@ input,
     background: linear-gradient(
       90deg,
       transparent,
-      rgb(243 240 255 / 0.08),
+      rgb(21 16 42 / 0.08),
       transparent
     );
     transform: translateX(-100%);
@@ -528,7 +533,7 @@ input,
     font-weight: 600;
     letter-spacing: 0;
     text-transform: none;
-    color: var(--ice-300);
+    color: var(--ink-2);
   }
   .eyebrow::first-letter {
     text-transform: uppercase;
@@ -555,7 +560,7 @@ input,
   .section-head__meta {
     max-width: 48ch;
     font-size: 0.875rem;
-    color: var(--ice-300);
+    color: var(--ink-2);
   }
   .section-head--first {
     margin-top: 0;
@@ -581,8 +586,8 @@ input,
     border-radius: 999px;
     font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--ice-300);
-    background: rgb(243 240 255 / 0.07);
+    color: var(--ink-2);
+    background: rgb(21 16 42 / 0.07);
     white-space: nowrap;
   }
   .streak svg {
@@ -590,7 +595,7 @@ input,
     height: 14px;
   }
   .streak--hot {
-    color: var(--lime-400);
+    color: var(--lime-700);
     background: rgb(198 255 51 / 0.12);
   }
   .streak--hot svg {
@@ -607,14 +612,14 @@ input,
     max-width: none;
     max-height: min(92dvh, 100%);
     padding: 0;
-    color: var(--ice-100);
+    color: var(--ink);
     border-radius: var(--r-xl) var(--r-xl) 0 0;
-    background: rgb(14 11 23 / 0.97);
+    background: rgb(255 255 255 / 0.97);
     overflow: auto;
     overscroll-behavior: contain;
   }
   .dialog::backdrop {
-    background: rgb(7 6 11 / 0.6);
+    background: rgb(21 16 42 / 0.45);
     backdrop-filter: blur(6px);
   }
   .dialog[open] {
@@ -675,20 +680,20 @@ input,
     height: 14px;
   }
   .type-badge[data-tone="violet"] {
-    background: rgb(125 57 235 / 0.32);
-    color: var(--violet-300);
+    background: rgb(125 57 235 / 0.15);
+    color: var(--violet-600);
   }
   .type-badge[data-tone="lime"] {
     background: rgb(198 255 51 / 0.14);
-    color: var(--lime-400);
+    color: var(--lime-700);
   }
   .type-badge[data-tone="ice"] {
-    background: rgb(243 240 255 / 0.1);
-    color: var(--ice-100);
+    background: rgb(21 16 42 / 0.1);
+    color: var(--ink);
   }
   .type-badge[data-tone="muted"] {
-    background: rgb(243 240 255 / 0.06);
-    color: var(--ice-300);
+    background: rgb(21 16 42 / 0.06);
+    color: var(--ink-2);
   }
 
   /* ------------------------------------------------------------ variação */
@@ -706,10 +711,10 @@ input,
     height: 14px;
     flex: none;
   }
-  .delta--good { color: var(--lime-400); }
-  .delta--bad { color: var(--coral-300); }
+  .delta--good { color: var(--lime-700); }
+  .delta--bad { color: var(--coral-700); }
   .delta--same,
-  .delta--neutral { color: var(--ice-300); font-weight: 500; }
+  .delta--neutral { color: var(--ink-2); font-weight: 500; }
 
   /* ------------------------------------------------- escolha segmentada */
 
@@ -719,7 +724,7 @@ input,
     padding: 4px;
     border-radius: var(--r-md);
     background: var(--field-bg);
-    border: 1px solid rgb(243 240 255 / 0.14);
+    border: 1px solid rgb(21 16 42 / 0.14);
   }
   .segmented label {
     position: relative;
@@ -737,17 +742,17 @@ input,
     min-height: 40px;
     padding: 0 14px;
     border-radius: var(--r-sm);
-    color: var(--ice-300);
+    color: var(--ink-2);
     font-weight: 500;
     transition: background-color var(--m-out) var(--ease), color var(--m-out) var(--ease);
   }
   .segmented input:checked + span {
-    background: rgb(125 57 235 / 0.4);
-    color: var(--ice-100);
+    background: rgb(125 57 235 / 0.18);
+    color: var(--ink);
     box-shadow: inset 0 0 0 1px rgb(155 107 255 / 0.6);
   }
   .segmented input:focus-visible + span {
-    outline: 2px solid var(--lime-400);
+    outline: 2px solid var(--violet-500);
     outline-offset: 2px;
   }
 
@@ -972,7 +977,7 @@ input,
   border: 1px solid var(--line-strong);
   font-family: var(--font-sans);
   font-size: 0.75rem;
-  color: var(--ice-300);
+  color: var(--ink-2);
 }
 @media (max-width: 639px) {
   .palette-trigger {
@@ -1007,7 +1012,7 @@ input,
   left: 14px;
   width: 18px;
   height: 18px;
-  color: var(--ice-300);
+  color: var(--ink-2);
   pointer-events: none;
 }
 .palette__input {
@@ -1015,9 +1020,9 @@ input,
   height: 52px;
   padding: 0 14px 0 42px;
   border-radius: var(--r-md);
-  border: 1px solid rgb(243 240 255 / 0.16);
+  border: 1px solid rgb(21 16 42 / 0.16);
   background: var(--field-bg);
-  color: var(--ice-100);
+  color: var(--ink);
   font-size: 1rem;
 }
 .palette__input:focus-visible {
@@ -1035,7 +1040,7 @@ input,
   padding: 10px 10px 4px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--ice-300);
+  color: var(--ink-2);
 }
 .palette__option {
   display: flex;
@@ -1049,22 +1054,22 @@ input,
 .palette__option svg {
   width: 18px;
   height: 18px;
-  color: var(--ice-300);
+  color: var(--ink-2);
 }
 .palette__option.is-active {
-  background: rgb(125 57 235 / 0.32);
+  background: rgb(125 57 235 / 0.15);
   box-shadow: inset 0 0 0 1px rgb(155 107 255 / 0.5);
 }
 .palette__option.is-active svg {
-  color: var(--ice-100);
+  color: var(--ink);
 }
 .palette__empty {
   padding: 16px 12px;
-  color: var(--ice-300);
+  color: var(--ink-2);
 }
 .palette__hint {
   font-size: 0.75rem;
-  color: var(--ice-300);
+  color: var(--ink-2);
 }
 .palette__hint kbd {
   padding: 1px 5px;

@@ -33,7 +33,7 @@
   font-weight: 700;
   font-size: 0.875rem;
   letter-spacing: 0.04em;
-  color: var(--ice-300);
+  color: var(--ink-2);
   margin-bottom: 12px;
 }
 
@@ -51,7 +51,7 @@
 .measure-form__bar {
   height: 4px;
   border-radius: 4px;
-  background: rgb(243 240 255 / 0.1);
+  background: rgb(21 16 42 / 0.1);
   overflow: hidden;
 }
 
@@ -146,7 +146,7 @@
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--coral-300);
+  color: var(--coral-700);
   background: rgb(255 92 108 / 0.12);
 }
 
@@ -181,7 +181,7 @@
 
 .history__notes {
   font-size: 0.875rem;
-  color: var(--ice-300);
+  color: var(--ink-2);
   white-space: pre-line;
   padding-top: 12px;
   border-top: 1px solid var(--line);

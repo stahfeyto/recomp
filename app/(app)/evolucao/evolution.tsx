@@ -138,7 +138,7 @@ export function Evolution({ data }: { data: EvolutionData }) {
         <header className="evo-card__head">
           <div className="grid gap-1">
             <h2 className="text-xl">Cintura vs braço</h2>
-            <p className="text-sm text-ice-300">
+            <p className="text-sm text-ink-2">
               Variação em cm desde{" "}
               {formatDate(view.waistArm[0] ? new Date(view.waistArm[0].t).toISOString().slice(0, 10) : view.start)}. Cintura em
               média de 7 dias, braço nos registos semanais. A cintura decide.
@@ -197,7 +197,7 @@ export function Evolution({ data }: { data: EvolutionData }) {
           <header className="evo-card__head">
             <div className="grid gap-1">
               <h2 className="text-xl">Cintura</h2>
-              <p className="text-sm text-ice-300">Medições diárias e média de 7 dias. Os registos semanais antigos contam como medição única.</p>
+              <p className="text-sm text-ink-2">Medições diárias e média de 7 dias. Os registos semanais antigos contam como medição única.</p>
             </div>
             <Legend
               items={[
@@ -225,7 +225,7 @@ export function Evolution({ data }: { data: EvolutionData }) {
           <header className="evo-card__head">
             <div className="grid gap-1">
               <h2 className="text-xl">Peso</h2>
-              <p className="text-sm text-ice-300">Pesagens diárias e média de 7 dias.</p>
+              <p className="text-sm text-ink-2">Pesagens diárias e média de 7 dias.</p>
             </div>
             <Legend
               items={[
@@ -254,7 +254,7 @@ export function Evolution({ data }: { data: EvolutionData }) {
         <header className="evo-card__head">
           <div className="grid gap-1">
             <h2 className="text-xl">Ombros / cintura</h2>
-            <p className="text-sm text-ice-300">Ombros (último registo) a dividir pela média de 7 dias da cintura.</p>
+            <p className="text-sm text-ink-2">Ombros (último registo) a dividir pela média de 7 dias da cintura.</p>
           </div>
         </header>
         {view.ratios.length >= 2 ? (
@@ -265,7 +265,7 @@ export function Evolution({ data }: { data: EvolutionData }) {
       </Card>
 
       {view.goals.length > 0 && (
-        <p className="text-sm text-ice-300">
+        <p className="text-sm text-ink-2">
           As linhas verticais marcam mudanças de metas:{" "}
           {view.goals.map((g, i) => (
             <span key={g.t}>
@@ -293,13 +293,13 @@ export function Evolution({ data }: { data: EvolutionData }) {
                     <span className="font-semibold">
                       {formatDecimal(last.value)} {def.unit}
                     </span>
-                    {points.length > 1 && <span className="text-ice-300"> · {formatSigned(last.value - first.value)}</span>}
+                    {points.length > 1 && <span className="text-ink-2"> · {formatSigned(last.value - first.value)}</span>}
                   </p>
                 </div>
                 {points.length >= 2 ? (
                   <MeasureChart id={def.key} label={def.label} unit={def.unit} points={points} domain={view.domain} />
                 ) : (
-                  <p className="py-6 text-sm text-ice-300">Só um registo neste período.</p>
+                  <p className="py-6 text-sm text-ink-2">Só um registo neste período.</p>
                 )}
               </Card>
             );
@@ -331,7 +331,7 @@ function Legend({ items }: { items: { label: string; color: string; shape?: "lin
 
 function EmptyChart({ canWiden }: { canWiden: boolean }) {
   return (
-    <p className="grid min-h-40 place-items-center text-center text-sm text-ice-300">
+    <p className="grid min-h-40 place-items-center text-center text-sm text-ink-2">
       {canWiden ? "Precisa de pelo menos dois registos neste período. Experimenta “Tudo”." : "O gráfico aparece a partir do segundo registo."}
     </p>
   );

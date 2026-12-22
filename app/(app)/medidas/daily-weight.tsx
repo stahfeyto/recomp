@@ -54,19 +54,19 @@ export function DailyWeightCard({
           <p className="eyebrow">Pesagem diária</p>
           <h2 className="text-lg">Média dos últimos 7 dias</h2>
         </div>
-        <Scale className="size-6 text-violet-300" aria-hidden="true" />
+        <Scale className="size-6 text-violet-600" aria-hidden="true" />
       </div>
 
       {weekly ? (
         <p className="num font-display text-5xl font-medium leading-none">
           {formatDecimal(weekly.value, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}
-          <span className="ml-2 text-xl text-ice-300">kg</span>
+          <span className="ml-2 text-xl text-ink-2">kg</span>
         </p>
       ) : (
-        <p className="text-ice-300">Ainda sem pesagens esta semana. Pesa-te de manhã, depois da casa de banho.</p>
+        <p className="text-ink-2">Ainda sem pesagens esta semana. Pesa-te de manhã, depois da casa de banho.</p>
       )}
       {weekly && (
-        <p className="-mt-2 text-sm text-ice-300">
+        <p className="-mt-2 text-sm text-ink-2">
           {weekly.count} {weekly.count === 1 ? "pesagem" : "pesagens"} nos últimos 7 dias
         </p>
       )}
@@ -79,7 +79,7 @@ export function DailyWeightCard({
         <ul className="grid gap-1" aria-label="Últimas pesagens">
           {recent.slice(0, 7).map((w) => (
             <li key={w.id} className="flex items-center gap-3 rounded-lg py-1 pl-1">
-              <span className="w-20 text-sm text-ice-300">{formatDayMonth(w.date)}</span>
+              <span className="w-20 text-sm text-ink-2">{formatDayMonth(w.date)}</span>
               <span className="num font-medium">{formatDecimal(w.weightKg)} kg</span>
               <Button
                 variant="ghost"

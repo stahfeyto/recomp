@@ -13,7 +13,7 @@ export function GoalsTimeline({
   today: string;
 }) {
   if (goals.length === 0) {
-    return <Card className="p-6 text-ice-300">Ainda não há metas guardadas.</Card>;
+    return <Card className="p-6 text-ink-2">Ainda não há metas guardadas.</Card>;
   }
   return (
     <ol className="timeline">
@@ -28,7 +28,7 @@ export function GoalsTimeline({
                 {state === "active" && <span className="timeline__badge timeline__badge--active">Em vigor</span>}
                 {state === "future" && <span className="timeline__badge">Agendada</span>}
                 {g.source === "assistente" && <span className="timeline__badge">Assistente</span>}
-                <span className="ml-auto text-sm text-ice-300">desde {formatDate(g.effectiveFrom)}</span>
+                <span className="ml-auto text-sm text-ink-2">desde {formatDate(g.effectiveFrom)}</span>
               </div>
               <p className="timeline__values num">
                 <strong>{g.calories} kcal</strong>
@@ -42,7 +42,7 @@ export function GoalsTimeline({
                   <span className="timeline__swatch" style={{ background: "var(--coral-500)" }} aria-hidden="true" />G {g.fatG} g
                 </span>
               </p>
-              {g.notes && <p className="text-sm text-ice-300">{g.notes}</p>}
+              {g.notes && <p className="text-sm text-ink-2">{g.notes}</p>}
             </Card>
           </li>
         );

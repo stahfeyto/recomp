@@ -27,7 +27,7 @@ export function Celebration() {
                     ? "var(--lime-400)"
                     : i % 3 === 1
                       ? "var(--violet-400)"
-                      : "var(--ice-100)",
+                      : "var(--ink)",
                 animationDelay: `${(i % 4) * 30}ms`,
               } as CSSProperties
             }

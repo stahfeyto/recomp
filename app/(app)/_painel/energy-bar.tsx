@@ -45,7 +45,7 @@ export function EnergyBar({ goal, weightKg }: { goal: Goal; weightKg: number | n
       </ul>
       {weightKg && (
         <p className="energy__note">
-          Proteína: <span className="num text-ice-100">{formatDecimal(goal.proteinG / weightKg, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} g/kg</span> de peso corporal
+          Proteína: <span className="num text-ink">{formatDecimal(goal.proteinG / weightKg, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} g/kg</span> de peso corporal
         </p>
       )}
     </div>

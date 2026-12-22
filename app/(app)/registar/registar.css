@@ -63,7 +63,7 @@
   border-radius: 50%;
   border: 1px solid rgb(155 107 255 / 0.45);
   background: rgb(125 57 235 / 0.16);
-  color: var(--ice-100);
+  color: var(--ink);
   cursor: pointer;
   transition:
     background-color var(--m-out) var(--ease),
@@ -78,13 +78,13 @@
 
 @media (hover: hover) and (pointer: fine) {
   .stepper__btn:hover {
-    background: rgb(125 57 235 / 0.3);
+    background: rgb(125 57 235 / 0.15);
     border-color: rgb(155 107 255 / 0.7);
   }
 }
 
 .stepper__btn:active {
-  background: rgb(125 57 235 / 0.5);
+  background: rgb(125 57 235 / 0.3);
   border-color: var(--violet-400);
   transition-duration: var(--m-press);
 }
@@ -97,8 +97,8 @@
 .stepper__input .input {
   height: 84px;
   border-radius: 24px;
-  border-color: rgb(243 240 255 / 0.12);
-  background: rgb(7 6 11 / 0.7);
+  border-color: rgb(21 16 42 / 0.12);
+  background: rgb(255 255 255 / 0.7);
   text-align: center;
   padding-inline: 16px 52px;
   font-size: clamp(2.5rem, 11vw, 3.25rem);
@@ -113,13 +113,13 @@
 
 /* Valor pré-preenchido de outro dia: ainda não conta até ser confirmado */
 .stepper[data-pending] .input {
-  color: var(--ice-300);
+  color: var(--ink-2);
   border-style: dashed;
 }
 
 .stepper__hint {
   font-size: 0.9375rem;
-  color: var(--ice-300);
+  color: var(--ink-2);
 }
 
 .stepper__week {
@@ -135,7 +135,7 @@
   padding: 3px 9px;
   border-radius: 999px;
   background: var(--lime-400);
-  color: var(--ink-950);
+  color: var(--ink);
   font-size: 0.8125rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -162,7 +162,7 @@
   justify-self: start;
   min-height: 44px;
   padding: 0;
-  color: var(--violet-300);
+  color: var(--violet-600);
   font-weight: 500;
   font-size: 0.9375rem;
   text-decoration: underline;
@@ -176,7 +176,7 @@
   justify-content: center;
   gap: 10px;
   font-weight: 600;
-  color: var(--lime-400);
+  color: var(--lime-700);
   animation: saved-in 420ms var(--ease-enter) both;
 }
 
@@ -264,7 +264,7 @@
 .full-form__section {
   border-radius: var(--r-md);
   border: 1px solid var(--line);
-  background: rgb(243 240 255 / 0.03);
+  background: rgb(21 16 42 / 0.03);
 }
 
 .full-form__section > summary {
@@ -286,7 +286,7 @@
 .full-form__section > summary svg {
   width: 20px;
   height: 20px;
-  color: var(--ice-300);
+  color: var(--ink-2);
   transition: transform 180ms var(--ease);
 }
 
@@ -295,7 +295,7 @@
 }
 
 .full-form__section > summary:focus-visible {
-  outline: 2px solid var(--lime-400);
+  outline: 2px solid var(--violet-500);
   outline-offset: -2px;
   border-radius: var(--r-md);
 }

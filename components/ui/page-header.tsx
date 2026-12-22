@@ -16,7 +16,7 @@ export function PageHeader({
       <div className="grid gap-2">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h1 className="page-title text-[clamp(2.25rem,8vw,4rem)]">{title}</h1>
-        {description && <p className="max-w-xl text-ice-300">{description}</p>}
+        {description && <p className="max-w-xl text-ink-2">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </header>

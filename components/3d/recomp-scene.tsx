@@ -147,7 +147,7 @@ export default function RecompScene({ variant }: { variant: SceneVariant }) {
       >
         <Environment resolution={256} frames={1}>
           <Lightformer form="ring" intensity={4} color="#9B6BFF" scale={6} position={[0, 0, -6]} />
-          <Lightformer form="rect" intensity={5} color="#F3F0FF" scale={[12, 2, 1]} position={[0, 5, -1]} rotation-x={Math.PI / 2} />
+          <Lightformer form="rect" intensity={5} color="#15102A" scale={[12, 2, 1]} position={[0, 5, -1]} rotation-x={Math.PI / 2} />
           <Lightformer form="rect" intensity={2.5} color="#7D39EB" scale={[10, 10, 1]} position={[-6, 0, 0]} rotation-y={Math.PI / 2} />
           <Lightformer form="rect" intensity={1.5} color="#B8B0D4" scale={[10, 10, 1]} position={[6, -1, 1]} rotation-y={-Math.PI / 2} />
           {/* Reflexo em lima por baixo, à direita: o cromado ganha a cor da marca. */}

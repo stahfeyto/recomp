@@ -58,7 +58,7 @@ export function Dialog({
                 {title}
               </h2>
               {description && (
-                <p id={descId} className="text-sm text-ice-300">
+                <p id={descId} className="text-sm text-ink-2">
                   {description}
                 </p>
               )}

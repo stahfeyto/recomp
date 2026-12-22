@@ -108,7 +108,7 @@ export function DayEditor({ day, titleId, onClose }: { day: TrainingDayRow; titl
             Exercícios
           </h3>
           {day.exercises.length > 1 && (
-            <span className="text-xs text-ice-300">Arrasta pela pega para reordenar</span>
+            <span className="text-xs text-ink-2">Arrasta pela pega para reordenar</span>
           )}
         </div>
         {day.exercises.length > 0 ? (
@@ -118,7 +118,7 @@ export function DayEditor({ day, titleId, onClose }: { day: TrainingDayRow; titl
             exercises={day.exercises}
           />
         ) : (
-          <p className="text-sm text-ice-300">Ainda sem exercícios neste dia.</p>
+          <p className="text-sm text-ink-2">Ainda sem exercícios neste dia.</p>
         )}
       </section>
 
@@ -222,7 +222,7 @@ function SortableExercises({ dayId, exercises }: { dayId: number; exercises: Exe
                         )}
                       </p>
                       {(exerciseSummary(e) || e.notes) && (
-                        <p className="text-sm text-ice-300">
+                        <p className="text-sm text-ink-2">
                           {[exerciseSummary(e), e.notes].filter(Boolean).join(" · ")}
                         </p>
                       )}

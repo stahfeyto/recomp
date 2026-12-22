@@ -166,7 +166,7 @@ export function GoalEditor({
                   <span className="macro-row__swatch" aria-hidden="true" />
                   {m.label}
                 </label>
-                <span className="text-xs text-ice-300 num">
+                <span className="text-xs text-ink-2 num">
                   {kcal} kcal · {Math.round(shares[m.key] * 100)}%
                   {m.key === "proteinG" && weightKg
                     ? ` · ${formatDecimal(macros.proteinG / weightKg, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} g/kg`
@@ -233,7 +233,7 @@ export function GoalEditor({
       <Button type="submit" variant="primary" size="lg" loading={pending} className="justify-self-start">
         {pending ? "A guardar…" : "Guardar nova meta"}
       </Button>
-      <p className="-mt-2 text-sm text-ice-300">
+      <p className="-mt-2 text-sm text-ink-2">
         Fica uma nova entrada no histórico; as metas antigas não são apagadas.
       </p>
     </form>

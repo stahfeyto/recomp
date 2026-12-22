@@ -1,20 +1,19 @@
 import { formatDayMonth } from "@/lib/format";
 
 /**
- * Cores dos gráficos (modo escuro, superfície ameixa #141022).
- * Violeta = série principal (média de 7 dias, medidas); lima = segunda série
- * (braço, no gráfico cintura vs braço) e limiares. Separam-se bem em luminosidade,
- * por isso continuam distintas para daltonismo.
+ * Cores dos gráficos (tema claro, superfície branca).
+ * Violeta = série principal (média de 7 dias, medidas); lima escuro = segunda
+ * série (braço) e limiares. Separam-se bem em matiz e luminosidade.
  */
 export const CHART = {
-  violet: "#9B6BFF",
-  lime: "#C6FF33",
-  grid: "rgba(243, 240, 255, 0.08)",
-  axis: "#B8B0D4",
-  surface: "#141022",
-  annotation: "rgba(184, 176, 212, 0.45)",
-  threshold: "#C6FF33",
-  dot: "rgba(184, 176, 212, 0.6)",
+  violet: "#7D39EB",
+  lime: "#6FA300",
+  grid: "rgba(21, 16, 42, 0.08)",
+  axis: "#625C78",
+  surface: "#FFFFFF",
+  annotation: "rgba(98, 92, 120, 0.45)",
+  threshold: "#4F7A00",
+  dot: "rgba(98, 92, 120, 0.6)",
 } as const;
 
 export const axisTick = { fill: CHART.axis, fontSize: 12 } as const;

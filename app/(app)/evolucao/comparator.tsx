@@ -54,7 +54,7 @@ export function Comparator({
     return (
       <Card className="evo-card" spotlight={false}>
         <h2 className="text-xl">Antes / Agora</h2>
-        <p className="text-sm text-ice-300">Precisa de pelo menos dois registos.</p>
+        <p className="text-sm text-ink-2">Precisa de pelo menos dois registos.</p>
       </Card>
     );
   }
@@ -91,7 +91,7 @@ export function Comparator({
       <header className="evo-card__head">
         <div className="grid gap-1">
           <h2 className="text-xl">Antes / Agora</h2>
-          <p className="text-sm text-ice-300">Peso e cintura em média de 7 dias até cada data; o resto é o último registo.</p>
+          <p className="text-sm text-ink-2">Peso e cintura em média de 7 dias até cada data; o resto é o último registo.</p>
         </div>
       </header>
 
