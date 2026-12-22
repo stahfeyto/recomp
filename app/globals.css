@@ -20,6 +20,7 @@
   --ink: #15102a; /* texto principal */
   --ink-2: #625c78; /* texto secundário (≈ 6:1) */
   --ink-rgb: 21 16 42; /* linhas, fundos de botão, tintas: rgb(var(--ink-rgb) / a) */
+  --on-accent: #15102a; /* texto sobre lima e coral, igual nos dois temas */
   --shadow-rgb: 21 16 42; /* sombras: sempre escuras */
 
   /* Violeta: estrutura */
@@ -222,7 +223,7 @@ input,
   padding: 10px 16px;
   border-radius: var(--r-sm);
   background: var(--lime-400);
-  color: var(--ink);
+  color: var(--on-accent);
   font-weight: 600;
   transform: translateY(-200%);
 }
@@ -428,13 +429,13 @@ input,
   .btn--danger {
     --btn-bg: var(--coral-500);
     --btn-bg-hover: #ff7a88;
-    --btn-fg: var(--ink);
+    --btn-fg: var(--on-accent);
   }
   /* A ação principal da página: lima, texto preto, brilho lima */
   .btn--lime {
     --btn-bg: var(--lime-400);
     --btn-bg-hover: var(--lime-300);
-    --btn-fg: var(--ink);
+    --btn-fg: var(--on-accent);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.35),
       0 10px 28px -10px rgb(198 255 51 / 0.7);

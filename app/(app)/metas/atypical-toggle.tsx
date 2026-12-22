@@ -41,7 +41,6 @@ export function AtypicalToggle({ atypical, reason }: { atypical: boolean; reason
         </span>
         <span className="grid">
           <span className="font-medium">Semana atípica</span>
-          <span className="text-sm text-ink-2">Sem cortes esta semana (falhei treinos ou comi fora do plano).</span>
         </span>
       </label>
       {checked && (

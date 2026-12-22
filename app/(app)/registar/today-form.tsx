@@ -239,9 +239,9 @@ function StepperField({
       <p id={hintId} className="stepper__hint">
         {fromOtherDay && last ? (
           last.date === today ? (
-            <>Valor da medição completa de hoje: toca em «Usar», ± ou escreve para o guardar.</>
+            <>Hoje: <span className="num">{fmt1(last.value)} {unit}</span></>
           ) : (
-            <>Último valor ({formatDayMonth(last.date)}): toca em ± ou escreve para registar hoje.</>
+            <>Último: <span className="num">{fmt1(last.value)} {unit}</span> · {formatDayMonth(last.date)}</>
           )
         ) : yesterday !== null ? (
           <>
@@ -252,7 +252,7 @@ function StepperField({
             Último: <span className="num">{fmt1(last.value)} {unit}</span> · {formatDayMonth(last.date)}
           </>
         ) : (
-          "Ainda sem registos."
+          "—"
         )}
         {week && (
           <span className="stepper__week">

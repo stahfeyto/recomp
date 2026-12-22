@@ -495,7 +495,7 @@
 .pill[data-state="todo"] {
   --pill-bg: var(--lime-400);
   padding: 0;
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 .pill__link {
@@ -542,7 +542,7 @@
 
 .pill__link:focus-visible {
   outline-offset: -3px;
-  outline-color: var(--ink);
+  outline-color: var(--on-accent);
 }
 
 .checkin {

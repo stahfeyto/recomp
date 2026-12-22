@@ -12,7 +12,7 @@ export function GoalsTimeline({
   today: string;
 }) {
   if (goals.length === 0) {
-    return <p className="text-ink-2">Ainda não há metas guardadas.</p>;
+    return <p className="text-ink-2">—</p>;
   }
   return (
     <ol className="timeline">

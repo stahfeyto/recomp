@@ -172,7 +172,7 @@
   height: 28px;
   border-radius: 50%;
   background: var(--lime-400);
-  color: var(--ink);
+  color: var(--on-accent);
   font-weight: 700;
   font-size: 0.875rem;
 }
@@ -259,7 +259,7 @@
 }
 
 .dock__link[aria-current="page"] {
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -375,7 +375,7 @@
 }
 .toast--success .toast__icon {
   background: var(--lime-400);
-  color: var(--ink);
+  color: var(--on-accent);
   box-shadow: 0 0 16px rgb(198 255 51 / 0.6);
 }
 .toast--error .toast__icon {

@@ -43,7 +43,6 @@ async function RegistarContent() {
       <section className="full" aria-labelledby="full-title">
         <header className="section-head">
           <h2 id="full-title">Medidas completas</h2>
-          <p className="section-head__meta">1× por semana: braço, peito, ombros e extras.</p>
         </header>
         <MeasurementForm today={data.today} lastValues={data.lastValues} />
       </section>

@@ -129,7 +129,7 @@ export function GoalEditor({
             <p id="goal-calories-hint" className="field__hint">
               {locked
                 ? "Calorias bloqueadas: ao mexer num macro, os outros dois ajustam-se."
-                : `Dos macros: ${computed} kcal (proteína e hidratos ×4, gordura ×9).`}
+                : `Dos macros:  kcal`}
             </p>
             {errors.calories && <p className="field__error">{errors.calories}</p>}
           </div>

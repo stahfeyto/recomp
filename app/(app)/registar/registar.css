@@ -135,7 +135,7 @@
   padding: 3px 9px;
   border-radius: 999px;
   background: var(--lime-400);
-  color: var(--ink);
+  color: var(--on-accent);
   font-size: 0.8125rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;

@@ -21,7 +21,7 @@ export function Sparkline({
   variant?: "hero" | "mini" | "md";
 }) {
   if (points.length < 2) {
-    return <p className="text-sm text-ink-2">A tendência aparece a partir do segundo registo.</p>;
+    return null;
   }
 
   const W = 240;

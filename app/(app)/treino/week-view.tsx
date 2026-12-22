@@ -114,7 +114,7 @@ export function WeekView({ week, todayWeekday }: { week: TrainingDayRow[]; today
                   </ol>
                 ) : (
                   <p className="day-card__empty">
-                    {d.type === "descanso" ? "Recuperar, dormir bem." : "Toca para adicionar exercícios."}
+                    {d.type === "descanso" ? "" : "—"}
                   </p>
                 )}
               </button>

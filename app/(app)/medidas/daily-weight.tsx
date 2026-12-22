@@ -60,7 +60,7 @@ export function DailyWeightCard({
           <span className="ml-2 text-xl text-ink-2">kg</span>
         </p>
       ) : (
-        <p className="text-ink-2">Ainda sem pesagens esta semana. Pesa-te de manhã, depois da casa de banho.</p>
+        <p className="num font-display text-5xl font-extrabold leading-none tracking-tight">—</p>
       )}
       {weekly && (
         <p className="-mt-2 text-sm text-ink-2">
@@ -92,8 +92,7 @@ export function DailyWeightCard({
         </ul>
       )}
 
-      <Dialog open={open} onClose={() => setOpen(false)} title="Pesagem diária" size="sm"
-        description="De manhã, em jejum. A app faz a média semanal.">
+      <Dialog open={open} onClose={() => setOpen(false)} title="Pesagem diária" size="sm">
         <DailyWeightForm today={today} defaultWeight={todayWeight?.weightKg} onDone={() => setOpen(false)} />
       </Dialog>
     </section>

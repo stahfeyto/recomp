@@ -21,7 +21,7 @@ export function HeroLine({
   label: string;
 }) {
   if (average.length < 2) {
-    return <p className="hero__empty">A linha aparece a partir do segundo dia com registo.</p>;
+    return null;
   }
 
   const W = 1000;

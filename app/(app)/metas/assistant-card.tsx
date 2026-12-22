@@ -101,7 +101,7 @@ export function AssistantCard({
                 </dd>
               </>
             ) : (
-              <dd className="assistant__note-sm">Ainda sem 4 semanas de registos</dd>
+              <dd className="assistant__note-sm">—</dd>
             )}
           </div>
           <div>
@@ -128,7 +128,6 @@ export function AssistantCard({
         <p className="text-sm text-ink-2">
           Próximo check-in daqui a <span className="num text-ink">{rec.daysUntilDue}</span>{" "}
           {rec.daysUntilDue === 1 ? "dia" : "dias"} ({formatDayMonth(dueDate.toISOString().slice(0, 10))}).
-          {next ? " Nessa altura podes aplicar o ajuste." : ""}
         </p>
       )}
 

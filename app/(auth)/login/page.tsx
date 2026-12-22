@@ -17,7 +17,6 @@ export default function LoginPage() {
       <div className="login-content">
         <Mark size={76} draw className="login-mark" />
         <h1 className="login-wordmark">RECOMP</h1>
-        <p className="login-lead">Cintura a descer, braço a subir.</p>
         <Suspense fallback={<div className="glass glass--strong login-card login-card--placeholder" />}>
           <LoginForm />
         </Suspense>

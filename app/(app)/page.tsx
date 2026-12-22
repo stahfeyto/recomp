@@ -61,7 +61,6 @@ async function Painel() {
         <Goals d={d} />
       </div>
       <Ratios d={d} />
-      <RoutineSection />
     </div>
   );
 }
@@ -124,7 +123,7 @@ function Hero({ d }: { d: DashboardData }) {
             <Deltas s={w} k="waistCm" unit="cm" />
           </>
         ) : (
-          <p className="hero__empty">Sem registos ainda. Regista a cintura de hoje para a média começar.</p>
+          <p className="hero__value"><span className="num">—</span></p>
         )}
         <HeroLine average={d.waistSpark} daily={d.waistDaily} unit="cm" label="Cintura nas últimas 8 semanas: média de 7 dias e medições diárias" />
       </div>
@@ -143,7 +142,7 @@ function Hero({ d }: { d: DashboardData }) {
             <Deltas s={p} k="weightKg" unit="kg" />
           </>
         ) : (
-          <p className="hero__empty">Sem pesagens ainda.</p>
+          <p className="hero__value hero__value--sm"><span className="num">—</span></p>
         )}
         <Sparkline variant="mini" id="weight" label="Média de 7 dias do peso nas últimas 8 semanas" unit="kg" points={d.weightSpark} />
       </aside>
@@ -213,7 +212,7 @@ function Ritual({ d }: { d: DashboardData }) {
               <p className="checkin__due">Check-in disponível</p>
             )
           ) : (
-            <p className="hero__empty">Define uma meta para começar a contagem.</p>
+            <p className="checkin__value"><span className="num">—</span></p>
           )}
           <StreakChip days={d.streak} />
           {c && c.daysLeft <= 0 ? (
@@ -269,12 +268,12 @@ function WeeklyStat({
           <p className="wstat__note">
             {s.fourWeeks
               ? `4 semanas: ${TREND_LABEL[s.fourWeeks.trend]} (${formatSigned(s.fourWeeks.delta)} cm)`
-              : "4 semanas: ainda sem dados suficientes."}
+              : null}
             {extra && <span className="block">{extra}</span>}
           </p>
         </>
       ) : (
-        <p className="hero__empty">Sem registos ainda.</p>
+        <p className="wstat__value"><span className="num">—</span></p>
       )}
     </div>
   );
@@ -338,16 +337,14 @@ function TodayTraining({ d }: { d: DashboardData }) {
               ))}
             </ol>
           ) : (
-            <p className="text-sm text-ink-2">
-              {t.type === "descanso" ? "Dia de descanso: recupera, dorme bem." : "Ainda sem exercícios para este dia."}
-            </p>
+            null
           )}
           <ButtonLink href="/treino" variant="secondary" className="justify-self-start">
             Ver plano semanal <ArrowRight />
           </ButtonLink>
         </div>
       ) : (
-        <p className="hero__empty">Sem plano para hoje.</p>
+        <p className="training__name">—</p>
       )}
     </section>
   );
@@ -370,7 +367,7 @@ function Goals({ d }: { d: DashboardData }) {
           </ButtonLink>
         </div>
       ) : (
-        <p className="hero__empty">Ainda não há metas ativas.</p>
+        <p className="energy__total"><span className="num">—</span></p>
       )}
     </section>
   );
@@ -398,7 +395,7 @@ function Ratios({ d }: { d: DashboardData }) {
               </p>
             </>
           ) : (
-            <p className="hero__empty">Precisa de ombros e cintura medidos.</p>
+            <p className="ratio__value num">—</p>
           )}
         </div>
         <div className="ratio">
@@ -414,7 +411,7 @@ function Ratios({ d }: { d: DashboardData }) {
               </p>
             </>
           ) : (
-            <p className="hero__empty">Precisa da cintura e da altura do perfil.</p>
+            <p className="ratio__value num">—</p>
           )}
         </div>
       </div>
@@ -423,28 +420,6 @@ function Ratios({ d }: { d: DashboardData }) {
 }
 
 /* ---------------------------------------------------------------- rotina */
-
-function RoutineSection() {
-  const items = [
-    "Pesar e medir a cintura todas as manhãs (a app faz as médias de 7 dias)",
-    "Braço, peito e ombros 1× por semana",
-    "Treino intenso: última série dos isolados até à falha",
-    "Creatina todos os dias",
-    "Dormir 7 a 9 horas",
-  ];
-  return (
-    <section aria-labelledby="routine-title">
-      <header className="section-head">
-        <h2 id="routine-title">Rotina</h2>
-      </header>
-      <ul className="routine">
-        {items.map((i) => (
-          <li key={i}>{i}</li>
-        ))}
-      </ul>
-    </section>
-  );
-}
 
 /* -------------------------------------------------------------- skeleton */
 

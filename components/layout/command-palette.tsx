@@ -196,7 +196,6 @@ export function CommandPalette() {
         open={weightOpen}
         onClose={() => setWeightOpen(false)}
         title="Pesagem diária"
-        description="De manhã, em jejum. A app faz a média semanal."
         size="sm"
       >
         {weightOpen && <DailyWeightForm today={todayInLisbon()} onDone={() => setWeightOpen(false)} />}

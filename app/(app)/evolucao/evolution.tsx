@@ -114,7 +114,6 @@ export function Evolution({ data }: { data: EvolutionData }) {
   }, [data, days]);
 
   const lastWA = view.waistArm.at(-1);
-  const canWiden = view.hasAny && period !== "all";
 
   return (
     <div className="grid gap-6">
@@ -179,7 +178,7 @@ export function Evolution({ data }: { data: EvolutionData }) {
             </details>
           </>
         ) : (
-          <EmptyChart canWiden={canWiden} />
+          <EmptyChart />
         )}
       </section>
 
@@ -205,7 +204,7 @@ export function Evolution({ data }: { data: EvolutionData }) {
               label="Cintura: medições diárias e média de 7 dias."
             />
           ) : (
-            <EmptyChart canWiden={canWiden} />
+            <EmptyChart />
           )}
         </section>
 
@@ -230,7 +229,7 @@ export function Evolution({ data }: { data: EvolutionData }) {
               label="Peso: pesagens diárias e média de 7 dias."
             />
           ) : (
-            <EmptyChart canWiden={canWiden} />
+            <EmptyChart />
           )}
         </section>
       </div>
@@ -243,7 +242,7 @@ export function Evolution({ data }: { data: EvolutionData }) {
         {view.ratios.length >= 2 ? (
           <RatioChart rows={view.ratios} domain={view.domain} ideal={SHOULDER_WAIST_IDEAL} />
         ) : (
-          <EmptyChart canWiden={canWiden} />
+          <EmptyChart />
         )}
       </section>
 
@@ -270,7 +269,7 @@ export function Evolution({ data }: { data: EvolutionData }) {
                 {points.length >= 2 ? (
                   <MeasureChart id={def.key} label={def.label} unit={def.unit} points={points} domain={view.domain} />
                 ) : (
-                  <p className="py-6 text-sm text-ink-2">Só um registo neste período.</p>
+                  <p className="py-6 text-sm text-ink-2">—</p>
                 )}
               </div>
             );
@@ -300,10 +299,10 @@ function Legend({ items }: { items: { label: string; color: string; shape?: "lin
   );
 }
 
-function EmptyChart({ canWiden }: { canWiden: boolean }) {
+function EmptyChart() {
   return (
     <p className="grid min-h-40 place-items-center text-center text-sm text-ink-2">
-      {canWiden ? "Precisa de pelo menos dois registos neste período. Experimenta “Tudo”." : "O gráfico aparece a partir do segundo registo."}
+      —
     </p>
   );
 }

@@ -107,9 +107,6 @@ export function DayEditor({ day, titleId, onClose }: { day: TrainingDayRow; titl
           <h3 id={`${uid}-ex-h`} className="text-lg">
             Exercícios
           </h3>
-          {day.exercises.length > 1 && (
-            <span className="text-xs text-ink-2">Arrasta pela pega para reordenar</span>
-          )}
         </div>
         {day.exercises.length > 0 ? (
           <SortableExercises
@@ -118,7 +115,7 @@ export function DayEditor({ day, titleId, onClose }: { day: TrainingDayRow; titl
             exercises={day.exercises}
           />
         ) : (
-          <p className="text-sm text-ink-2">Ainda sem exercícios neste dia.</p>
+          <p className="text-sm text-ink-2">—</p>
         )}
       </section>
 

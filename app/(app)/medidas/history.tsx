@@ -57,7 +57,7 @@ export function MeasurementHistory({
 
   if (rows.length === 0) {
     return (
-      <p className="text-ink-2">Ainda não há registos. O primeiro fica guardado assim que registares.</p>
+      <p className="text-ink-2">—</p>
     );
   }
 
@@ -139,7 +139,6 @@ export function MeasurementHistory({
         open={confirming !== null}
         onClose={() => setConfirming(null)}
         title="Apagar registo?"
-        description={confirming ? `O registo de ${formatDate(confirming.date)} sai do histórico. Podes anular logo a seguir.` : undefined}
         size="sm"
       >
         <div className="flex flex-wrap justify-end gap-2">
