@@ -56,7 +56,7 @@ export function MeasureChart({
               tickFormatter={(v: number) => formatDecimal(v)}
             />
             <Tooltip
-              cursor={{ stroke: "rgba(21,16,42,0.35)", strokeWidth: 1 }}
+              cursor={{ stroke: "var(--chart-zero)", strokeWidth: 1 }}
               content={(p) => {
                 const { active, label: t, payload } = p as unknown as TP;
                 if (!active || !payload?.length || t === undefined) return null;

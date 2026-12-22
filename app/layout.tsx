@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F3F1EB",
+  themeColor: "#ffffff",
   colorScheme: "light",
 };
 
@@ -39,8 +39,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="pt-PT"
       className={`${geist.variable} ${bricolage.variable} h-full antialiased`}
+      // O script abaixo pode pôr data-theme antes da hidratação; não é um erro.
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {/* Tema guardado (claro por defeito), aplicado antes do primeiro paint para não piscar. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{var t=localStorage.getItem("recomp-theme");if(t==="dark"){document.documentElement.dataset.theme="dark";var m=document.querySelector(\'meta[name="theme-color"]\');if(m)m.setAttribute("content","#0a0910")}}catch(e){}',
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

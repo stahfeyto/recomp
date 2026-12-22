@@ -8,7 +8,7 @@
   padding: 4px;
   border-radius: var(--r-md);
   background: var(--field-bg);
-  border: 1px solid rgb(21 16 42 / 0.16);
+  border: 1px solid rgb(var(--ink-rgb) / 0.16);
   justify-self: start;
 }
 
@@ -26,7 +26,7 @@
 @media (hover: hover) and (pointer: fine) {
   .evo-filters__btn:hover {
     color: var(--ink);
-    background: rgb(21 16 42 / 0.06);
+    background: rgb(var(--ink-rgb) / 0.06);
   }
 }
 
@@ -131,7 +131,7 @@
 .chart-frame__placeholder {
   height: 100%;
   border-radius: var(--r-sm);
-  background: rgb(21 16 42 / 0.03);
+  background: rgb(var(--ink-rgb) / 0.03);
 }
 
 .chart-frame .recharts-surface:focus,
@@ -149,9 +149,9 @@
   min-width: 160px;
   padding: 10px 12px;
   border-radius: var(--r-sm);
-  background: rgb(255 255 255 / 0.96);
+  background: rgb(var(--paper-rgb) / 0.96);
   border: 1px solid var(--line-strong);
-  box-shadow: 0 12px 32px -12px rgb(21 16 42 / 0.14);
+  box-shadow: 0 12px 32px -12px rgb(var(--shadow-rgb) / 0.14);
   font-size: 0.8125rem;
 }
 
@@ -210,7 +210,7 @@
   align-items: center;
   min-height: 44px;
   font-size: 0.875rem;
-  color: var(--violet-600);
+  color: var(--violet-ink);
   cursor: pointer;
 }
 
@@ -307,4 +307,33 @@ select.input {
   .chart-frame .recharts-surface {
     animation: none;
   }
+}
+
+/* ------------------------------------------------ secções (sem cartões) */
+
+.evo-section {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.evo-section .section-head {
+  margin-top: 0;
+}
+
+/* mini-gráficos: ladrilhos com uma régua em cima */
+.evo-mini {
+  display: grid;
+  gap: 10px;
+  padding: 14px 0 6px;
+  min-width: 0;
+  border-top: 1px solid var(--line);
+}
+
+.evo-mini h3 {
+  font-size: 1.0625rem;
+}
+
+.evo-table summary {
+  color: var(--violet-ink);
 }

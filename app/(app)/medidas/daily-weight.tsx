@@ -3,7 +3,6 @@
 import { Plus, Scale, Trash2 } from "lucide-react";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Dialog } from "@/components/ui/dialog";
 import { DailyWeightForm } from "@/components/forms/daily-weight-form";
 import { useToast } from "@/components/ui/toast";
@@ -48,17 +47,15 @@ export function DailyWeightCard({
   }
 
   return (
-    <Card className="grid content-start gap-5 p-6">
-      <div className="flex items-start justify-between gap-4">
-        <div className="grid gap-1">
-          <p className="eyebrow">Pesagem diária</p>
-          <h2 className="text-lg">Média dos últimos 7 dias</h2>
-        </div>
-        <Scale className="size-6 text-violet-600" aria-hidden="true" />
-      </div>
+    <section className="grid content-start gap-5" aria-labelledby="peso-h">
+      <header className="section-head section-head--row">
+        <h2 id="peso-h">Pesagem diária</h2>
+        <Scale className="size-5 text-violet-ink" aria-hidden="true" />
+      </header>
+      <p className="hero__label">Média dos últimos 7 dias</p>
 
       {weekly ? (
-        <p className="num font-display text-5xl font-medium leading-none">
+        <p className="num font-display text-5xl font-extrabold leading-none tracking-tight">
           {formatDecimal(weekly.value, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}
           <span className="ml-2 text-xl text-ink-2">kg</span>
         </p>
@@ -99,6 +96,6 @@ export function DailyWeightCard({
         description="De manhã, em jejum. A app faz a média semanal.">
         <DailyWeightForm today={today} defaultWeight={todayWeight?.weightKg} onDone={() => setOpen(false)} />
       </Dialog>
-    </Card>
+    </section>
   );
 }

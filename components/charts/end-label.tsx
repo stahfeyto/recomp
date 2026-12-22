@@ -19,7 +19,7 @@ export function EndLabel(props: {
       x={Number(x) + 8}
       y={Number(y)}
       dy={4}
-      fill="#15102A"
+      fill="var(--ink)"
       fontSize={12}
       fontWeight={600}
       style={{ fontVariantNumeric: "tabular-nums" }}

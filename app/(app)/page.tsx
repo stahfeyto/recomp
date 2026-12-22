@@ -332,7 +332,7 @@ function TodayTraining({ d }: { d: DashboardData }) {
                   <span className="font-medium">{e.name}</span>
                   <span className="num ml-auto text-sm text-ink-2">
                     {[e.sets && `${e.sets} ×`, e.reps].filter(Boolean).join(" ")}
-                    {e.toFailure && <span className="text-lime-700"> · até à falha</span>}
+                    {e.toFailure && <span className="text-lime-ink"> · até à falha</span>}
                   </span>
                 </li>
               ))}

@@ -1,5 +1,4 @@
 import { ArrowRight, Sparkles } from "lucide-react";
-import { Card } from "@/components/ui/card";
 import { DeltaBadge } from "@/components/ui/delta-badge";
 import { formatDayMonth, formatSigned } from "@/lib/format";
 import { RELIABILITY_LABEL, TREND_LABEL, toneOf } from "@/lib/metrics";
@@ -40,14 +39,14 @@ export function AssistantCard({
   const kg = (n: number) => formatDecimal(n, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
   return (
-    <Card className="assistant" data-tone={TONE[rec.kind]} spotlight={false}>
-      <div className="flex items-center justify-between gap-3">
-        <p className="eyebrow">Assistente de check-in</p>
-        <Sparkles className="size-5 text-lime-700" aria-hidden="true" />
-      </div>
+    <section className="assistant" data-tone={TONE[rec.kind]} aria-labelledby="assistant-h">
+      <header className="section-head section-head--first section-head--row">
+        <h2 id="assistant-h">Check-in</h2>
+        <Sparkles className="size-5 text-lime-ink" aria-hidden="true" />
+      </header>
 
       <div className="grid gap-2">
-        <h2 className="assistant__title">{rec.title}</h2>
+        <p className="assistant__title">{rec.title}</p>
         <p className="max-w-2xl text-ink/90">{rec.message}</p>
       </div>
 
@@ -134,6 +133,6 @@ export function AssistantCard({
       )}
 
       <AtypicalToggle key={`${week.atypical}-${week.reason ?? ""}`} atypical={week.atypical} reason={week.reason} />
-    </Card>
+    </section>
   );
 }

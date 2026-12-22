@@ -32,7 +32,7 @@
   line-height: 1;
   letter-spacing: -0.05em;
   color: transparent;
-  -webkit-text-stroke: 1px rgb(21 16 42 / 0.085);
+  -webkit-text-stroke: 1px rgb(var(--ink-rgb) / 0.085);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
@@ -136,7 +136,7 @@
   min-height: 34px;
   padding: 0 12px 0 10px;
   border-radius: 999px;
-  background: rgb(21 16 42 / 0.06);
+  background: rgb(var(--ink-rgb) / 0.06);
   font-size: 0.875rem;
   color: var(--ink-2);
   animation: rise-in 520ms var(--ease-enter) calc(320ms + var(--i, 0) * 100ms) both;
@@ -309,7 +309,7 @@
   border-radius: 50%;
   background: var(--ink);
   opacity: 0.8;
-  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.7);
+  box-shadow: 0 0 0 2px rgb(var(--paper-rgb) / 0.7);
   animation: dot-pop 360ms var(--ease-enter) calc(720ms + var(--i, 0) * 26ms) both;
 }
 
@@ -455,8 +455,8 @@
   border-radius: 999px;
   background: var(--pill-bg, var(--paper-3));
   box-shadow:
-    inset 0 1px 0 rgb(21 16 42 / 0.06),
-    0 -16px 36px -14px rgb(21 16 42 / 0.16);
+    inset 0 1px 0 rgb(var(--ink-rgb) / 0.06),
+    0 -16px 36px -14px rgb(var(--shadow-rgb) / 0.16);
   font-size: 1.0625rem;
   font-weight: 600;
 }
@@ -466,11 +466,11 @@
 }
 
 .pill[data-state="done"]:nth-child(odd) {
-  --pill-bg: #ece8f8;
+  --pill-bg: var(--pill-a);
 }
 
 .pill[data-state="done"]:nth-child(even) {
-  --pill-bg: #e2dcf2;
+  --pill-bg: var(--pill-b);
 }
 
 .pill__meta {
@@ -489,7 +489,7 @@
 }
 
 .pill[data-state="done"] .pill__meta svg {
-  color: var(--lime-700);
+  color: var(--lime-ink);
 }
 
 .pill[data-state="todo"] {
@@ -573,7 +573,7 @@
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 1.5rem;
-  color: var(--lime-700);
+  color: var(--lime-ink);
 }
 
 @media (min-width: 1024px) {
@@ -700,7 +700,7 @@
   height: 16px;
   margin-right: 2px;
   vertical-align: -3px;
-  color: var(--violet-600);
+  color: var(--violet-ink);
 }
 
 /* barra de energia (macros) */
@@ -839,7 +839,7 @@
   position: relative;
   height: 8px;
   border-radius: 8px;
-  background: rgb(21 16 42 / 0.1);
+  background: rgb(var(--ink-rgb) / 0.1);
 }
 
 .ratio-meter--zone .ratio-meter__track {
@@ -904,7 +904,7 @@
   position: absolute;
   left: var(--m);
   translate: -50% 0;
-  color: var(--lime-700);
+  color: var(--lime-ink);
   white-space: nowrap;
 }
 
@@ -966,7 +966,7 @@
   border-radius: 50%;
   font-size: 0.75rem;
   background: rgb(155 107 255 / 0.18);
-  color: var(--violet-600);
+  color: var(--violet-ink);
   flex: none;
 }
 

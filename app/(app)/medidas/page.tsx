@@ -2,7 +2,6 @@ import { Plus } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ButtonLink } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getMeasurementsPageData } from "@/lib/data/measurements";
@@ -35,15 +34,13 @@ async function MedidasContent() {
   const data = await getMeasurementsPageData();
   return (
     <div className="grid gap-10">
-      <section aria-labelledby="historico-h" className="grid gap-4">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 id="historico-h" className="text-xl">
-            Medidas
-          </h2>
+      <section aria-labelledby="historico-h" className="grid gap-2">
+        <header className="section-head section-head--first section-head--row">
+          <h2 id="historico-h">Medidas</h2>
           <p className="text-sm text-ink-2">
             {data.measurements.length} {data.measurements.length === 1 ? "registo" : "registos"}
           </p>
-        </div>
+        </header>
         <MeasurementHistory rows={data.measurements} today={data.today} />
       </section>
 
@@ -65,10 +62,10 @@ function MedidasSkeleton() {
         <Skeleton height={140} radius={20} />
         <Skeleton height={140} radius={20} />
       </div>
-      <Card className="grid content-start gap-4 p-6" spotlight={false}>
+      <div className="grid content-start gap-4 p-6">
         <Skeleton width="40%" height={14} />
         <Skeleton width="60%" height={48} radius={12} />
-      </Card>
+      </div>
     </div>
   );
 }

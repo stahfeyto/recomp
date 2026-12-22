@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Card } from "@/components/ui/card";
 import { DeltaBadge } from "@/components/ui/delta-badge";
 import { SHOULDER_WAIST_IDEAL, WAIST_HEIGHT_HEALTHY } from "@/lib/calculations";
 import type { EvolutionMeasurement } from "@/lib/data/evolution";
@@ -52,10 +51,10 @@ export function Comparator({
 
   if (dates.length < 2) {
     return (
-      <Card className="evo-card" spotlight={false}>
-        <h2 className="text-xl">Antes / Agora</h2>
+      <section className="evo-section">
+        <header className="section-head"><h2>Antes / Agora</h2></header>
         <p className="text-sm text-ink-2">Precisa de pelo menos dois registos.</p>
-      </Card>
+      </section>
     );
   }
 
@@ -87,11 +86,9 @@ export function Comparator({
   };
 
   return (
-    <Card className="evo-card" spotlight={false}>
-      <header className="evo-card__head">
-        <div className="grid gap-1">
-          <h2 className="text-xl">Antes / Agora</h2>
-        </div>
+    <section className="evo-section">
+      <header className="section-head">
+        <h2>Antes / Agora</h2>
       </header>
 
       <div className="comparator__pickers">
@@ -173,7 +170,7 @@ export function Comparator({
           </tbody>
         </table>
       </div>
-    </Card>
+    </section>
   );
 }
 

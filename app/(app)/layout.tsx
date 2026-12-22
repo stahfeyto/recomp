@@ -8,6 +8,7 @@ import { InstallApp } from "@/components/layout/install-app";
 import { LoginReveal } from "@/components/layout/login-reveal";
 import { Providers } from "@/components/layout/providers";
 import { SpotlightLayer } from "@/components/layout/spotlight-layer";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import "./app-shell.css";
 
 /**
@@ -29,6 +30,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         </Link>
         <div className="app-header__actions">
           <InstallApp />
+          <ThemeToggle />
           <CommandPaletteTrigger />
           <AccountMenu />
         </div>

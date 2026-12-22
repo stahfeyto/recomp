@@ -1,19 +1,19 @@
 import { formatDayMonth } from "@/lib/format";
 
 /**
- * Cores dos gráficos (tema claro, superfície branca).
- * Violeta = série principal (média de 7 dias, medidas); lima escuro = segunda
- * série (braço) e limiares. Separam-se bem em matiz e luminosidade.
+ * Cores dos gráficos: vêm dos tokens do tema (claro/escuro) em globals.css.
+ * Violeta = série principal (média de 7 dias, medidas); lima = segunda série
+ * (braço) e limiares. As variáveis CSS funcionam nos atributos do SVG.
  */
 export const CHART = {
-  violet: "#7D39EB",
-  lime: "#6FA300",
-  grid: "rgba(21, 16, 42, 0.08)",
-  axis: "#625C78",
-  surface: "#FFFFFF",
-  annotation: "rgba(98, 92, 120, 0.45)",
-  threshold: "#4F7A00",
-  dot: "rgba(98, 92, 120, 0.6)",
+  violet: "var(--chart-violet)",
+  lime: "var(--chart-lime)",
+  grid: "var(--chart-grid)",
+  axis: "var(--chart-axis)",
+  surface: "var(--chart-surface)",
+  annotation: "var(--chart-annotation)",
+  threshold: "var(--chart-threshold)",
+  dot: "var(--chart-dot)",
 } as const;
 
 export const axisTick = { fill: CHART.axis, fontSize: 12 } as const;

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ============================================================================
- * RECOMP — design system (tema claro)
+ * RECOMP — design system (tema claro por defeito, escuro à escolha)
  * Papel "branco sujo" e tinta ameixa. Violeta faz a estrutura (botões, item
  * ativo, linhas); lima aparece só onde há vitória ou ação, como preenchimento
  * com texto escuro (em texto usa-se o lima escuro); coral só na tendência má.
@@ -10,39 +10,55 @@
  * ========================================================================== */
 
 :root {
-  /* Papel: fundo "branco sujo" quente e superfícies */
-  --paper: #f3f1eb; /* fundo da página */
-  --paper-2: #faf9f6; /* superfícies elevadas, campos */
-  --paper-3: #ebe8e0; /* faixas, pílulas feitas, pistas */
-  --paper-4: #e1ddd3;
+  /* ---- Tema claro (por defeito): branco puro, tinta ameixa ---- */
+  --paper: #ffffff; /* fundo da página */
+  --paper-2: #f7f6fb; /* campos, superfícies elevadas */
+  --paper-3: #efedf5; /* faixas, pílulas feitas, pistas */
+  --paper-4: #e6e3ef;
+  --paper-rgb: 255 255 255; /* superfícies translúcidas: rgb(var(--paper-rgb) / a) */
 
-  /* Tinta: texto */
-  --ink: #15102a; /* texto principal (ameixa quase preto) */
-  --ink-2: #625c78; /* texto secundário (≈ 6:1 sobre papel) */
+  --ink: #15102a; /* texto principal */
+  --ink-2: #625c78; /* texto secundário (≈ 6:1) */
+  --ink-rgb: 21 16 42; /* linhas, fundos de botão, tintas: rgb(var(--ink-rgb) / a) */
+  --shadow-rgb: 21 16 42; /* sombras: sempre escuras */
 
   /* Violeta: estrutura */
-  --violet-600: #6a2bd9; /* texto violeta (≈ 7:1), pressionado */
+  --violet-600: #6a2bd9;
   --violet-500: #7d39eb; /* botão primário (texto branco ≈ 5,8:1) */
   --violet-400: #9b6bff; /* brilhos, linhas de gráfico, ícones */
-  --violet-300: #b99cff; /* só em brilhos e tintas */
+  --violet-300: #b99cff;
+  --violet-ink: #6a2bd9; /* violeta como texto (≈ 7:1) */
 
-  /* Lima: vitória e ação principal. Como preenchimento (texto escuro por cima);
-     em texto usa-se o lima escuro, porque o claro não se lê sobre papel. */
+  /* Lima: vitória e ação principal (preenchimentos com texto escuro) */
   --lime-400: #c6ff33;
   --lime-300: #d9ff70;
-  --lime-700: #4f7a00; /* texto "bom" (≈ 5:1) */
+  --lime-ink: #4f7a00; /* lima como texto (≈ 5:1) */
 
   /* Coral: tendência má */
-  --coral-500: #ff5c6c; /* preenchimentos */
-  --coral-700: #c2283d; /* texto (≈ 5,7:1) */
+  --coral-500: #ff5c6c;
   --coral-300: #ff93a0;
+  --coral-ink: #c2283d; /* coral como texto (≈ 5,7:1) */
 
   /* Superfícies */
-  --line: rgb(21 16 42 / 0.12);
-  --line-strong: rgb(21 16 42 / 0.2);
-  --glass-bg: rgb(255 255 255 / 0.72);
-  --glass-bg-strong: rgb(255 255 255 / 0.9);
-  --field-bg: rgb(255 255 255 / 0.75);
+  --line: rgb(var(--ink-rgb) / 0.12);
+  --line-strong: rgb(var(--ink-rgb) / 0.2);
+  --glass-bg: rgb(var(--paper-rgb) / 0.78);
+  --glass-bg-strong: rgb(var(--paper-rgb) / 0.92);
+  --field-bg: rgb(var(--paper-rgb) / 0.9);
+  --pill-a: #f1eef9; /* pílulas feitas (alternam) */
+  --pill-b: #e7e2f4;
+  --arc-bright: #ffffff; /* ponto mais claro do arco do login */
+
+  /* Gráficos */
+  --chart-violet: #7d39eb;
+  --chart-lime: #6fa300;
+  --chart-grid: rgb(var(--ink-rgb) / 0.08);
+  --chart-axis: #625c78;
+  --chart-surface: #ffffff;
+  --chart-annotation: rgb(98 92 120 / 0.45);
+  --chart-threshold: #4f7a00;
+  --chart-dot: rgb(98 92 120 / 0.6);
+  --chart-zero: rgb(var(--ink-rgb) / 0.22);
 
   /* Raios */
   --r-sm: 10px;
@@ -63,6 +79,45 @@
   --rail-w: 96px;
 
   color-scheme: light;
+}
+
+/* ---- Tema escuro (escolhido pelo utilizador; guardado no telemóvel/PC) ---- */
+:root[data-theme="dark"] {
+  --paper: #0a0910;
+  --paper-2: #14111f;
+  --paper-3: #1d1830;
+  --paper-4: #27203d;
+  --paper-rgb: 20 17 31;
+
+  --ink: #f3f0ff;
+  --ink-2: #b8b0d4;
+  --ink-rgb: 243 240 255;
+  --shadow-rgb: 0 0 0;
+
+  --violet-ink: #b99cff;
+  --lime-ink: #c6ff33;
+  --coral-ink: #ff93a0;
+
+  --line: rgb(243 240 255 / 0.12);
+  --line-strong: rgb(243 240 255 / 0.2);
+  --glass-bg: rgb(20 17 31 / 0.78);
+  --glass-bg-strong: rgb(16 13 26 / 0.9);
+  --field-bg: rgb(7 6 11 / 0.55);
+  --pill-a: #1a1430;
+  --pill-b: #251c3f;
+  --arc-bright: #f3f0ff;
+
+  --chart-violet: #9b6bff;
+  --chart-lime: #c6ff33;
+  --chart-grid: rgb(243 240 255 / 0.08);
+  --chart-axis: #b8b0d4;
+  --chart-surface: #141022;
+  --chart-annotation: rgb(184 176 212 / 0.45);
+  --chart-threshold: #c6ff33;
+  --chart-dot: rgb(184 176 212 / 0.6);
+  --chart-zero: rgb(243 240 255 / 0.22);
+
+  color-scheme: dark;
 }
 
 @media (min-width: 768px) {
@@ -87,12 +142,13 @@
   --color-violet-500: var(--violet-500);
   --color-violet-400: var(--violet-400);
   --color-violet-300: var(--violet-300);
+  --color-violet-ink: var(--violet-ink);
   --color-lime-400: var(--lime-400);
   --color-lime-300: var(--lime-300);
-  --color-lime-700: var(--lime-700);
+  --color-lime-ink: var(--lime-ink);
   --color-coral-500: var(--coral-500);
-  --color-coral-700: var(--coral-700);
   --color-coral-300: var(--coral-300);
+  --color-coral-ink: var(--coral-ink);
   --color-line: var(--line);
 
   /* Macros: proteína = violeta, hidratos = lima, gordura = coral */
@@ -222,8 +278,8 @@ input,
     border-radius: var(--r-lg);
     backdrop-filter: blur(18px) saturate(1.25);
     box-shadow:
-      inset 0 1px 0 rgb(21 16 42 / 0.06),
-      0 24px 60px -24px rgb(21 16 42 / 0.14);
+      inset 0 1px 0 rgb(var(--ink-rgb) / 0.06),
+      0 24px 60px -24px rgb(var(--shadow-rgb) / 0.14);
   }
 
   /* Borda de 1px em gradiente: luz em cima à esquerda, violeta em baixo à direita */
@@ -236,8 +292,8 @@ input,
     border-radius: inherit;
     background: linear-gradient(
       160deg,
-      rgb(21 16 42 / 0.22),
-      rgb(21 16 42 / 0.05) 38%,
+      rgb(var(--ink-rgb) / 0.22),
+      rgb(var(--ink-rgb) / 0.05) 38%,
       rgb(155 107 255 / 0.06) 62%,
       rgb(155 107 255 / 0.4)
     );
@@ -297,7 +353,7 @@ input,
 
   .btn {
     --btn-bg: transparent;
-    --btn-bg-hover: rgb(21 16 42 / 0.08);
+    --btn-bg-hover: rgb(var(--ink-rgb) / 0.08);
     --btn-fg: var(--ink);
     position: relative;
     display: inline-flex;
@@ -361,12 +417,12 @@ input,
     }
   }
   .btn--secondary {
-    --btn-bg: rgb(21 16 42 / 0.05);
-    --btn-bg-hover: rgb(21 16 42 / 0.11);
+    --btn-bg: rgb(var(--ink-rgb) / 0.05);
+    --btn-bg-hover: rgb(var(--ink-rgb) / 0.11);
     border: 1px solid var(--line-strong);
   }
   .btn--ghost {
-    --btn-bg-hover: rgb(21 16 42 / 0.08);
+    --btn-bg-hover: rgb(var(--ink-rgb) / 0.08);
     padding: 0 12px;
   }
   .btn--danger {
@@ -428,7 +484,7 @@ input,
   }
   .field__error {
     font-size: 0.8125rem;
-    color: var(--coral-700);
+    color: var(--coral-ink);
   }
 
   .input {
@@ -436,7 +492,7 @@ input,
     height: 48px;
     padding: 0 14px;
     border-radius: var(--r-md);
-    border: 1px solid rgb(21 16 42 / 0.16);
+    border: 1px solid rgb(var(--ink-rgb) / 0.16);
     background: var(--field-bg);
     color: var(--ink);
     font-size: 1rem;
@@ -509,7 +565,7 @@ input,
     position: relative;
     overflow: hidden;
     border-radius: var(--r-sm);
-    background: rgb(21 16 42 / 0.06);
+    background: rgb(var(--ink-rgb) / 0.06);
   }
   .skeleton::after {
     content: "";
@@ -518,7 +574,7 @@ input,
     background: linear-gradient(
       90deg,
       transparent,
-      rgb(21 16 42 / 0.08),
+      rgb(var(--ink-rgb) / 0.08),
       transparent
     );
     transform: translateX(-100%);
@@ -587,7 +643,7 @@ input,
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--ink-2);
-    background: rgb(21 16 42 / 0.07);
+    background: rgb(var(--ink-rgb) / 0.07);
     white-space: nowrap;
   }
   .streak svg {
@@ -595,7 +651,7 @@ input,
     height: 14px;
   }
   .streak--hot {
-    color: var(--lime-700);
+    color: var(--lime-ink);
     background: rgb(198 255 51 / 0.12);
   }
   .streak--hot svg {
@@ -614,12 +670,12 @@ input,
     padding: 0;
     color: var(--ink);
     border-radius: var(--r-xl) var(--r-xl) 0 0;
-    background: rgb(255 255 255 / 0.97);
+    background: rgb(var(--paper-rgb) / 0.97);
     overflow: auto;
     overscroll-behavior: contain;
   }
   .dialog::backdrop {
-    background: rgb(21 16 42 / 0.45);
+    background: rgb(var(--shadow-rgb) / 0.45);
     backdrop-filter: blur(6px);
   }
   .dialog[open] {
@@ -681,18 +737,18 @@ input,
   }
   .type-badge[data-tone="violet"] {
     background: rgb(125 57 235 / 0.15);
-    color: var(--violet-600);
+    color: var(--violet-ink);
   }
   .type-badge[data-tone="lime"] {
     background: rgb(198 255 51 / 0.14);
-    color: var(--lime-700);
+    color: var(--lime-ink);
   }
   .type-badge[data-tone="ice"] {
-    background: rgb(21 16 42 / 0.1);
+    background: rgb(var(--ink-rgb) / 0.1);
     color: var(--ink);
   }
   .type-badge[data-tone="muted"] {
-    background: rgb(21 16 42 / 0.06);
+    background: rgb(var(--ink-rgb) / 0.06);
     color: var(--ink-2);
   }
 
@@ -711,8 +767,8 @@ input,
     height: 14px;
     flex: none;
   }
-  .delta--good { color: var(--lime-700); }
-  .delta--bad { color: var(--coral-700); }
+  .delta--good { color: var(--lime-ink); }
+  .delta--bad { color: var(--coral-ink); }
   .delta--same,
   .delta--neutral { color: var(--ink-2); font-weight: 500; }
 
@@ -724,7 +780,7 @@ input,
     padding: 4px;
     border-radius: var(--r-md);
     background: var(--field-bg);
-    border: 1px solid rgb(21 16 42 / 0.14);
+    border: 1px solid rgb(var(--ink-rgb) / 0.14);
   }
   .segmented label {
     position: relative;
@@ -1020,7 +1076,7 @@ input,
   height: 52px;
   padding: 0 14px 0 42px;
   border-radius: var(--r-md);
-  border: 1px solid rgb(21 16 42 / 0.16);
+  border: 1px solid rgb(var(--ink-rgb) / 0.16);
   background: var(--field-bg);
   color: var(--ink);
   font-size: 1rem;

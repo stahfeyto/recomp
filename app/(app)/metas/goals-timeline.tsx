@@ -1,4 +1,3 @@
-import { Card } from "@/components/ui/card";
 import type { GoalsPageData } from "@/lib/data/goals";
 import { formatDate } from "@/lib/format";
 
@@ -13,7 +12,7 @@ export function GoalsTimeline({
   today: string;
 }) {
   if (goals.length === 0) {
-    return <Card className="p-6 text-ink-2">Ainda não há metas guardadas.</Card>;
+    return <p className="text-ink-2">Ainda não há metas guardadas.</p>;
   }
   return (
     <ol className="timeline">
@@ -22,7 +21,7 @@ export function GoalsTimeline({
         return (
           <li key={g.id} className="timeline__item" data-state={state}>
             <span className="timeline__dot" aria-hidden="true" />
-            <Card className="timeline__card" spotlight={false}>
+            <div className="timeline__card">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <h3 className="text-base">{g.label}</h3>
                 {state === "active" && <span className="timeline__badge timeline__badge--active">Em vigor</span>}
@@ -43,7 +42,7 @@ export function GoalsTimeline({
                 </span>
               </p>
               {g.notes && <p className="text-sm text-ink-2">{g.notes}</p>}
-            </Card>
+            </div>
           </li>
         );
       })}

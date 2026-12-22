@@ -3,7 +3,6 @@
 import { Pencil, Trash2, TriangleAlert } from "lucide-react";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Dialog } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
 import { lastKnownValues } from "@/lib/calculations";
@@ -58,9 +57,7 @@ export function MeasurementHistory({
 
   if (rows.length === 0) {
     return (
-      <Card className="p-6 text-ink-2">
-        Ainda não há registos. O primeiro fica guardado assim que gravares o formulário acima.
-      </Card>
+      <p className="text-ink-2">Ainda não há registos. O primeiro fica guardado assim que registares.</p>
     );
   }
 
@@ -72,7 +69,7 @@ export function MeasurementHistory({
           const shown = MEASURES.filter((m) => typeof row[m.key] === "number");
           return (
             <li key={row.id}>
-              <Card as="article" className="history__item" aria-labelledby={`h-${row.id}`}>
+              <article className="history__item" aria-labelledby={`h-`}>
                 <header className="history__head">
                   <h3 id={`h-${row.id}`} className="history__date">
                     {formatDate(row.date)}
@@ -115,7 +112,7 @@ export function MeasurementHistory({
                 </dl>
 
                 {row.notes && <p className="history__notes">{row.notes}</p>}
-              </Card>
+              </article>
             </li>
           );
         })}

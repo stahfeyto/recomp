@@ -7,7 +7,6 @@ import type { MeasurePoint } from "@/components/charts/measure-chart";
 import type { RatioRow } from "@/components/charts/ratio-chart";
 import { CHART } from "@/components/charts/theme";
 import type { GoalMark, WaistArmRow } from "@/components/charts/waist-arm-chart";
-import { Card } from "@/components/ui/card";
 import { SHOULDER_WAIST_IDEAL, isoToTime, periodStart } from "@/lib/calculations";
 import type { EvolutionData } from "@/lib/data/evolution";
 import { formatDate, formatSigned } from "@/lib/format";
@@ -134,11 +133,9 @@ export function Evolution({ data }: { data: EvolutionData }) {
       </div>
 
       {/* Cintura vs braço */}
-      <Card className="evo-card" spotlight={false}>
-        <header className="evo-card__head">
-          <div className="grid gap-1">
-            <h2 className="text-xl">Cintura vs braço</h2>
-          </div>
+      <section className="evo-section">
+        <header className="section-head section-head--row">
+          <h2>Cintura vs braço</h2>
           <Legend
             items={[
               { label: "Cintura (média 7 dias)", color: CHART.violet },
@@ -184,15 +181,13 @@ export function Evolution({ data }: { data: EvolutionData }) {
         ) : (
           <EmptyChart canWiden={canWiden} />
         )}
-      </Card>
+      </section>
 
       <div className="evo-pair">
         {/* Cintura diária */}
-        <Card className="evo-card" spotlight={false}>
-          <header className="evo-card__head">
-            <div className="grid gap-1">
-              <h2 className="text-xl">Cintura</h2>
-            </div>
+        <section className="evo-section">
+          <header className="section-head section-head--row">
+            <h2>Cintura</h2>
             <Legend
               items={[
                 { label: "Média 7 dias", color: CHART.violet },
@@ -212,14 +207,12 @@ export function Evolution({ data }: { data: EvolutionData }) {
           ) : (
             <EmptyChart canWiden={canWiden} />
           )}
-        </Card>
+        </section>
 
         {/* Peso */}
-        <Card className="evo-card" spotlight={false}>
-          <header className="evo-card__head">
-            <div className="grid gap-1">
-              <h2 className="text-xl">Peso</h2>
-            </div>
+        <section className="evo-section">
+          <header className="section-head section-head--row">
+            <h2>Peso</h2>
             <Legend
               items={[
                 { label: "Média 7 dias", color: CHART.violet },
@@ -239,34 +232,32 @@ export function Evolution({ data }: { data: EvolutionData }) {
           ) : (
             <EmptyChart canWiden={canWiden} />
           )}
-        </Card>
+        </section>
       </div>
 
       {/* Proporção */}
-      <Card className="evo-card" spotlight={false}>
-        <header className="evo-card__head">
-          <div className="grid gap-1">
-            <h2 className="text-xl">Ombros / cintura</h2>
-          </div>
+      <section className="evo-section">
+        <header className="section-head section-head--row">
+          <h2>Ombros / cintura</h2>
         </header>
         {view.ratios.length >= 2 ? (
           <RatioChart rows={view.ratios} domain={view.domain} ideal={SHOULDER_WAIST_IDEAL} />
         ) : (
           <EmptyChart canWiden={canWiden} />
         )}
-      </Card>
+      </section>
 
       {/* Medidas semanais */}
-      <section aria-labelledby="medidas-h" className="grid gap-4">
-        <h2 id="medidas-h" className="text-xl">
-          Medidas semanais
-        </h2>
+      <section aria-labelledby="medidas-h" className="evo-section">
+        <header className="section-head">
+          <h2 id="medidas-h">Medidas semanais</h2>
+        </header>
         <div className="evo-grid">
           {view.perMeasure.map(({ def, points }) => {
             const last = points.at(-1)!;
             const first = points[0];
             return (
-              <Card key={def.key} className="evo-mini" spotlight={false}>
+              <div key={def.key} className="evo-mini">
                 <div className="flex items-baseline justify-between gap-3">
                   <h3 className="text-base">{def.label.replace(/ \(.*\)$/, "")}</h3>
                   <p className="num text-sm">
@@ -281,7 +272,7 @@ export function Evolution({ data }: { data: EvolutionData }) {
                 ) : (
                   <p className="py-6 text-sm text-ink-2">Só um registo neste período.</p>
                 )}
-              </Card>
+              </div>
             );
           })}
         </div>

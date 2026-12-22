@@ -51,7 +51,7 @@
 .measure-form__bar {
   height: 4px;
   border-radius: 4px;
-  background: rgb(21 16 42 / 0.1);
+  background: rgb(var(--ink-rgb) / 0.1);
   overflow: hidden;
 }
 
@@ -146,7 +146,7 @@
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--coral-700);
+  color: var(--coral-ink);
   background: rgb(255 92 108 / 0.12);
 }
 
@@ -237,4 +237,20 @@
   .celebration {
     display: none;
   }
+}
+
+/* ------------------------------------------------ histórico em linhas */
+
+.history {
+  gap: 0;
+}
+
+.history__item {
+  padding: 18px 0 22px;
+  border-top: 1px solid var(--line);
+}
+
+.history__item:first-child {
+  border-top: 0;
+  padding-top: 6px;
 }

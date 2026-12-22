@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Card } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getGoalsPageData } from "@/lib/data/goals";
@@ -30,24 +29,24 @@ async function MetasContent() {
     <div className="grid gap-10">
       <AssistantCard rec={d.recommendation} active={d.active} today={d.today} week={d.currentWeek} />
 
-      <section aria-labelledby="editor-h" className="grid gap-4">
-        <h2 id="editor-h" className="text-xl">
-          Editar metas
-        </h2>
-        <Card className="p-5 sm:p-6" spotlight={false}>
+      <section aria-labelledby="editor-h" className="grid gap-5">
+        <header className="section-head">
+          <h2 id="editor-h">Editar metas</h2>
+        </header>
+        <div className="goal-editor-wrap">
           <GoalEditor
             key={d.active?.id ?? "nova"}
             active={d.active}
             today={d.today}
             weightKg={d.weightKg}
           />
-        </Card>
+        </div>
       </section>
 
-      <section aria-labelledby="historico-metas-h" className="grid gap-4">
-        <h2 id="historico-metas-h" className="text-xl">
-          Histórico
-        </h2>
+      <section aria-labelledby="historico-metas-h" className="grid gap-5">
+        <header className="section-head">
+          <h2 id="historico-metas-h">Histórico</h2>
+        </header>
         <GoalsTimeline goals={d.history} activeId={d.active?.id ?? null} today={d.today} />
       </section>
     </div>
@@ -57,16 +56,16 @@ async function MetasContent() {
 function MetasSkeleton() {
   return (
     <div className="grid gap-10" aria-busy="true" aria-label="A carregar metas">
-      <Card className="grid gap-4 p-6" spotlight={false}>
+      <div className="grid gap-4 p-6">
         <Skeleton width="25%" height={12} />
         <Skeleton width="55%" height={28} radius={8} />
         <Skeleton height={14} />
-      </Card>
-      <Card className="grid gap-4 p-6" spotlight={false}>
+      </div>
+      <div className="grid gap-4 p-6">
         <Skeleton width={200} height={200} radius={999} />
         <Skeleton height={44} radius={12} />
         <Skeleton height={44} radius={12} />
-      </Card>
+      </div>
     </div>
   );
 }
