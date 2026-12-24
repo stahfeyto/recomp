@@ -57,7 +57,7 @@ export function MeasurementHistory({
 
   if (rows.length === 0) {
     return (
-      <p className="text-ink-2">—</p>
+      <p className="card history__empty">Ainda sem registos.</p>
     );
   }
 
@@ -69,7 +69,7 @@ export function MeasurementHistory({
           const shown = MEASURES.filter((m) => typeof row[m.key] === "number");
           return (
             <li key={row.id}>
-              <article className="history__item" aria-labelledby={`h-`}>
+              <article className="history__item" aria-labelledby={`h-${row.id}`}>
                 <header className="history__head">
                   <h3 id={`h-${row.id}`} className="history__date">
                     {formatDate(row.date)}
@@ -97,9 +97,10 @@ export function MeasurementHistory({
                     const c = prev ? comparePoints({ date: row.date, value }, prev) : null;
                     return (
                       <div key={m.key} className="history__cell">
-                        <dt className="text-sm text-ink-2">{m.short}</dt>
-                        <dd className="num text-lg font-medium">
-                          {formatDecimal(value)} <span className="text-sm text-ink-2">{m.unit}</span>
+                        <dt className="history__label">{m.short}</dt>
+                        <dd className="figure history__value">
+                          {formatDecimal(value)}
+                          <span className="figure__unit">{m.unit}</span>
                         </dd>
                         {c && (
                           <dd>

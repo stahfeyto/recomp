@@ -47,37 +47,40 @@ export function DailyWeightCard({
   }
 
   return (
-    <section className="grid content-start gap-5" aria-labelledby="peso-h">
-      <header className="section-head section-head--row">
+    <section className="medidas__weight" aria-labelledby="peso-h">
+      <header className="section-head section-head--first section-head--row">
         <h2 id="peso-h">Pesagem diária</h2>
-        <Scale className="size-5 text-violet-ink" aria-hidden="true" />
+        <Scale className="size-5 text-ink-2" aria-hidden="true" />
       </header>
-      <p className="hero__label">Média dos últimos 7 dias</p>
+      <div className="card weight-card">
+        <p className="stat-label">Média de 7 dias</p>
 
       {weekly ? (
-        <p className="num font-display text-5xl font-extrabold leading-none tracking-tight">
+        <p className="figure weight-card__value">
           {formatDecimal(weekly.value, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}
-          <span className="ml-2 text-xl text-ink-2">kg</span>
+          <span className="figure__unit">kg</span>
         </p>
       ) : (
-        <p className="num font-display text-5xl font-extrabold leading-none tracking-tight">—</p>
+        <p className="figure weight-card__value">
+          <span className="figure__empty">—</span>
+        </p>
       )}
       {weekly && (
-        <p className="-mt-2 text-sm text-ink-2">
+        <p className="weight-card__count">
           {weekly.count} {weekly.count === 1 ? "pesagem" : "pesagens"} nos últimos 7 dias
         </p>
       )}
 
-      <Button variant={todayWeight ? "secondary" : "primary"} onClick={() => setOpen(true)}>
+      <Button variant={todayWeight ? "secondary" : "primary"} block onClick={() => setOpen(true)}>
         <Plus /> {todayWeight ? `Hoje: ${formatDecimal(todayWeight.weightKg)} kg · alterar` : "Registar pesagem de hoje"}
       </Button>
 
       {recent.length > 0 && (
-        <ul className="grid gap-1" aria-label="Últimas pesagens">
+        <ul className="weight-card__list" aria-label="Últimas pesagens">
           {recent.slice(0, 7).map((w) => (
-            <li key={w.id} className="flex items-center gap-3 rounded-lg py-1 pl-1">
-              <span className="w-20 text-sm text-ink-2">{formatDayMonth(w.date)}</span>
-              <span className="num font-medium">{formatDecimal(w.weightKg)} kg</span>
+            <li key={w.id}>
+              <span className="weight-card__date">{formatDayMonth(w.date)}</span>
+              <span className="num weight-card__kg">{formatDecimal(w.weightKg)} kg</span>
               <Button
                 variant="ghost"
                 icon
@@ -91,6 +94,7 @@ export function DailyWeightCard({
           ))}
         </ul>
       )}
+      </div>
 
       <Dialog open={open} onClose={() => setOpen(false)} title="Pesagem diária" size="sm">
         <DailyWeightForm today={today} defaultWeight={todayWeight?.weightKg} onDone={() => setOpen(false)} />

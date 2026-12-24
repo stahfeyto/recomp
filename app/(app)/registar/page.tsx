@@ -1,7 +1,7 @@
-import { History } from "lucide-react";
+import { ChevronRight, History } from "lucide-react";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StreakChip } from "@/components/ui/streak";
@@ -14,8 +14,8 @@ import { TodayForm } from "./today-form";
 export const metadata: Metadata = { title: "Registar · RECOMP" };
 
 /**
- * Registar: um "mostrador" para o peso e a cintura (botões redondos ±, número
- * grande) e, por baixo de uma régua, as medidas completas da semana.
+ * Registar: dois mostradores (peso e cintura, botões ± e número grande) e as
+ * medidas completas da semana em grupos que abrem. No PC ficam lado a lado.
  */
 export default function RegistarPage() {
   return (
@@ -47,9 +47,13 @@ async function RegistarContent() {
         <MeasurementForm today={data.today} lastValues={data.lastValues} />
       </section>
 
-      <ButtonLink href="/medidas" variant="ghost" className="registar__history">
-        <History /> Ver histórico e editar registos
-      </ButtonLink>
+      <Link href="/medidas" className="registar__history">
+        <span className="registar__history-icon" aria-hidden="true">
+          <History />
+        </span>
+        Histórico e editar registos
+        <ChevronRight className="registar__history-chevron" aria-hidden="true" />
+      </Link>
     </>
   );
 }
@@ -59,11 +63,9 @@ function RegistarSkeleton() {
     <div className="dial" aria-busy="true" aria-label="A carregar">
       <Skeleton width="40%" height={28} radius={8} />
       <div className="grid gap-4">
-        <Skeleton width="20%" height={18} />
-        <Skeleton height={84} radius={24} />
-        <Skeleton width="20%" height={18} />
-        <Skeleton height={84} radius={24} />
-        <Skeleton height={54} radius={16} />
+        <Skeleton height={176} radius={28} />
+        <Skeleton height={176} radius={28} />
+        <Skeleton height={56} radius={28} />
       </div>
     </div>
   );

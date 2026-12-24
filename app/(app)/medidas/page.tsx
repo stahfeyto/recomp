@@ -33,13 +33,13 @@ export default function MedidasPage() {
 async function MedidasContent() {
   const data = await getMeasurementsPageData();
   return (
-    <div className="grid gap-10">
-      <section aria-labelledby="historico-h" className="grid gap-2">
+    <div className="medidas">
+      <section aria-labelledby="historico-h" className="medidas__list">
         <header className="section-head section-head--first section-head--row">
           <h2 id="historico-h">Medidas</h2>
-          <p className="text-sm text-ink-2">
+          <span className="chip num">
             {data.measurements.length} {data.measurements.length === 1 ? "registo" : "registos"}
-          </p>
+          </span>
         </header>
         <MeasurementHistory rows={data.measurements} today={data.today} />
       </section>
@@ -56,16 +56,13 @@ async function MedidasContent() {
 
 function MedidasSkeleton() {
   return (
-    <div className="grid gap-10" aria-busy="true" aria-label="A carregar o histórico">
-      <div className="grid gap-4">
+    <div className="medidas" aria-busy="true" aria-label="A carregar o histórico">
+      <div className="grid content-start gap-3">
         <Skeleton width={160} height={24} />
-        <Skeleton height={140} radius={20} />
-        <Skeleton height={140} radius={20} />
+        <Skeleton height={150} radius={24} />
+        <Skeleton height={150} radius={24} />
       </div>
-      <div className="grid content-start gap-4 p-6">
-        <Skeleton width="40%" height={14} />
-        <Skeleton width="60%" height={48} radius={12} />
-      </div>
+      <Skeleton height={260} radius={28} />
     </div>
   );
 }

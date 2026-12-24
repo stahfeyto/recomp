@@ -58,7 +58,7 @@
 .measure-form__bar span {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, var(--violet-500), var(--violet-400));
+  background: var(--primary);
   transform-origin: left;
   transition: transform 320ms var(--ease-enter);
 }
@@ -114,17 +114,54 @@
   }
 }
 
+/* ---------------------------------------------------------------- página */
+/* Telemóvel: registos e, por baixo, a pesagem diária. PC: a pesagem ao lado, fixa. */
+
+.medidas {
+  display: grid;
+  gap: 32px;
+}
+
+.medidas__list,
+.medidas__weight {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .medidas {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .medidas__weight {
+    position: sticky;
+    top: 88px;
+  }
+}
+
 /* ------------------------------------------------------------- histórico */
+/* Um contentor por registo: data, ações, e os valores numa grelha. */
 
 .history {
   display: grid;
   gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .history__item {
   display: grid;
-  gap: 14px;
-  padding: 16px 16px 18px 20px;
+  gap: 16px;
+  padding: 12px 12px 20px 20px;
+  border-radius: var(--r-lg);
+  background: var(--sc-low);
+}
+
+.history__empty {
+  color: var(--on-surface-variant);
 }
 
 .history__head {
@@ -135,19 +172,24 @@
 }
 
 .history__date {
-  font-size: 1rem;
+  font-size: 1.0625rem;
+}
+
+.history__head .btn {
+  color: var(--on-surface-variant);
 }
 
 .history__flag {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 0.75rem;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: var(--r-full);
+  font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--coral-ink);
-  background: rgb(255 92 108 / 0.12);
+  color: var(--on-error-container);
+  background: var(--error-container);
 }
 
 .history__flag svg {
@@ -158,33 +200,96 @@
 .history__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 16px;
+  gap: 16px 12px;
+  padding-right: 8px;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 520px) {
   .history__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .history__grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 .history__cell {
   display: grid;
-  gap: 2px;
+  gap: 4px;
   align-content: start;
 }
 
+.history__label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+
+.history__value {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.history__value .figure__unit {
+  font-size: 0.5em;
+}
+
 .history__notes {
+  margin-right: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--outline-variant);
   font-size: 0.875rem;
-  color: var(--ink-2);
+  color: var(--on-surface-variant);
   white-space: pre-line;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
+}
+
+/* -------------------------------------------------------- pesagem diária */
+
+.weight-card {
+  display: grid;
+  gap: 12px;
+}
+
+.weight-card__value {
+  font-size: 3.5rem;
+}
+
+.weight-card__count {
+  margin-top: -4px;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+.weight-card__list {
+  display: grid;
+  list-style: none;
+  margin: 4px -8px -8px 0;
+  padding: 0;
+}
+
+.weight-card__list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  border-top: 1px solid var(--outline-variant);
+}
+
+.weight-card__date {
+  width: 5rem;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+.weight-card__kg {
+  font-weight: 600;
+}
+
+.weight-card__list .btn {
+  color: var(--on-surface-variant);
 }
 
 /* ----------------------------------------------------------- celebração */
@@ -201,10 +306,10 @@
 .celebration__glow {
   position: absolute;
   inset: -6px;
-  border-radius: var(--r-md);
+  border-radius: var(--r-full);
   box-shadow:
     0 0 0 2px var(--lime-400),
-    0 0 32px 4px rgb(198 255 51 / 0.45);
+    0 0 32px 4px rgb(var(--good-rgb) / 0.45);
   animation: celebrate-glow 1100ms var(--ease) both;
 }
 
@@ -237,20 +342,4 @@
   .celebration {
     display: none;
   }
-}
-
-/* ------------------------------------------------ histórico em linhas */
-
-.history {
-  gap: 0;
-}
-
-.history__item {
-  padding: 18px 0 22px;
-  border-top: 1px solid var(--line);
-}
-
-.history__item:first-child {
-  border-top: 0;
-  padding-top: 6px;
 }
