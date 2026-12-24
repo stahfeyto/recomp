@@ -28,21 +28,12 @@ async function EvolucaoContent() {
 
 function EvolucaoSkeleton() {
   return (
-    <div className="grid gap-6" aria-busy="true" aria-label="A carregar gráficos">
-      <Skeleton width={360} height={44} radius={14} />
-      <div className="grid gap-4 p-6">
-        <Skeleton width="30%" height={22} />
-        <Skeleton height={300} radius={12} />
-      </div>
+    <div className="evo" aria-busy="true" aria-label="A carregar gráficos">
+      <Skeleton width={340} height={46} radius={23} />
+      <Skeleton height={380} radius={28} />
       <div className="evo-pair">
-        <div className="grid gap-4 p-6">
-          <Skeleton width="30%" height={22} />
-          <Skeleton height={240} radius={12} />
-        </div>
-        <div className="grid gap-4 p-6">
-          <Skeleton width="30%" height={22} />
-          <Skeleton height={200} radius={12} />
-        </div>
+        <Skeleton height={300} radius={28} />
+        <Skeleton height={300} radius={28} />
       </div>
     </div>
   );

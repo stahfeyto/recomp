@@ -1,60 +1,79 @@
 /* /evolucao: filtros, cartões de gráfico, legenda, tooltip, tabelas. */
 
-/* Filtro de período: uma linha, por cima de tudo o que filtra. */
+/* Filtro de período (controlo segmentado do iOS): pista tonal, o período
+   escolhido é uma pastilha elevada. */
+.evo {
+  display: grid;
+  gap: 16px;
+}
+
 .evo-filters {
   display: inline-flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding: 4px;
-  border-radius: var(--r-md);
-  background: var(--field-bg);
-  border: 1px solid rgb(var(--ink-rgb) / 0.16);
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--r-full);
+  background: var(--sc-high);
   justify-self: start;
 }
 
 .evo-filters__btn {
   min-height: 40px;
-  padding: 0 14px;
-  border-radius: var(--r-sm);
-  color: var(--ink-2);
-  font-weight: 500;
+  padding: 0 18px;
+  border-radius: var(--r-full);
+  color: var(--on-surface-variant);
+  font-weight: 600;
   font-size: 0.9375rem;
   cursor: pointer;
-  transition: background-color var(--m-out) var(--ease), color var(--m-out) var(--ease);
+  transition:
+    background-color var(--m-out) var(--ease),
+    color var(--m-out) var(--ease),
+    transform 350ms var(--spring-soft);
+}
+
+.evo-filters__btn:active {
+  transform: scale(0.95);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .evo-filters__btn:hover {
-    color: var(--ink);
-    background: rgb(var(--ink-rgb) / 0.06);
+    color: var(--on-surface);
   }
 }
 
 .evo-filters__btn[aria-pressed="true"] {
-  background: rgb(var(--primary-rgb) / 0.18);
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1px rgb(var(--primary-rgb) / 0.6);
+  background: var(--surface);
+  color: var(--on-surface);
+  box-shadow: 0 1px 3px rgb(var(--shadow-rgb) / 0.16), 0 0 0 0.5px rgb(var(--ink-rgb) / 0.06);
 }
 
-.evo-card {
+:root[data-theme="dark"] .evo-filters__btn[aria-pressed="true"] {
+  background: var(--sc-highest);
+}
+
+/* Cada gráfico vive num contentor tonal, com o título e a legenda lá dentro. */
+.evo-section {
   display: grid;
   gap: 16px;
-  padding: 20px 16px 16px;
   min-width: 0;
+  padding: 20px 16px 16px;
+  border-radius: 28px;
+  background: var(--sc-low);
 }
 
 @media (min-width: 768px) {
-  .evo-card {
-    padding: 24px 24px 20px;
+  .evo-section {
+    padding: 24px;
   }
 }
 
-.evo-card__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px 24px;
+.evo-section .section-head {
+  margin-top: 0;
+  padding: 0 4px;
+}
+
+.evo-group {
+  display: grid;
+  min-width: 0;
 }
 
 .evo-pair {
@@ -82,14 +101,40 @@
 @media (min-width: 1200px) {
   .evo-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
   }
 }
 
+/* mini-gráficos: um contentor por medida, o valor em grande */
 .evo-mini {
   display: grid;
-  gap: 10px;
-  padding: 16px 14px 10px 16px;
+  gap: 8px;
   min-width: 0;
+  align-content: start;
+  padding: 18px 14px 14px 20px;
+  border-radius: var(--r-lg);
+  background: var(--sc-low);
+}
+
+.evo-mini__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-right: 6px;
+}
+
+.evo-mini__value {
+  font-size: 2.25rem;
+}
+
+.evo-empty {
+  display: grid;
+  min-height: 140px;
+  place-items: center;
+  text-align: center;
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
 }
 
 /* ------------------------------------------------------------ legenda */
@@ -109,8 +154,8 @@
 }
 
 .evo-legend__line {
-  width: 16px;
-  height: 2px;
+  width: 14px;
+  height: 4px;
   border-radius: 2px;
 }
 
@@ -130,8 +175,8 @@
 
 .chart-frame__placeholder {
   height: 100%;
-  border-radius: var(--r-sm);
-  background: rgb(var(--ink-rgb) / 0.03);
+  border-radius: var(--r-md);
+  background: rgb(var(--ink-rgb) / 0.04);
 }
 
 .chart-frame .recharts-surface:focus,
@@ -147,11 +192,12 @@
 
 .chart-tooltip {
   min-width: 160px;
-  padding: 10px 12px;
-  border-radius: var(--r-sm);
-  background: rgb(var(--paper-rgb) / 0.96);
-  border: 1px solid var(--line-strong);
-  box-shadow: 0 12px 32px -12px rgb(var(--shadow-rgb) / 0.14);
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--lg-bg);
+  -webkit-backdrop-filter: var(--lg-filter);
+  backdrop-filter: var(--lg-filter);
+  box-shadow: var(--lg-edge), var(--lg-shadow);
   font-size: 0.8125rem;
 }
 
@@ -196,7 +242,7 @@
 }
 
 .chart-tooltip__detail {
-  color: rgb(98 92 120 / 0.8);
+  color: var(--on-surface-variant);
 }
 
 /* ------------------------------------------------------- tabelas */
@@ -209,7 +255,9 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  padding: 0 4px;
   font-size: 0.875rem;
+  font-weight: 600;
   color: var(--violet-ink);
   cursor: pointer;
 }
@@ -280,8 +328,8 @@ select.input {
     justify-self: stretch;
   }
   .evo-filters__btn {
-    padding: 0 6px;
-    font-size: 0.875rem;
+    padding: 0 4px;
+    font-size: 0.8125rem;
   }
   .chart-frame .chart-goal-label {
     display: none;
@@ -307,33 +355,4 @@ select.input {
   .chart-frame .recharts-surface {
     animation: none;
   }
-}
-
-/* ------------------------------------------------ secções (sem cartões) */
-
-.evo-section {
-  display: grid;
-  gap: 16px;
-  min-width: 0;
-}
-
-.evo-section .section-head {
-  margin-top: 0;
-}
-
-/* mini-gráficos: ladrilhos com uma régua em cima */
-.evo-mini {
-  display: grid;
-  gap: 10px;
-  padding: 14px 0 6px;
-  min-width: 0;
-  border-top: 1px solid var(--line);
-}
-
-.evo-mini h3 {
-  font-size: 1.0625rem;
-}
-
-.evo-table summary {
-  color: var(--violet-ink);
 }

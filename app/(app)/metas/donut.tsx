@@ -2,9 +2,9 @@ import type { CSSProperties } from "react";
 import { macroShares, type Macros } from "@/lib/macros";
 
 const SEGMENTS = [
-  { key: "proteinG", label: "Proteína", color: "var(--violet-400)" },
-  { key: "carbsG", label: "Hidratos", color: "var(--lime-400)" },
-  { key: "fatG", label: "Gordura", color: "var(--coral-500)" },
+  { key: "proteinG", label: "Proteína", color: "var(--primary)" },
+  { key: "carbsG", label: "Hidratos", color: "var(--tertiary)" },
+  { key: "fatG", label: "Gordura", color: "var(--error)" },
 ] as const;
 
 const R = 52;

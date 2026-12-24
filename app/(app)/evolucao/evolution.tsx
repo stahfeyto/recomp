@@ -116,7 +116,7 @@ export function Evolution({ data }: { data: EvolutionData }) {
   const lastWA = view.waistArm.at(-1);
 
   return (
-    <div className="grid gap-6">
+    <div className="evo">
       <div className="evo-filters" role="group" aria-label="Período dos gráficos">
         {PERIODS.map((p) => (
           <button
@@ -247,7 +247,7 @@ export function Evolution({ data }: { data: EvolutionData }) {
       </section>
 
       {/* Medidas semanais */}
-      <section aria-labelledby="medidas-h" className="evo-section">
+      <section aria-labelledby="medidas-h" className="evo-group">
         <header className="section-head">
           <h2 id="medidas-h">Medidas semanais</h2>
         </header>
@@ -257,19 +257,16 @@ export function Evolution({ data }: { data: EvolutionData }) {
             const first = points[0];
             return (
               <div key={def.key} className="evo-mini">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="text-base">{def.label.replace(/ \(.*\)$/, "")}</h3>
-                  <p className="num text-sm">
-                    <span className="font-semibold">
-                      {formatDecimal(last.value)} {def.unit}
-                    </span>
-                    {points.length > 1 && <span className="text-ink-2"> · {formatSigned(last.value - first.value)}</span>}
-                  </p>
+                <div className="evo-mini__head">
+                  <h3 className="stat-label">{def.label.replace(/ \(.*\)$/, "")}</h3>
+                  {points.length > 1 && <span className="chip num">{formatSigned(last.value - first.value)}</span>}
                 </div>
-                {points.length >= 2 ? (
+                <p className="figure evo-mini__value">
+                  {formatDecimal(last.value)}
+                  <span className="figure__unit">{def.unit}</span>
+                </p>
+                {points.length >= 2 && (
                   <MeasureChart id={def.key} label={def.label} unit={def.unit} points={points} domain={view.domain} />
-                ) : (
-                  <p className="py-6 text-sm text-ink-2">—</p>
                 )}
               </div>
             );
@@ -301,8 +298,6 @@ function Legend({ items }: { items: { label: string; color: string; shape?: "lin
 
 function EmptyChart() {
   return (
-    <p className="grid min-h-40 place-items-center text-center text-sm text-ink-2">
-      —
-    </p>
+    <p className="evo-empty">Ainda sem dados neste período.</p>
   );
 }

@@ -12,9 +12,9 @@ import { saveGoal, type SaveGoalState } from "./actions";
 import { MacroDonut } from "./donut";
 
 const MACROS: { key: MacroKey; label: string; color: string; min: number; max: number; step: number }[] = [
-  { key: "proteinG", label: "Proteína", color: "var(--violet-400)", min: 60, max: 300, step: 5 },
-  { key: "carbsG", label: "Hidratos", color: "var(--lime-400)", min: 0, max: 500, step: 5 },
-  { key: "fatG", label: "Gordura", color: "var(--coral-500)", min: 20, max: 150, step: 1 },
+  { key: "proteinG", label: "Proteína", color: "var(--primary)", min: 60, max: 300, step: 5 },
+  { key: "carbsG", label: "Hidratos", color: "var(--tertiary)", min: 0, max: 500, step: 5 },
+  { key: "fatG", label: "Gordura", color: "var(--error)", min: 20, max: 150, step: 1 },
 ];
 
 const initial: SaveGoalState = { status: "idle", nonce: 0 };
@@ -129,7 +129,7 @@ export function GoalEditor({
             <p id="goal-calories-hint" className="field__hint">
               {locked
                 ? "Calorias bloqueadas: ao mexer num macro, os outros dois ajustam-se."
-                : `Dos macros:  kcal`}
+                : `Dos macros: ${computed} kcal`}
             </p>
             {errors.calories && <p className="field__error">{errors.calories}</p>}
           </div>

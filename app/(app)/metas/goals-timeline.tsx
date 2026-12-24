@@ -12,7 +12,7 @@ export function GoalsTimeline({
   today: string;
 }) {
   if (goals.length === 0) {
-    return <p className="text-ink-2">—</p>;
+    return <p className="card text-ink-2">Ainda sem metas.</p>;
   }
   return (
     <ol className="timeline">
@@ -32,13 +32,13 @@ export function GoalsTimeline({
               <p className="timeline__values num">
                 <strong>{g.calories} kcal</strong>
                 <span>
-                  <span className="timeline__swatch" style={{ background: "var(--violet-400)" }} aria-hidden="true" />P {g.proteinG} g
+                  <span className="timeline__swatch" style={{ background: "var(--primary)" }} aria-hidden="true" />P {g.proteinG} g
                 </span>
                 <span>
-                  <span className="timeline__swatch" style={{ background: "var(--lime-400)" }} aria-hidden="true" />H {g.carbsG} g
+                  <span className="timeline__swatch" style={{ background: "var(--tertiary)" }} aria-hidden="true" />H {g.carbsG} g
                 </span>
                 <span>
-                  <span className="timeline__swatch" style={{ background: "var(--coral-500)" }} aria-hidden="true" />G {g.fatG} g
+                  <span className="timeline__swatch" style={{ background: "var(--error)" }} aria-hidden="true" />G {g.fatG} g
                 </span>
               </p>
               {g.notes && <p className="text-sm text-ink-2">{g.notes}</p>}

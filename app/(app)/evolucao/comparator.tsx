@@ -53,7 +53,7 @@ export function Comparator({
     return (
       <section className="evo-section">
         <header className="section-head"><h2>Antes / Agora</h2></header>
-        <p className="text-sm text-ink-2">—</p>
+        <p className="evo-empty">Precisa de pelo menos dois registos.</p>
       </section>
     );
   }

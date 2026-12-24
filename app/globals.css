@@ -5,7 +5,7 @@
  * Duas referências: Material 3 Expressive (superfícies tonais, papéis de cor,
  * formas muito redondas que mudam ao toque, molas) e iOS (Liquid Glass nas
  * barras flutuantes, listas agrupadas, títulos grandes).
- * Cor: azul-cobalto = primária e ação, sobre neutros frios; verde só para o
+ * Cor: azul #3c75f4 = primária e ação, sobre neutros frios; verde #aef073 só para o
  * que correu bem; coral = tendência má. Conteúdo em contentores tonais sem bordas; o vidro fica
  * só no que flutua por cima do conteúdo (barra de separadores, cabeçalho, menus).
  * ========================================================================== */
@@ -25,17 +25,17 @@
   --shadow-rgb: 16 24 60;
 
   /* ---- Papéis de cor ---- */
-  --primary: #2b59ff;
+  --primary: #3c75f4;
   --on-primary: #ffffff;
-  --primary-container: #dfe6ff;
-  --on-primary-container: #0a1f6b;
-  --primary-rgb: 43 89 255;
+  --primary-container: #dde8ff;
+  --on-primary-container: #0b2a6f;
+  --primary-rgb: 60 117 244;
 
-  --tertiary: #3ad685; /* verde: só para o que correu bem */
-  --on-tertiary: #04210f;
-  --good-rgb: 58 214 133;
-  --tertiary-container: #d5f7e3;
-  --on-tertiary-container: #0b4a27;
+  --tertiary: #aef073; /* verde: só para o que correu bem */
+  --on-tertiary: #132604;
+  --good-rgb: 174 240 115;
+  --tertiary-container: #e3f9cd;
+  --on-tertiary-container: #2a5208;
 
   --error: #ff5c6c;
   --error-container: #ffe0e3;
@@ -64,17 +64,17 @@
   /* A ação principal (botão Registar, "Guardar") */
   --action: var(--primary);
   --on-action: var(--on-primary);
-  --hero-bg: #2450f5;
-  --hero-glow: #5b8bff;
+  --hero-bg: #3469ea;
+  --hero-glow: #6f9bff;
 
-  --violet-600: #1f47e0;
+  --violet-600: #2456d6;
   --violet-500: var(--primary);
-  --violet-400: #5b80ff;
-  --violet-300: #9db4ff;
-  --violet-ink: #1f47e0;
+  --violet-400: #6f9bff;
+  --violet-300: #a9c2ff;
+  --violet-ink: #2456d6;
   --lime-400: var(--tertiary);
-  --lime-300: #6ee5a6;
-  --lime-ink: #0d7a3c;
+  --lime-300: #c6f59b;
+  --lime-ink: #3d7a0c;
   --coral-500: var(--error);
   --coral-300: #ff93a0;
   --coral-ink: #c2283d;
@@ -89,13 +89,13 @@
   --arc-bright: #ffffff;
 
   /* Gráficos */
-  --chart-violet: #2b59ff;
-  --chart-lime: #10a05a;
+  --chart-violet: #3c75f4;
+  --chart-lime: #4f9a12;
   --chart-grid: rgb(var(--ink-rgb) / 0.08);
   --chart-axis: #5a6070;
-  --chart-surface: #ffffff;
+  --chart-surface: #f4f5f8;
   --chart-annotation: rgb(90 96 112 / 0.45);
-  --chart-threshold: #0d7a3c;
+  --chart-threshold: #3d7a0c;
   --chart-dot: rgb(90 96 112 / 0.6);
   --chart-zero: rgb(var(--ink-rgb) / 0.22);
 
@@ -145,13 +145,13 @@
   --ink-rgb: 236 238 244;
   --shadow-rgb: 0 0 0;
 
-  --primary: #3d68ff;
-  --primary-container: #1a2a6c;
-  --on-primary-container: #dbe3ff;
-  --primary-rgb: 91 128 255;
+  --primary: #3c75f4;
+  --primary-container: #162f6e;
+  --on-primary-container: #dbe6ff;
+  --primary-rgb: 111 155 255;
 
-  --tertiary-container: #0f3a22;
-  --on-tertiary-container: #9af0c0;
+  --tertiary-container: #23400b;
+  --on-tertiary-container: #c6f59b;
   --error-container: #5c1a24;
   --on-error-container: #ffb3bb;
 
@@ -160,18 +160,18 @@
     inset 0 -1px 0 rgb(0 0 0 / 0.3);
   --lg-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -10px rgb(0 0 0 / 0.7);
 
-  --violet-ink: #a9bcff;
-  --lime-ink: #5fe39b;
+  --violet-ink: #a9c2ff;
+  --lime-ink: #aef073;
   --coral-ink: #ff93a0;
   --arc-bright: #ffffff;
 
-  --chart-violet: #6f8fff;
-  --chart-lime: #3ad685;
+  --chart-violet: #6f9bff;
+  --chart-lime: #aef073;
   --chart-grid: rgb(236 238 244 / 0.08);
   --chart-axis: #a2a8b8;
   --chart-surface: #131419;
   --chart-annotation: rgb(162 168 184 / 0.45);
-  --chart-threshold: #3ad685;
+  --chart-threshold: #aef073;
   --chart-dot: rgb(162 168 184 / 0.6);
   --chart-zero: rgb(236 238 244 / 0.22);
 
@@ -1114,7 +1114,7 @@ input,
   height: 40px;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle, #ffffff 0%, #9db4ff 28%, #2b59ff 58%, #0b1a6b 85%);
+  background: radial-gradient(circle, #ffffff 0%, #a9c2ff 28%, #3c75f4 58%, #17398f 85%);
   box-shadow: 0 0 60px 20px rgb(var(--primary-rgb) / 0.6);
   transform: translate(-50%, -50%) scale(0.2);
 }
@@ -1124,7 +1124,7 @@ input,
   inset: 0;
   z-index: 200;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 50%, #ffffff 0%, #9db4ff 22%, #2b59ff 50%, #0b1a6b 85%);
+  background: radial-gradient(circle at 50% 50%, #ffffff 0%, #a9c2ff 22%, #3c75f4 50%, #17398f 85%);
   -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 14%));
   mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 14%));
 }

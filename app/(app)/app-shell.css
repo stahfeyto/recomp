@@ -530,7 +530,7 @@
   place-items: center;
   overflow: hidden;
   background:
-    radial-gradient(90% 70% at 50% 42%, #3f6dff 0%, #2450f5 38%, #1231b4 72%, #0a1c78 100%);
+    radial-gradient(90% 70% at 50% 42%, #5b8ff8 0%, #3c75f4 38%, #2456d6 72%, #17398f 100%);
   color: #fff;
   pointer-events: none;
   -webkit-mask-image: radial-gradient(circle at 50% 44%, transparent var(--hole), #000 calc(var(--hole) + 10%));
@@ -560,14 +560,14 @@ html[data-launch] .launch {
 .launch__glow--a {
   left: -40vmax;
   top: -45vmax;
-  background: radial-gradient(closest-side, rgb(120 230 255 / 0.38), transparent);
+  background: radial-gradient(closest-side, rgb(174 240 115 / 0.3), transparent);
   animation: launch-drift-a 2.8s ease-in-out both;
 }
 
 .launch__glow--b {
   right: -45vmax;
   bottom: -50vmax;
-  background: radial-gradient(closest-side, rgb(140 120 255 / 0.45), transparent);
+  background: radial-gradient(closest-side, rgb(120 200 255 / 0.4), transparent);
   animation: launch-drift-b 2.8s ease-in-out both;
 }
 
@@ -641,7 +641,7 @@ html[data-launch] .launch {
 
 .launch__mark {
   overflow: visible;
-  filter: drop-shadow(0 10px 40px rgb(8 20 90 / 0.55));
+  filter: drop-shadow(0 10px 40px rgb(12 34 110 / 0.5));
 }
 
 /* as curvas desenham-se de cima para baixo, afastadas, e depois apertam */

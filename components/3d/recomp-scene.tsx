@@ -68,7 +68,7 @@ function LightRing() {
   return (
     <mesh ref={ref} rotation={[1.2, 0.2, 0]}>
       <torusGeometry args={[2.7, 0.012, 16, 240]} />
-      <meshBasicMaterial color="#5B80FF" toneMapped={false} />
+      <meshBasicMaterial color="#6F9BFF" toneMapped={false} />
     </mesh>
   );
 }
@@ -146,12 +146,12 @@ export default function RecompScene({ variant }: { variant: SceneVariant }) {
         frameloop={active ? "always" : "never"}
       >
         <Environment resolution={256} frames={1}>
-          <Lightformer form="ring" intensity={4} color="#5B80FF" scale={6} position={[0, 0, -6]} />
+          <Lightformer form="ring" intensity={4} color="#6F9BFF" scale={6} position={[0, 0, -6]} />
           <Lightformer form="rect" intensity={5} color="#F3F0FF" scale={[12, 2, 1]} position={[0, 5, -1]} rotation-x={Math.PI / 2} />
-          <Lightformer form="rect" intensity={2.5} color="#2B59FF" scale={[10, 10, 1]} position={[-6, 0, 0]} rotation-y={Math.PI / 2} />
+          <Lightformer form="rect" intensity={2.5} color="#3C75F4" scale={[10, 10, 1]} position={[-6, 0, 0]} rotation-y={Math.PI / 2} />
           <Lightformer form="rect" intensity={1.5} color="#B8B0D4" scale={[10, 10, 1]} position={[6, -1, 1]} rotation-y={-Math.PI / 2} />
           {/* Reflexo em lima por baixo, à direita: o cromado ganha a cor da marca. */}
-          <Lightformer form="rect" intensity={2.2} color="#78E6FF" scale={[6, 1.2, 1]} position={[3, -4, 2]} rotation-x={-Math.PI / 3} />
+          <Lightformer form="rect" intensity={2.2} color="#AEF073" scale={[6, 1.2, 1]} position={[3, -4, 2]} rotation-x={-Math.PI / 3} />
         </Environment>
         {/* Login: o topo do nó fica atrás do cartão (o wordmark e o subtítulo leem-se). */}
         <group position={login ? [0, -0.85, 0] : [0, 0, 0]}>

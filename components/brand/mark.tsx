@@ -25,9 +25,9 @@ export function Mark({ size = 28, draw = false, className }: { size?: number; dr
     >
       <defs>
         <linearGradient id={bg} x1="0.15" y1="0" x2="0.85" y2="1">
-          <stop offset="0" stopColor="#4b78ff" />
-          <stop offset="0.5" stopColor="#2450f5" />
-          <stop offset="1" stopColor="#142fb8" />
+          <stop offset="0" stopColor="#5b8ff8" />
+          <stop offset="0.5" stopColor="#3c75f4" />
+          <stop offset="1" stopColor="#2456d6" />
         </linearGradient>
       </defs>
       <rect width="64" height="64" rx="18" fill={`url(#${bg})`} />

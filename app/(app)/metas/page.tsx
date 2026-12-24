@@ -26,10 +26,10 @@ export default function MetasPage() {
 async function MetasContent() {
   const d = await getGoalsPageData();
   return (
-    <div className="grid gap-10">
+    <div className="metas">
       <AssistantCard rec={d.recommendation} active={d.active} today={d.today} week={d.currentWeek} />
 
-      <section aria-labelledby="editor-h" className="grid gap-5">
+      <section aria-labelledby="editor-h">
         <header className="section-head">
           <h2 id="editor-h">Editar metas</h2>
         </header>
@@ -43,7 +43,7 @@ async function MetasContent() {
         </div>
       </section>
 
-      <section aria-labelledby="historico-metas-h" className="grid gap-5">
+      <section aria-labelledby="historico-metas-h">
         <header className="section-head">
           <h2 id="historico-metas-h">Histórico</h2>
         </header>
@@ -55,17 +55,9 @@ async function MetasContent() {
 
 function MetasSkeleton() {
   return (
-    <div className="grid gap-10" aria-busy="true" aria-label="A carregar metas">
-      <div className="grid gap-4 p-6">
-        <Skeleton width="25%" height={12} />
-        <Skeleton width="55%" height={28} radius={8} />
-        <Skeleton height={14} />
-      </div>
-      <div className="grid gap-4 p-6">
-        <Skeleton width={200} height={200} radius={999} />
-        <Skeleton height={44} radius={12} />
-        <Skeleton height={44} radius={12} />
-      </div>
+    <div className="grid gap-8" aria-busy="true" aria-label="A carregar metas">
+      <Skeleton height={260} radius={32} />
+      <Skeleton height={420} radius={28} />
     </div>
   );
 }

@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 /**
  * Ícone da app (PWA / ecrã principal): a marca (as duas curvas da cintura) a branco
- * sobre azul-cobalto. O desenho fica na zona segura (~60% central), por isso
+ * sobre azul. O desenho fica na zona segura (~60% central), por isso
  * serve também como ícone "maskable".
  */
 export function appIcon(size: number): ImageResponse {
@@ -14,7 +14,7 @@ export function appIcon(size: number): ImageResponse {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "linear-gradient(150deg, #4B78FF 0%, #2450F5 50%, #142FB8 100%)",
+        background: "linear-gradient(150deg, #5B8FF8 0%, #3C75F4 50%, #2456D6 100%)",
       }}
     >
       <svg width={size} height={size} viewBox="0 0 64 64">
