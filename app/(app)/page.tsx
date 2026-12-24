@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Dumbbell } from "lucide-react";
+import { ArrowRight, BicepsFlexed, Check, ChevronRight, Dumbbell, Ruler, Weight } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Suspense, type CSSProperties } from "react";
@@ -43,9 +43,9 @@ export default function PainelPage() {
 }
 
 /**
- * Painel em cartaz: a cintura em número gigante (é ela que decide), o peso ao
- * lado, o ritual de hoje em pílulas, as medidas da semana em colunas. Cartões só
- * nos blocos com ações (treino, metas). Todos os números vêm de lib/metrics.ts.
+ * Painel: a cintura num cartão em cor cheia (é ela que decide) com o peso ao
+ * lado, o ritual de hoje numa lista agrupada, e o resto em contentores tonais.
+ * Todos os números vêm de lib/metrics.ts.
  */
 async function Painel() {
   const d = await getDashboardData();
@@ -56,7 +56,7 @@ async function Painel() {
       <Hero d={d} />
       <Ritual d={d} />
       <Weekly d={d} />
-      <div className="painel__pair">
+      <div className="pair">
         <TodayTraining d={d} />
         <Goals d={d} />
       </div>
@@ -70,15 +70,15 @@ async function Painel() {
 function Reliability({ s }: { s: AveragedSummary }) {
   const r = s.current.reliability;
   return r === "fiavel" ? (
-    <span className="tag">média de 7 dias ({s.current.count})</span>
+    <span className="chip">média de 7 dias ({s.current.count})</span>
   ) : (
-    <span className="tag" data-tone="outline">
+    <span className="chip" data-tone="outline">
       {RELIABILITY_LABEL[r]}
     </span>
   );
 }
 
-/** Variações de uma média de 7 dias, em pílulas com a cor certa. */
+/** Variações de uma média de 7 dias, em etiquetas com a cor certa. */
 function Deltas({ s, k, unit }: { s: AveragedSummary; k: MeasureKey; unit: string }) {
   const items: Array<{ label: string; c: Comparison }> = [];
   if (s.previous) items.push({ label: "vs semana anterior", c: s.previous });
@@ -103,50 +103,39 @@ function Hero({ d }: { d: DashboardData }) {
   const w = d.waist;
   const p = d.weight;
   return (
-    <section className="hero" aria-labelledby="hero-title">
-      <span className="hero__ghost" aria-hidden="true">
-        Cintura
-      </span>
-      <span className="liquid" aria-hidden="true" />
-
-      <div className="hero__main">
-        <p className="hero__label">
-          <span id="hero-title">Cintura</span>
+    <div className="hero">
+      {/* A cintura é a medida que decide: o cartão maior e o único em cor cheia. */}
+      <section className="waist" aria-labelledby="waist-title">
+        <span className="waist__sheen" aria-hidden="true" />
+        <header className="stat-head">
+          <h2 id="waist-title" className="stat-label">
+            Cintura
+          </h2>
           {w && <Reliability s={w} />}
+        </header>
+        <p className="figure waist__value">
+          {w ? <CountUp value={w.current.value} decimals={1} className="num" /> : <span className="figure__empty">—</span>}
+          {w && <span className="figure__unit">cm</span>}
         </p>
-        {w ? (
-          <>
-            <p className="hero__value">
-              <CountUp value={w.current.value} decimals={1} className="num" />
-              <span className="hero__unit">cm</span>
-            </p>
-            <Deltas s={w} k="waistCm" unit="cm" />
-          </>
-        ) : (
-          <p className="hero__value"><span className="num">—</span></p>
-        )}
+        {w && <Deltas s={w} k="waistCm" unit="cm" />}
         <HeroLine average={d.waistSpark} daily={d.waistDaily} unit="cm" label="Cintura nas últimas 8 semanas: média de 7 dias e medições diárias" />
-      </div>
+      </section>
 
-      <aside className="hero__side" aria-label="Peso">
-        <p className="hero__label">
-          <span>Peso</span>
+      <section className="card weight" aria-labelledby="weight-title">
+        <header className="stat-head">
+          <h2 id="weight-title" className="stat-label">
+            Peso
+          </h2>
           {p && <Reliability s={p} />}
+        </header>
+        <p className="figure weight__value">
+          {p ? <CountUp value={p.current.value} decimals={1} className="num" /> : <span className="figure__empty">—</span>}
+          {p && <span className="figure__unit">kg</span>}
         </p>
-        {p ? (
-          <>
-            <p className="hero__value hero__value--sm">
-              <CountUp value={p.current.value} decimals={1} className="num" />
-              <span className="hero__unit">kg</span>
-            </p>
-            <Deltas s={p} k="weightKg" unit="kg" />
-          </>
-        ) : (
-          <p className="hero__value hero__value--sm"><span className="num">—</span></p>
-        )}
+        {p && <Deltas s={p} k="weightKg" unit="kg" />}
         <Sparkline variant="mini" id="weight" label="Média de 7 dias do peso nas últimas 8 semanas" unit="kg" points={d.weightSpark} />
-      </aside>
-    </section>
+      </section>
+    </div>
   );
 }
 
@@ -156,71 +145,86 @@ function Ritual({ d }: { d: DashboardData }) {
   const c = d.checkIn;
   const since = d.due.daysSinceWeekly;
   const items = [
-    { key: "peso", label: "Peso", done: d.due.weightToday, meta: d.due.weightToday ? "feito hoje" : "por registar hoje" },
-    { key: "cintura", label: "Cintura", done: d.due.waistToday, meta: d.due.waistToday ? "feito hoje" : "por medir hoje" },
+    { key: "peso", label: "Peso", icon: Weight, done: d.due.weightToday, meta: d.due.weightToday ? "Feito hoje" : "Por registar" },
+    { key: "cintura", label: "Cintura", icon: Ruler, done: d.due.waistToday, meta: d.due.waistToday ? "Feito hoje" : "Por medir" },
     {
       key: "semanal",
       label: "Braço, peito, ombros",
+      icon: BicepsFlexed,
       done: !d.due.weekly,
       meta: d.due.weekly
-        ? "por medir esta semana"
+        ? "Por medir esta semana"
         : since === 0
-          ? "feito hoje"
-          : `feito há ${since} ${since === 1 ? "dia" : "dias"}`,
+          ? "Feito hoje"
+          : `Feito há ${since} ${since === 1 ? "dia" : "dias"}`,
     },
   ];
+  const doneCount = items.filter((i) => i.done).length;
 
   return (
-    <section className="ritual" aria-labelledby="ritual-title">
-      <header className="section-head">
+    <section className="today" aria-labelledby="ritual-title">
+      <header className="section-head section-head--row">
         <h2 id="ritual-title">Hoje</h2>
-      </header>
-      <div className="ritual__grid">
-        <ol className="pills">
+        <span className="steps" role="img" aria-label={`${doneCount} de ${items.length} feitos`}>
           {items.map((i, n) => (
-            <li key={i.key} className="pill" data-state={i.done ? "done" : "todo"} style={{ "--i": n } as CSSProperties}>
-              {i.done ? (
-                <>
-                  <span className="pill__label">{i.label}</span>
-                  <span className="pill__meta">
-                    <Check aria-hidden="true" /> {i.meta}
-                  </span>
-                </>
-              ) : (
-                <Link href="/registar" className="pill__link">
-                  <span className="pill__label">{i.label}</span>
-                  <span className="pill__meta">
-                    {i.meta} <ArrowRight aria-hidden="true" />
-                  </span>
-                </Link>
-              )}
-            </li>
+            <i key={i.key} data-done={i.done || undefined} style={{ "--i": n } as CSSProperties} />
           ))}
+        </span>
+      </header>
+      <div className="today__grid">
+        <ol className="card card--flush rows">
+          {items.map(({ key, label, icon: Icon, done, meta }) => {
+            const body = (
+              <>
+                <span className="row__lead" aria-hidden="true">
+                  {done ? <Check /> : <Icon />}
+                </span>
+                <span className="row__text">
+                  <span className="row__title">{label}</span>
+                  <span className="row__meta">{meta}</span>
+                </span>
+                {!done && <ChevronRight className="row__chevron" aria-hidden="true" />}
+              </>
+            );
+            return (
+              <li key={key} className="row" data-state={done ? "done" : "todo"}>
+                {done ? (
+                  <div className="row__inner">{body}</div>
+                ) : (
+                  <Link href="/registar" className="row__inner">
+                    {body}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
         </ol>
 
-        <div className="checkin">
-          <p className="hero__label">Próximo check-in</p>
+        <div className="card checkin">
+          <p className="stat-label">Próximo check-in</p>
           {c ? (
             c.daysLeft > 0 ? (
               <p className="checkin__value">
-                <span className="num">{c.daysLeft}</span>{" "}
+                <span className="figure num">{c.daysLeft}</span>
                 <span className="checkin__unit">
                   {c.daysLeft === 1 ? "dia" : "dias"} · {formatDayMonth(c.date)}
                 </span>
               </p>
             ) : (
-              <p className="checkin__due">Check-in disponível</p>
+              <p className="figure checkin__due">Disponível</p>
             )
           ) : (
-            <p className="checkin__value"><span className="num">—</span></p>
+            <p className="checkin__value">
+              <span className="figure num">—</span>
+            </p>
           )}
           <StreakChip days={d.streak} />
           {c && c.daysLeft <= 0 ? (
-            <ButtonLink href="/metas" variant="lime">
+            <ButtonLink href="/metas" variant="lime" className="checkin__action">
               Ver recomendação <ArrowRight />
             </ButtonLink>
           ) : (
-            <ButtonLink href="/registar" variant="secondary">
+            <ButtonLink href="/registar" variant="primary" className="checkin__action">
               Registar hoje <ArrowRight />
             </ButtonLink>
           )}
@@ -245,35 +249,38 @@ function WeeklyStat({
   s: SlowSummary | null;
   extra?: string | null;
 }) {
+  const tone = s?.vsLast ? toneOf(k, s.vsLast.trend) : null;
   return (
-    <div className="wstat">
-      <p className="hero__label">
-        <span>
-          {label}
-          {sub && <span className="wstat__sub"> · {sub}</span>}
-        </span>
+    <div className="card wstat">
+      <p className="stat-label">
+        {label}
+        {sub && <span className="wstat__sub"> · {sub}</span>}
       </p>
       {s ? (
         <>
-          <p className="wstat__value">
+          <p className="figure wstat__value">
             <CountUp value={s.latest.value} decimals={1} className="num" />
-            <span className="hero__unit">cm</span>
+            <span className="figure__unit">cm</span>
           </p>
-          {s.vsLast && (
+          {s.vsLast && tone && (
             <p className="wstat__delta">
-              <DeltaBadge tone={toneOf(k, s.vsLast.trend)} delta={s.vsLast.delta} label={`${formatSigned(s.vsLast.delta)} cm`} />
+              <span className="chip" data-tone={tone === "good" || tone === "bad" ? tone : undefined}>
+                <DeltaBadge tone={tone} delta={s.vsLast.delta} label={`${formatSigned(s.vsLast.delta)} cm`} />
+              </span>
               <span>vs {formatDayMonth(s.vsLast.previous.date)}</span>
             </p>
           )}
-          <p className="wstat__note">
-            {s.fourWeeks
-              ? `4 semanas: ${TREND_LABEL[s.fourWeeks.trend]} (${formatSigned(s.fourWeeks.delta)} cm)`
-              : null}
-            {extra && <span className="block">{extra}</span>}
-          </p>
+          {(s.fourWeeks || extra) && (
+            <p className="wstat__note">
+              {s.fourWeeks ? `4 semanas: ${TREND_LABEL[s.fourWeeks.trend]} (${formatSigned(s.fourWeeks.delta)} cm)` : null}
+              {extra && <span className="block">{extra}</span>}
+            </p>
+          )}
         </>
       ) : (
-        <p className="wstat__value"><span className="num">—</span></p>
+        <p className="figure wstat__value">
+          <span className="figure__empty">—</span>
+        </p>
       )}
     </div>
   );
@@ -281,7 +288,7 @@ function WeeklyStat({
 
 function Weekly({ d }: { d: DashboardData }) {
   return (
-    <section className="weekly" aria-labelledby="weekly-title">
+    <section aria-labelledby="weekly-title">
       <header className="section-head">
         <h2 id="weekly-title">Semana</h2>
       </header>
@@ -309,66 +316,76 @@ function Weekly({ d }: { d: DashboardData }) {
 function TodayTraining({ d }: { d: DashboardData }) {
   const t = d.training;
   return (
-    <section className="training" aria-labelledby="training-title">
+    <section className="pair__col" aria-labelledby="training-title">
       <header className="section-head section-head--row">
         <h2 id="training-title">Treino de hoje</h2>
-        <p className="section-head__meta">
+        <span className="chip">
           <Dumbbell aria-hidden="true" /> {WEEKDAYS[d.weekday]}
-        </p>
+        </span>
       </header>
-      {t ? (
-        <div className="training__body">
-          <div className="training__title">
-            <p className="training__name">{t.title}</p>
-            <TypeBadge type={t.type} />
+      <div className="card card--flush training">
+        {t ? (
+          <>
+            <div className="training__head">
+              <p className="figure training__name">{t.title}</p>
+              <TypeBadge type={t.type} />
+              {t.notes && <p className="training__notes">{t.notes}</p>}
+            </div>
+            {t.exercises.length > 0 && (
+              <ol className="exercise-list">
+                {t.exercises.map((e, i) => (
+                  <li key={e.id}>
+                    <span className="exercise-list__n num">{i + 1}</span>
+                    <span className="exercise-list__name">{e.name}</span>
+                    <span className="exercise-list__reps num">
+                      {[e.sets && `${e.sets} ×`, e.reps].filter(Boolean).join(" ")}
+                      {e.toFailure && <span className="text-lime-ink"> · até à falha</span>}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            )}
+            <div className="card__foot">
+              <ButtonLink href="/treino" variant="secondary">
+                Plano semanal <ArrowRight />
+              </ButtonLink>
+            </div>
+          </>
+        ) : (
+          <div className="training__head">
+            <p className="figure training__name"><span className="figure__empty">—</span></p>
           </div>
-          {t.notes && <p className="text-ink-2">{t.notes}</p>}
-          {t.exercises.length > 0 ? (
-            <ol className="exercise-list">
-              {t.exercises.map((e, i) => (
-                <li key={e.id}>
-                  <span className="exercise-list__n num">{i + 1}</span>
-                  <span className="font-medium">{e.name}</span>
-                  <span className="num ml-auto text-sm text-ink-2">
-                    {[e.sets && `${e.sets} ×`, e.reps].filter(Boolean).join(" ")}
-                    {e.toFailure && <span className="text-lime-ink"> · até à falha</span>}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            null
-          )}
-          <ButtonLink href="/treino" variant="secondary" className="justify-self-start">
-            Ver plano semanal <ArrowRight />
-          </ButtonLink>
-        </div>
-      ) : (
-        <p className="training__name">—</p>
-      )}
+        )}
+      </div>
     </section>
   );
 }
 
 function Goals({ d }: { d: DashboardData }) {
   return (
-    <section className="goals" aria-labelledby="goals-title">
-      <header className="section-head">
+    <section className="pair__col" aria-labelledby="goals-title">
+      <header className="section-head section-head--row">
         <h2 id="goals-title">Metas</h2>
-        <p className="section-head__meta">
-          {d.activeGoal ? `${d.activeGoal.label} · em vigor desde ${formatDayMonth(d.activeGoal.effectiveFrom)}` : "sem meta ativa"}
-        </p>
+        {d.activeGoal && (
+          <span className="chip">
+            {d.activeGoal.label} · desde {formatDayMonth(d.activeGoal.effectiveFrom)}
+          </span>
+        )}
       </header>
-      {d.activeGoal ? (
-        <div className="training__body">
-          <EnergyBar goal={d.activeGoal} weightKg={d.weight?.current.value ?? null} />
-          <ButtonLink href="/metas" variant="secondary" className="justify-self-start">
-            Ver metas e check-in <ArrowRight />
-          </ButtonLink>
-        </div>
-      ) : (
-        <p className="energy__total"><span className="num">—</span></p>
-      )}
+      <div className="card goals">
+        {d.activeGoal ? (
+          <>
+            <EnergyBar goal={d.activeGoal} weightKg={d.weight?.current.value ?? null} />
+            <ButtonLink href="/metas" variant="secondary" className="justify-self-start">
+              Metas e check-in <ArrowRight />
+            </ButtonLink>
+          </>
+        ) : (
+          <p className="figure energy__total">
+            <span className="figure__empty">—</span>
+          </p>
+        )}
+      </div>
     </section>
   );
 }
@@ -382,11 +399,11 @@ function Ratios({ d }: { d: DashboardData }) {
         <h2 id="ratios-title">Proporções</h2>
       </header>
       <div className="ratios">
-        <div className="ratio">
-          <p className="hero__label">Ombros / cintura</p>
+        <div className="card ratio">
+          <p className="stat-label">Ombros / cintura</p>
           {d.shoulderWaist ? (
             <>
-              <p className="ratio__value num">{fmt2(d.shoulderWaist)}</p>
+              <p className="figure ratio__value num">{fmt2(d.shoulderWaist)}</p>
               <RatioMeter value={d.shoulderWaist} min={1.2} max={1.7} mark={SHOULDER_WAIST_IDEAL} markLabel="ideal" />
               <p className="ratio__note">
                 {d.shoulderWaist >= SHOULDER_WAIST_IDEAL
@@ -395,14 +412,14 @@ function Ratios({ d }: { d: DashboardData }) {
               </p>
             </>
           ) : (
-            <p className="ratio__value num">—</p>
+            <p className="figure ratio__value"><span className="figure__empty">—</span></p>
           )}
         </div>
-        <div className="ratio">
-          <p className="hero__label">Cintura / altura</p>
+        <div className="card ratio">
+          <p className="stat-label">Cintura / altura</p>
           {d.waistHeight ? (
             <>
-              <p className="ratio__value num">{fmt2(d.waistHeight)}</p>
+              <p className="figure ratio__value num">{fmt2(d.waistHeight)}</p>
               <RatioMeter value={d.waistHeight} min={0.4} max={0.6} mark={WAIST_HEIGHT_HEALTHY} markLabel="limite" goodBelow />
               <p className="ratio__note">
                 {d.waistHeight < WAIST_HEIGHT_HEALTHY
@@ -411,7 +428,7 @@ function Ratios({ d }: { d: DashboardData }) {
               </p>
             </>
           ) : (
-            <p className="ratio__value num">—</p>
+            <p className="figure ratio__value"><span className="figure__empty">—</span></p>
           )}
         </div>
       </div>
@@ -419,27 +436,22 @@ function Ratios({ d }: { d: DashboardData }) {
   );
 }
 
-/* ---------------------------------------------------------------- rotina */
-
 /* -------------------------------------------------------------- skeleton */
 
 function PainelSkeleton() {
   return (
     <div aria-busy="true" aria-label="A carregar o painel" className="painel">
-      <div className="grid gap-3 pb-8 pt-2">
-        <Skeleton width={180} height={12} />
-        <Skeleton width={320} height={44} radius={10} />
+      <div className="grid gap-2 px-1 pb-6 pt-1">
+        <Skeleton width={160} height={14} />
+        <Skeleton width={280} height={44} radius={12} />
       </div>
-      <div className="grid gap-4">
-        <Skeleton width="30%" height={14} />
-        <Skeleton width="70%" height={110} radius={16} />
-        <Skeleton width="60%" height={28} radius={999} />
-        <Skeleton height={120} radius={16} />
+      <div className="hero">
+        <Skeleton height={380} radius={32} />
+        <Skeleton height={220} radius={28} />
       </div>
-      <div className="grid gap-2 pt-10">
-        <Skeleton height={64} radius={999} />
-        <Skeleton height={64} radius={999} />
-        <Skeleton height={64} radius={999} />
+      <div className="grid gap-3 pt-10">
+        <Skeleton height={216} radius={28} />
+        <Skeleton height={160} radius={28} />
       </div>
     </div>
   );

@@ -12,9 +12,9 @@ export function EnergyBar({ goal, weightKg }: { goal: Goal; weightKg: number | n
   const kcal = { protein: goal.proteinG * 4, carbs: goal.carbsG * 4, fat: goal.fatG * 9 };
   const total = kcal.protein + kcal.carbs + kcal.fat;
   const segs = [
-    { key: "protein", label: "Proteína", grams: goal.proteinG, share: kcal.protein / total, color: "var(--violet-400)" },
-    { key: "carbs", label: "Hidratos", grams: goal.carbsG, share: kcal.carbs / total, color: "var(--lime-400)" },
-    { key: "fat", label: "Gordura", grams: goal.fatG, share: kcal.fat / total, color: "var(--coral-500)" },
+    { key: "protein", label: "Proteína", grams: goal.proteinG, share: kcal.protein / total, color: "var(--primary)" },
+    { key: "carbs", label: "Hidratos", grams: goal.carbsG, share: kcal.carbs / total, color: "var(--tertiary)" },
+    { key: "fat", label: "Gordura", grams: goal.fatG, share: kcal.fat / total, color: "var(--error)" },
   ];
   const pct = (n: number) => Math.round(n * 100);
 

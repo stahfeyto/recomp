@@ -1,13 +1,11 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/brand/mark";
 import { AccountMenu } from "@/components/layout/account-menu";
-import { AppBackground } from "@/components/layout/app-background";
 import { CommandPalette, CommandPaletteTrigger } from "@/components/layout/command-palette";
-import { Dock } from "@/components/layout/dock";
+import { AppNav } from "@/components/layout/app-nav";
 import { InstallApp } from "@/components/layout/install-app";
 import { LoginReveal } from "@/components/layout/login-reveal";
 import { Providers } from "@/components/layout/providers";
-import { SpotlightLayer } from "@/components/layout/spotlight-layer";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import "./app-shell.css";
 
@@ -21,14 +19,12 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
       <a href="#conteudo" className="skip-link">
         Saltar para o conteúdo
       </a>
-      <AppBackground />
-      <SpotlightLayer />
 
       <header className="app-header">
         <Link href="/" className="app-header__mark" aria-label="RECOMP, ir para o Painel">
           <Wordmark />
         </Link>
-        <div className="app-header__actions">
+        <div className="app-header__actions lg">
           <InstallApp />
           <ThemeToggle />
           <CommandPaletteTrigger />
@@ -36,7 +32,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         </div>
       </header>
 
-      <Dock />
+      <AppNav />
       <CommandPalette />
       <LoginReveal />
 

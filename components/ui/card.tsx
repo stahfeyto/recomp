@@ -3,17 +3,14 @@ import { cn } from "@/lib/cn";
 
 type CardProps<T extends ElementType> = {
   as?: T;
-  /** Brilho que segue o cursor (desktop). Ligado por defeito. */
-  spotlight?: boolean;
   strong?: boolean;
   className?: string;
   children?: ReactNode;
 } & Omit<ComponentProps<T>, "as" | "className" | "children">;
 
-/** Cartão em vidro: fundo translúcido, blur, borda de 1px em gradiente. */
+/** Contentor tonal. Com strong: vidro, para o que flutua por cima do conteúdo. */
 export function Card<T extends ElementType = "div">({
   as,
-  spotlight = true,
   strong,
   className,
   children,
@@ -21,11 +18,7 @@ export function Card<T extends ElementType = "div">({
 }: CardProps<T>) {
   const Tag = (as ?? "div") as ElementType;
   return (
-    <Tag
-      className={cn("glass", strong && "glass--strong", className)}
-      data-spotlight={spotlight ? "" : undefined}
-      {...props}
-    >
+    <Tag className={cn("glass", strong && "glass--strong", className)} {...props}>
       {children}
     </Tag>
   );

@@ -1,18 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist } from "next/font/google";
+import { Google_Sans_Flex } from "next/font/google";
 import "./globals.css";
 
-const geist = Geist({
-  variable: "--font-geist",
+// Uma só família variável (Google Sans Flex, a do Material 3 Expressive): o eixo
+// ROND arredonda os terminais nos títulos e nos números grandes.
+const flex = Google_Sans_Flex({
+  variable: "--font-flex",
   subsets: ["latin"],
-});
-
-// Fonte de exibição: títulos, números grandes e wordmark. Variável (peso, largura,
-// tamanho ótico): pesada e apertada nos números, mais aberta no texto pequeno.
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-  axes: ["opsz", "wdth"],
+  axes: ["ROND", "opsz"],
 });
 
 export const metadata: Metadata = {
@@ -38,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-PT"
-      className={`${geist.variable} ${bricolage.variable} h-full antialiased`}
+      className={`${flex.variable} h-full antialiased`}
       // O script abaixo pode pôr data-theme antes da hidratação; não é um erro.
       suppressHydrationWarning
     >
@@ -47,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{var t=localStorage.getItem("recomp-theme");if(t==="dark"){document.documentElement.dataset.theme="dark";var m=document.querySelector(\'meta[name="theme-color"]\');if(m)m.setAttribute("content","#0a0910")}}catch(e){}',
+              'try{var t=localStorage.getItem("recomp-theme");if(t==="dark"){document.documentElement.dataset.theme="dark";var m=document.querySelector(\'meta[name="theme-color"]\');if(m)m.setAttribute("content","#0c0b11")}}catch(e){}',
           }}
         />
         {children}

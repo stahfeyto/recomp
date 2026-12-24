@@ -1,78 +1,120 @@
 @import "tailwindcss";
 
 /* ============================================================================
- * RECOMP — design system (tema claro por defeito, escuro à escolha)
- * Papel "branco sujo" e tinta ameixa. Violeta faz a estrutura (botões, item
- * ativo, linhas); lima aparece só onde há vitória ou ação, como preenchimento
- * com texto escuro (em texto usa-se o lima escuro); coral só na tendência má.
- * Movimento: hover 150/120 ms, press 90 ms; molas só a responder ao toque; uma
- * sequência de entrada por página, nunca ao fazer scroll.
+ * RECOMP — design system
+ * Duas referências: Material 3 Expressive (superfícies tonais, papéis de cor,
+ * formas muito redondas que mudam ao toque, molas) e iOS (Liquid Glass nas
+ * barras flutuantes, listas agrupadas, títulos grandes).
+ * Cor: violeta = primária; lima = ação e vitória (sempre com texto escuro);
+ * coral = tendência má. Conteúdo em contentores tonais sem bordas; o vidro fica
+ * só no que flutua por cima do conteúdo (barra de separadores, cabeçalho, menus).
  * ========================================================================== */
 
 :root {
-  /* ---- Tema claro (por defeito): branco puro, tinta ameixa ---- */
-  --paper: #ffffff; /* fundo da página */
-  --paper-2: #f7f6fb; /* campos, superfícies elevadas */
-  --paper-3: #efedf5; /* faixas, pílulas feitas, pistas */
-  --paper-4: #e6e3ef;
-  --paper-rgb: 255 255 255; /* superfícies translúcidas: rgb(var(--paper-rgb) / a) */
+  /* ---- Superfícies (tema claro: branco puro, contentores com um toque de violeta) ---- */
+  --surface: #ffffff;
+  --sc-low: #f6f3fb;
+  --sc: #f0ecf8;
+  --sc-high: #e9e4f3;
+  --sc-highest: #e1dbee;
+  --surface-rgb: 255 255 255;
 
-  --ink: #15102a; /* texto principal */
-  --ink-2: #625c78; /* texto secundário (≈ 6:1) */
-  --ink-rgb: 21 16 42; /* linhas, fundos de botão, tintas: rgb(var(--ink-rgb) / a) */
-  --on-accent: #15102a; /* texto sobre lima e coral, igual nos dois temas */
-  --shadow-rgb: 21 16 42; /* sombras: sempre escuras */
+  --on-surface: #17131f;
+  --on-surface-variant: #5f5a70;
+  --ink-rgb: 23 19 31;
+  --shadow-rgb: 40 24 80;
 
-  /* Violeta: estrutura */
-  --violet-600: #6a2bd9;
-  --violet-500: #7d39eb; /* botão primário (texto branco ≈ 5,8:1) */
-  --violet-400: #9b6bff; /* brilhos, linhas de gráfico, ícones */
+  /* ---- Papéis de cor ---- */
+  --primary: #6b35e0;
+  --on-primary: #ffffff;
+  --primary-container: #ebe1ff;
+  --on-primary-container: #2a0a6b;
+  --primary-rgb: 107 53 224;
+
+  --tertiary: #c6ff33; /* lima */
+  --on-tertiary: #17210a;
+  --tertiary-container: #e6ffa6;
+  --on-tertiary-container: #2c4400;
+
+  --error: #ff5c6c;
+  --error-container: #ffe0e3;
+  --on-error-container: #8f1526;
+
+  --outline: rgb(var(--ink-rgb) / 0.16);
+  --outline-variant: rgb(var(--ink-rgb) / 0.08);
+
+  /* ---- Liquid Glass ---- */
+  --lg-bg: rgb(255 255 255 / 0.66);
+  --lg-edge: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 0 0 1px rgb(255 255 255 / 0.5),
+    inset 0 -1px 0 rgb(var(--ink-rgb) / 0.05);
+  --lg-shadow: 0 1px 2px rgb(var(--shadow-rgb) / 0.08), 0 12px 36px -10px rgb(var(--shadow-rgb) / 0.22);
+  --lg-filter: blur(22px) saturate(1.9);
+
+  /* ---- Nomes antigos (ainda usados pelas páginas por migrar) ---- */
+  --paper: var(--surface);
+  --paper-2: var(--sc-low);
+  --paper-3: var(--sc);
+  --paper-4: var(--sc-high);
+  --paper-rgb: var(--surface-rgb);
+  --ink: var(--on-surface);
+  --ink-2: var(--on-surface-variant);
+  --on-accent: var(--on-tertiary);
+
+  --violet-600: #5a27cc;
+  --violet-500: var(--primary);
+  --violet-400: #9b6bff;
   --violet-300: #b99cff;
-  --violet-ink: #6a2bd9; /* violeta como texto (≈ 7:1) */
-
-  /* Lima: vitória e ação principal (preenchimentos com texto escuro) */
-  --lime-400: #c6ff33;
+  --violet-ink: #5a27cc;
+  --lime-400: var(--tertiary);
   --lime-300: #d9ff70;
-  --lime-ink: #4f7a00; /* lima como texto (≈ 5:1) */
-
-  /* Coral: tendência má */
-  --coral-500: #ff5c6c;
+  --lime-ink: #4f7a00;
+  --coral-500: var(--error);
   --coral-300: #ff93a0;
-  --coral-ink: #c2283d; /* coral como texto (≈ 5,7:1) */
+  --coral-ink: #c2283d;
 
-  /* Superfícies */
-  --line: rgb(var(--ink-rgb) / 0.12);
-  --line-strong: rgb(var(--ink-rgb) / 0.2);
-  --glass-bg: rgb(var(--paper-rgb) / 0.78);
-  --glass-bg-strong: rgb(var(--paper-rgb) / 0.92);
-  --field-bg: rgb(var(--paper-rgb) / 0.9);
-  --pill-a: #f1eef9; /* pílulas feitas (alternam) */
-  --pill-b: #e7e2f4;
-  --arc-bright: #ffffff; /* ponto mais claro do arco do login */
+  --line: var(--outline-variant);
+  --line-strong: var(--outline);
+  --glass-bg: var(--sc-low);
+  --glass-bg-strong: var(--lg-bg);
+  --field-bg: var(--sc);
+  --pill-a: var(--sc);
+  --pill-b: var(--sc-high);
+  --arc-bright: #ffffff;
 
   /* Gráficos */
-  --chart-violet: #7d39eb;
+  --chart-violet: #6b35e0;
   --chart-lime: #6fa300;
   --chart-grid: rgb(var(--ink-rgb) / 0.08);
-  --chart-axis: #625c78;
+  --chart-axis: #5f5a70;
   --chart-surface: #ffffff;
-  --chart-annotation: rgb(98 92 120 / 0.45);
+  --chart-annotation: rgb(95 90 112 / 0.45);
   --chart-threshold: #4f7a00;
-  --chart-dot: rgb(98 92 120 / 0.6);
+  --chart-dot: rgb(95 90 112 / 0.6);
   --chart-zero: rgb(var(--ink-rgb) / 0.22);
 
-  /* Raios */
-  --r-sm: 10px;
-  --r-md: 14px;
-  --r-lg: 22px;
-  --r-xl: 30px;
+  /* ---- Forma (cantos concêntricos: o de dentro = o de fora − a margem) ---- */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-full: 999px;
 
-  /* Movimento */
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
-  --m-in: 150ms;
-  --m-out: 120ms;
-  --m-press: 90ms;
+  /* ---- Movimento: molas (Material 3 Expressive) ---- */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --spring: linear(
+    0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163,
+    1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%,
+    0.997 69.8%, 1.003 76.9%, 1
+  );
+  --spring-soft: linear(
+    0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%,
+    0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.9%, 1
+  );
+  --m-in: 200ms;
+  --m-out: 150ms;
+  --m-press: 100ms;
 
   /* Layout */
   --gutter: 16px;
@@ -82,41 +124,49 @@
   color-scheme: light;
 }
 
-/* ---- Tema escuro (escolhido pelo utilizador; guardado no telemóvel/PC) ---- */
+/* ---- Tema escuro ---- */
 :root[data-theme="dark"] {
-  --paper: #0a0910;
-  --paper-2: #14111f;
-  --paper-3: #1d1830;
-  --paper-4: #27203d;
-  --paper-rgb: 20 17 31;
+  --surface: #0c0b11;
+  --sc-low: #15131c;
+  --sc: #1b1924;
+  --sc-high: #25222f;
+  --sc-highest: #302c3c;
+  --surface-rgb: 12 11 17;
 
-  --ink: #f3f0ff;
-  --ink-2: #b8b0d4;
-  --ink-rgb: 243 240 255;
+  --on-surface: #ece7f5;
+  --on-surface-variant: #aaa3bd;
+  --ink-rgb: 236 231 245;
   --shadow-rgb: 0 0 0;
+
+  --primary: #7d45f0;
+  --primary-container: #37207a;
+  --on-primary-container: #e9ddff;
+  --primary-rgb: 155 107 255;
+
+  --tertiary-container: #33480a;
+  --on-tertiary-container: #d9ff70;
+  --error-container: #5c1a24;
+  --on-error-container: #ffb3bb;
+
+  --lg-bg: rgb(38 35 50 / 0.62);
+  --lg-edge: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 0 0 1px rgb(255 255 255 / 0.07),
+    inset 0 -1px 0 rgb(0 0 0 / 0.3);
+  --lg-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -10px rgb(0 0 0 / 0.7);
 
   --violet-ink: #b99cff;
   --lime-ink: #c6ff33;
   --coral-ink: #ff93a0;
-
-  --line: rgb(243 240 255 / 0.12);
-  --line-strong: rgb(243 240 255 / 0.2);
-  --glass-bg: rgb(20 17 31 / 0.78);
-  --glass-bg-strong: rgb(16 13 26 / 0.9);
-  --field-bg: rgb(7 6 11 / 0.55);
-  --pill-a: #1a1430;
-  --pill-b: #251c3f;
   --arc-bright: #f3f0ff;
 
   --chart-violet: #9b6bff;
   --chart-lime: #c6ff33;
-  --chart-grid: rgb(243 240 255 / 0.08);
-  --chart-axis: #b8b0d4;
-  --chart-surface: #141022;
-  --chart-annotation: rgb(184 176 212 / 0.45);
+  --chart-grid: rgb(236 231 245 / 0.08);
+  --chart-axis: #aaa3bd;
+  --chart-surface: #15131c;
+  --chart-annotation: rgb(170 163 189 / 0.45);
   --chart-threshold: #c6ff33;
-  --chart-dot: rgb(184 176 212 / 0.6);
-  --chart-zero: rgb(243 240 255 / 0.22);
+  --chart-dot: rgb(170 163 189 / 0.6);
+  --chart-zero: rgb(236 231 245 / 0.22);
 
   color-scheme: dark;
 }
@@ -128,11 +178,18 @@
 }
 @media (min-width: 1024px) {
   :root {
-    --gutter: 32px;
+    --gutter: 40px;
   }
 }
 
 @theme inline {
+  --color-surface: var(--surface);
+  --color-sc-low: var(--sc-low);
+  --color-sc: var(--sc);
+  --color-sc-high: var(--sc-high);
+  --color-primary: var(--primary);
+  --color-primary-container: var(--primary-container);
+
   --color-paper: var(--paper);
   --color-paper-2: var(--paper-2);
   --color-paper-3: var(--paper-3);
@@ -157,8 +214,8 @@
   --color-carbs: var(--lime-400);
   --color-fat: var(--coral-500);
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-geist), sans-serif;
+  --font-sans: var(--font-flex), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-flex), ui-sans-serif, system-ui, sans-serif;
 
   --radius-sm: var(--r-sm);
   --radius-md: var(--r-md);
@@ -172,32 +229,36 @@
 /* ---------------------------------------------------------------- base */
 
 html {
-  background: var(--paper);
+  background: var(--surface);
   -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--on-surface);
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.5;
+  font-optical-sizing: auto;
+}
+
+/* Títulos e números grandes: a mesma família, com os terminais arredondados. */
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variation-settings: "ROND" 100;
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-optical-sizing: auto;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   text-wrap: balance;
-}
-
-.font-display {
-  font-family: var(--font-display);
-  font-optical-sizing: auto;
 }
 
 .tabular,
@@ -207,12 +268,15 @@ input,
 }
 
 :focus-visible {
-  outline: 2px solid var(--violet-500);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
+}
+:root[data-theme="dark"] :focus-visible {
+  outline-color: var(--violet-300);
 }
 
 ::selection {
-  background: rgb(125 57 235 / 0.28);
+  background: rgb(var(--primary-rgb) / 0.26);
 }
 
 .skip-link {
@@ -220,10 +284,10 @@ input,
   left: 12px;
   top: 12px;
   z-index: 100;
-  padding: 10px 16px;
-  border-radius: var(--r-sm);
-  background: var(--lime-400);
-  color: var(--on-accent);
+  padding: 12px 20px;
+  border-radius: var(--r-full);
+  background: var(--tertiary);
+  color: var(--on-tertiary);
   font-weight: 600;
   transform: translateY(-200%);
 }
@@ -240,16 +304,16 @@ input,
 }
 .wordmark__text {
   font-family: var(--font-display);
+  font-variation-settings: "ROND" 100;
   font-weight: 800;
   font-size: 1.0625rem;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+  letter-spacing: -0.01em;
+  color: var(--on-surface);
 }
 .mark {
   flex: none;
   display: block;
-  border-radius: 25%;
-  box-shadow: 0 6px 18px -8px rgb(125 57 235 / 0.9);
+  border-radius: 28%;
 }
 /* Login: os traços desenham-se (o "R" primeiro, a perna em lima a seguir). */
 .mark--draw .mark__r,
@@ -270,100 +334,114 @@ input,
 }
 
 @layer components {
-  /* ------------------------------------------------------------ vidro */
+  /* ------------------------------------------------------- superfícies */
 
+  /* Contentor tonal: onde vive o conteúdo. Sem borda, sem sombra. */
+  .card,
   .glass {
     position: relative;
-    isolation: isolate;
-    background: var(--glass-bg);
+    background: var(--sc-low);
     border-radius: var(--r-lg);
-    backdrop-filter: blur(18px) saturate(1.25);
-    box-shadow:
-      inset 0 1px 0 rgb(var(--ink-rgb) / 0.06),
-      0 24px 60px -24px rgb(var(--shadow-rgb) / 0.14);
   }
-
-  /* Borda de 1px em gradiente: luz em cima à esquerda, violeta em baixo à direita */
-  .glass::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    padding: 1px;
-    border-radius: inherit;
-    background: linear-gradient(
-      160deg,
-      rgb(var(--ink-rgb) / 0.22),
-      rgb(var(--ink-rgb) / 0.05) 38%,
-      rgb(155 107 255 / 0.06) 62%,
-      rgb(155 107 255 / 0.4)
-    );
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
+  .card {
+    padding: 20px;
   }
-
-  /* Spotlight que segue o cursor (só desktop; as vars vêm do SpotlightLayer) */
-  .glass[data-spotlight]::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background: radial-gradient(
-      420px circle at var(--mx, 50%) var(--my, 50%),
-      rgb(155 107 255 / 0.16),
-      transparent 60%
-    );
-    opacity: 0;
-    transition: opacity 300ms var(--ease);
-    pointer-events: none;
+  .card--flush {
+    padding: 0;
+    overflow: hidden;
   }
-  @media (hover: hover) and (pointer: fine) {
-    .glass[data-spotlight]:hover::before {
-      opacity: 1;
+  @media (min-width: 768px) {
+    .card,
+    .glass {
+      border-radius: 28px;
+    }
+    .card {
+      padding: 24px;
+    }
+    .card--flush {
+      padding: 0;
     }
   }
 
+  /* Liquid Glass: só no que flutua por cima do conteúdo. */
+  .lg,
   .glass--strong {
-    background: var(--glass-bg-strong);
+    background: var(--lg-bg);
+    -webkit-backdrop-filter: var(--lg-filter);
+    backdrop-filter: var(--lg-filter);
+    box-shadow: var(--lg-edge), var(--lg-shadow);
   }
 
-  /* Cartão-herói (os dois números principais do Painel): uma luz violeta no canto */
   .glass--hero {
-    background:
-      radial-gradient(120% 90% at 0% 0%, rgb(125 57 235 / 0.15), transparent 58%),
-      var(--glass-bg);
+    background: var(--primary-container);
+    color: var(--on-primary-container);
   }
 
-  /* Cartão com link: sobe 2px */
+  /* Cartão com link: responde ao toque */
   .card-link {
     display: block;
-    transition: transform 180ms var(--ease);
+    transition: transform 400ms var(--spring-soft);
   }
   @media (hover: hover) and (pointer: fine) {
     .card-link:hover {
       transform: translateY(-2px);
     }
   }
+  .card-link:active {
+    transform: scale(0.985);
+  }
+
+  /* Etiqueta pequena (estado, tipo, variação) */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    padding: 0 10px;
+    border-radius: var(--r-full);
+    background: rgb(var(--ink-rgb) / 0.07);
+    color: var(--on-surface-variant);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .chip svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
+  .chip[data-tone="good"] {
+    background: var(--tertiary-container);
+    color: var(--on-tertiary-container);
+  }
+  .chip[data-tone="bad"] {
+    background: var(--error-container);
+    color: var(--on-error-container);
+  }
+  .chip[data-tone="primary"] {
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+  }
+  .chip[data-tone="outline"] {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--outline);
+  }
 
   /* ----------------------------------------------------------- botões */
+  /* Cápsulas; ao carregar, os cantos "apertam" (forma que muda, M3 Expressive). */
 
   .btn {
     --btn-bg: transparent;
     --btn-bg-hover: rgb(var(--ink-rgb) / 0.08);
-    --btn-fg: var(--ink);
+    --btn-fg: var(--on-surface);
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 44px;
-    padding: 0 18px;
-    border-radius: var(--r-md);
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: var(--r-full);
     background: var(--btn-bg);
     color: var(--btn-fg);
     font-weight: 600;
@@ -374,9 +452,9 @@ input,
     user-select: none;
     transition:
       background var(--m-out) var(--ease),
-      border-color var(--m-out) var(--ease),
       box-shadow var(--m-out) var(--ease),
-      transform var(--m-out) var(--ease);
+      border-radius 350ms var(--spring-soft),
+      transform 350ms var(--spring-soft);
   }
   .btn svg {
     width: 18px;
@@ -386,88 +464,77 @@ input,
   @media (hover: hover) and (pointer: fine) {
     .btn:hover:not(:disabled) {
       background: var(--btn-bg-hover);
-      transform: translateY(-1px);
-      transition-duration: var(--m-in);
     }
   }
   .btn:active:not(:disabled) {
-    transform: translateY(1px) scale(0.97);
+    border-radius: 14px;
+    transform: scale(0.97);
     transition-duration: var(--m-press);
   }
   .btn:disabled {
-    opacity: 0.55;
+    opacity: 0.45;
     cursor: not-allowed;
   }
   .btn[aria-busy="true"] {
     cursor: progress;
   }
 
+  /* preenchido */
   .btn--primary {
-    --btn-bg: linear-gradient(180deg, #8f52f7 0%, var(--violet-500) 55%, var(--violet-600) 100%);
-    --btn-bg-hover: linear-gradient(180deg, #9d66ff 0%, #8a48f5 55%, var(--violet-500) 100%);
-    --btn-fg: #fff;
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.22),
-      0 10px 28px -10px rgb(125 57 235 / 0.9);
+    --btn-bg: var(--primary);
+    --btn-bg-hover: color-mix(in oklab, var(--primary), white 10%);
+    --btn-fg: var(--on-primary);
   }
-  @media (hover: hover) and (pointer: fine) {
-    .btn--primary:hover:not(:disabled) {
-      box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 0.25),
-        0 14px 36px -10px rgb(125 57 235 / 1);
-    }
-  }
+  /* tonal */
   .btn--secondary {
-    --btn-bg: rgb(var(--ink-rgb) / 0.05);
-    --btn-bg-hover: rgb(var(--ink-rgb) / 0.11);
-    border: 1px solid var(--line-strong);
+    --btn-bg: var(--primary-container);
+    --btn-bg-hover: color-mix(in oklab, var(--primary-container), var(--primary) 12%);
+    --btn-fg: var(--on-primary-container);
   }
+  /* texto */
   .btn--ghost {
-    --btn-bg-hover: rgb(var(--ink-rgb) / 0.08);
-    padding: 0 12px;
+    padding: 0 14px;
   }
   .btn--danger {
-    --btn-bg: var(--coral-500);
+    --btn-bg: var(--error);
     --btn-bg-hover: #ff7a88;
-    --btn-fg: var(--on-accent);
+    --btn-fg: var(--on-tertiary);
   }
-  /* A ação principal da página: lima, texto preto, brilho lima */
+  /* A ação principal da página: lima, texto escuro */
   .btn--lime {
-    --btn-bg: var(--lime-400);
+    --btn-bg: var(--tertiary);
     --btn-bg-hover: var(--lime-300);
-    --btn-fg: var(--on-accent);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.35),
-      0 10px 28px -10px rgb(198 255 51 / 0.7);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .btn--lime:hover:not(:disabled) {
-      box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 0.4),
-        0 14px 36px -10px rgb(198 255 51 / 0.85);
-    }
+    --btn-fg: var(--on-tertiary);
   }
   .btn--lg {
-    min-height: 54px;
-    padding: 0 24px;
+    min-height: 56px;
+    padding: 0 28px;
     font-size: 1.0625rem;
-    border-radius: 16px;
+  }
+  .btn--lg:active:not(:disabled) {
+    border-radius: 18px;
   }
   .btn--sm {
     min-height: 36px;
-    padding: 0 12px;
+    padding: 0 14px;
     font-size: 0.875rem;
-    border-radius: var(--r-sm);
+  }
+  .btn--sm:active:not(:disabled) {
+    border-radius: 10px;
   }
   .btn--icon {
-    width: 44px;
+    width: 48px;
     padding: 0;
+  }
+  .btn--sm.btn--icon {
+    width: 36px;
   }
   .btn--block {
     width: 100%;
   }
 
   /* -------------------------------------------------------- formulários */
+  /* Campo preenchido: contentor tonal, sem borda; o foco desenha um anel. */
 
   .field {
     display: grid;
@@ -475,57 +542,61 @@ input,
     align-content: start;
   }
   .field__label {
+    padding-left: 4px;
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--ink-2);
+    color: var(--on-surface-variant);
   }
   .field__hint {
+    padding-left: 4px;
     font-size: 0.8125rem;
-    color: var(--ink-2);
+    color: var(--on-surface-variant);
   }
   .field__error {
+    padding-left: 4px;
     font-size: 0.8125rem;
     color: var(--coral-ink);
   }
 
   .input {
     width: 100%;
-    height: 48px;
-    padding: 0 14px;
+    height: 52px;
+    padding: 0 16px;
     border-radius: var(--r-md);
-    border: 1px solid rgb(var(--ink-rgb) / 0.16);
-    background: var(--field-bg);
-    color: var(--ink);
+    border: 0;
+    background: var(--sc-high);
+    color: var(--on-surface);
     font-size: 1rem;
     transition:
-      border-color 140ms var(--ease),
-      box-shadow 140ms var(--ease);
+      background 140ms var(--ease),
+      box-shadow 200ms var(--ease);
   }
   .input::placeholder {
-    color: rgb(98 92 120 / 0.5);
+    color: rgb(var(--ink-rgb) / 0.38);
   }
   .input:focus-visible {
     outline: none;
-    border-color: var(--violet-400);
-    box-shadow: 0 0 0 3px rgb(155 107 255 / 0.32);
+    background: var(--sc);
+    box-shadow: inset 0 0 0 2px var(--primary);
   }
   .input[aria-invalid="true"] {
-    border-color: rgb(255 92 108 / 0.75);
+    box-shadow: inset 0 0 0 2px var(--error);
   }
   textarea.input {
     height: auto;
-    min-height: 96px;
-    padding: 12px 14px;
+    min-height: 104px;
+    padding: 14px 16px;
     resize: vertical;
   }
 
   /* Input numérico grande (registo de medidas no telemóvel) */
   .input--xl {
-    height: 64px;
-    padding: 0 16px;
+    height: 72px;
+    padding: 0 20px;
+    border-radius: 20px;
     font-family: var(--font-display);
-    font-optical-sizing: auto;
-    font-size: 1.875rem;
+    font-variation-settings: "ROND" 100;
+    font-size: 2rem;
     font-weight: 700;
     letter-spacing: -0.02em;
   }
@@ -536,13 +607,14 @@ input,
     align-items: center;
   }
   .input-affix .input {
-    padding-right: 52px;
+    padding-right: 56px;
   }
   .input-affix__unit {
     position: absolute;
-    right: 16px;
-    color: var(--ink-2);
+    right: 18px;
+    color: var(--on-surface-variant);
     font-size: 0.9375rem;
+    font-weight: 500;
     pointer-events: none;
   }
 
@@ -551,13 +623,13 @@ input,
     align-items: center;
     gap: 10px;
     min-height: 44px;
-    color: var(--ink-2);
+    color: var(--on-surface-variant);
     cursor: pointer;
   }
   .check input {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--violet-500);
+    width: 20px;
+    height: 20px;
+    accent-color: var(--primary);
   }
 
   /* --------------------------------------------------------- skeleton */
@@ -566,65 +638,81 @@ input,
     position: relative;
     overflow: hidden;
     border-radius: var(--r-sm);
-    background: rgb(var(--ink-rgb) / 0.06);
+    background: var(--sc);
   }
   .skeleton::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgb(var(--ink-rgb) / 0.08),
-      transparent
-    );
+    background: linear-gradient(90deg, transparent, rgb(var(--ink-rgb) / 0.06), transparent);
     transform: translateX(-100%);
     animation: shimmer 1.4s linear infinite;
   }
 
   /* ----------------------------------------------------------- etiquetas */
 
-  /* Título pequeno de um cartão ou secção: frase normal, sem maiúsculas espaçadas. */
   .eyebrow {
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     letter-spacing: 0;
     text-transform: none;
-    color: var(--ink-2);
+    color: var(--on-surface-variant);
   }
   .eyebrow::first-letter {
     text-transform: uppercase;
   }
 
-  /* Título de página: revela-se da esquerda para a direita, uma vez. */
+  /* Cabeçalho de página: data pequena e título grande (iOS "large title"). */
+  .page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 4px 4px 20px;
+  }
+  .page-header__text {
+    display: grid;
+    gap: 2px;
+  }
+  .page-header__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
   .page-title {
-    animation: title-wipe 720ms var(--ease-enter) both;
+    font-size: clamp(2.125rem, 8vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    animation: title-in 600ms var(--ease-enter) both;
+  }
+  @media (min-width: 768px) {
+    .page-header {
+      padding-bottom: 28px;
+    }
   }
 
-  /* Cabeçalho de secção: título grande e uma nota, por cima de uma régua.
-     Substitui os cartões onde não há nada para carregar. */
+  /* Cabeçalho de secção: título por cima de um grupo de contentores. */
   .section-head {
     display: grid;
-    gap: 4px;
+    gap: 2px;
     justify-items: start;
-    margin-top: 40px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
+    margin-top: 32px;
+    padding: 0 4px 12px;
   }
   .section-head h2 {
-    font-size: clamp(1.5rem, 4.5vw, 2rem);
+    font-size: 1.375rem;
+    letter-spacing: -0.015em;
   }
   .section-head__meta {
     max-width: 48ch;
     font-size: 0.875rem;
-    color: var(--ink-2);
+    color: var(--on-surface-variant);
   }
   .section-head--first {
     margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
   }
-  /* título à esquerda e uma etiqueta à direita (ex.: dias seguidos) */
+  /* título à esquerda e uma etiqueta à direita */
   .section-head--row {
     display: flex;
     flex-wrap: wrap;
@@ -638,12 +726,13 @@ input,
   .streak {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 4px 10px;
-    border-radius: 999px;
+    gap: 6px;
+    min-height: 28px;
+    padding: 0 10px;
+    border-radius: var(--r-full);
     font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--ink-2);
+    color: var(--on-surface-variant);
     background: rgb(var(--ink-rgb) / 0.07);
     white-space: nowrap;
   }
@@ -652,14 +741,15 @@ input,
     height: 14px;
   }
   .streak--hot {
-    color: var(--lime-ink);
-    background: rgb(198 255 51 / 0.12);
+    color: var(--on-tertiary-container);
+    background: var(--tertiary-container);
   }
   .streak--hot svg {
     animation: flame 1.6s ease-in-out infinite alternate;
   }
 
   /* ------------------------------------------------------------ diálogo */
+  /* Telemóvel: folha que sobe de baixo, com pega (iOS sheet). PC: diálogo ao centro. */
 
   .dialog {
     position: fixed;
@@ -669,18 +759,20 @@ input,
     max-width: none;
     max-height: min(92dvh, 100%);
     padding: 0;
-    color: var(--ink);
+    color: var(--on-surface);
     border-radius: var(--r-xl) var(--r-xl) 0 0;
-    background: rgb(var(--paper-rgb) / 0.97);
+    background: var(--sc-low);
+    box-shadow: 0 -20px 60px -20px rgb(var(--shadow-rgb) / 0.35);
     overflow: auto;
     overscroll-behavior: contain;
   }
   .dialog::backdrop {
-    background: rgb(var(--shadow-rgb) / 0.45);
-    backdrop-filter: blur(6px);
+    background: rgb(10 8 20 / 0.4);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
   }
   .dialog[open] {
-    animation: sheet-in 320ms var(--ease-enter);
+    animation: sheet-in 500ms var(--spring-soft);
   }
   .dialog[open]::backdrop {
     animation: fade-in 200ms var(--ease);
@@ -690,7 +782,18 @@ input,
     z-index: 2;
     display: grid;
     gap: 20px;
-    padding: 20px var(--gutter) calc(24px + env(safe-area-inset-bottom));
+    padding: 28px var(--gutter) calc(24px + env(safe-area-inset-bottom));
+  }
+  .dialog__inner::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 36px;
+    height: 5px;
+    margin-left: -18px;
+    border-radius: 3px;
+    background: rgb(var(--ink-rgb) / 0.2);
   }
   .dialog__header {
     display: flex;
@@ -699,7 +802,7 @@ input,
     gap: 12px;
   }
   .dialog__title {
-    font-size: 1.25rem;
+    font-size: 1.375rem;
   }
   @media (min-width: 768px) {
     .dialog {
@@ -708,15 +811,19 @@ input,
       width: calc(100vw - 48px);
       max-height: min(88dvh, 100%);
       border-radius: var(--r-xl);
+      box-shadow: 0 30px 80px -20px rgb(var(--shadow-rgb) / 0.45);
     }
     .dialog--sm { max-width: 440px; }
     .dialog--md { max-width: 560px; }
     .dialog--lg { max-width: 760px; }
     .dialog__inner {
-      padding: 24px 28px 28px;
+      padding: 28px;
+    }
+    .dialog__inner::before {
+      display: none;
     }
     .dialog[open] {
-      animation: dialog-in 260ms var(--ease-enter);
+      animation: dialog-in 450ms var(--spring-soft);
     }
   }
 
@@ -726,31 +833,31 @@ input,
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 0.75rem;
+    min-height: 28px;
+    padding: 0 10px;
+    border-radius: var(--r-full);
+    font-size: 0.8125rem;
     font-weight: 600;
-    letter-spacing: 0.02em;
   }
   .type-badge svg {
     width: 14px;
     height: 14px;
   }
   .type-badge[data-tone="violet"] {
-    background: rgb(125 57 235 / 0.15);
-    color: var(--violet-ink);
+    background: var(--primary-container);
+    color: var(--on-primary-container);
   }
   .type-badge[data-tone="lime"] {
-    background: rgb(198 255 51 / 0.14);
-    color: var(--lime-ink);
+    background: var(--tertiary-container);
+    color: var(--on-tertiary-container);
   }
   .type-badge[data-tone="ice"] {
     background: rgb(var(--ink-rgb) / 0.1);
-    color: var(--ink);
+    color: var(--on-surface);
   }
   .type-badge[data-tone="muted"] {
     background: rgb(var(--ink-rgb) / 0.06);
-    color: var(--ink-2);
+    color: var(--on-surface-variant);
   }
 
   /* ------------------------------------------------------------ variação */
@@ -771,17 +878,17 @@ input,
   .delta--good { color: var(--lime-ink); }
   .delta--bad { color: var(--coral-ink); }
   .delta--same,
-  .delta--neutral { color: var(--ink-2); font-weight: 500; }
+  .delta--neutral { color: var(--on-surface-variant); font-weight: 500; }
 
   /* ------------------------------------------------- escolha segmentada */
+  /* iOS: pista tonal; o segmento escolhido é uma "pastilha" elevada. */
 
   .segmented {
     display: inline-flex;
-    gap: 4px;
-    padding: 4px;
-    border-radius: var(--r-md);
-    background: var(--field-bg);
-    border: 1px solid rgb(var(--ink-rgb) / 0.14);
+    gap: 2px;
+    padding: 3px;
+    border-radius: var(--r-full);
+    background: var(--sc-high);
   }
   .segmented label {
     position: relative;
@@ -797,33 +904,40 @@ input,
     place-items: center;
     min-width: 72px;
     min-height: 40px;
-    padding: 0 14px;
-    border-radius: var(--r-sm);
-    color: var(--ink-2);
-    font-weight: 500;
-    transition: background-color var(--m-out) var(--ease), color var(--m-out) var(--ease);
+    padding: 0 16px;
+    border-radius: var(--r-full);
+    color: var(--on-surface-variant);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition:
+      background-color var(--m-out) var(--ease),
+      color var(--m-out) var(--ease),
+      box-shadow var(--m-out) var(--ease);
   }
   .segmented input:checked + span {
-    background: rgb(125 57 235 / 0.18);
-    color: var(--ink);
-    box-shadow: inset 0 0 0 1px rgb(155 107 255 / 0.6);
+    background: var(--surface);
+    color: var(--on-surface);
+    box-shadow: 0 1px 3px rgb(var(--shadow-rgb) / 0.16), 0 0 0 0.5px rgb(var(--ink-rgb) / 0.06);
+  }
+  :root[data-theme="dark"] .segmented input:checked + span {
+    background: var(--sc-highest);
   }
   .segmented input:focus-visible + span {
-    outline: 2px solid var(--violet-500);
+    outline: 2px solid var(--primary);
     outline-offset: 2px;
   }
 
   /* ------------------------------------------------ entrada escalonada */
-  /* Uma vez, ao abrir a página. Nunca ao fazer scroll. */
+  /* Uma vez, ao abrir a página. */
   .stagger > * {
-    animation: enter-up 560ms var(--ease-enter) both;
+    animation: enter-up 700ms var(--spring-soft) both;
   }
-  .stagger > :nth-child(2) { animation-delay: 70ms; }
-  .stagger > :nth-child(3) { animation-delay: 140ms; }
-  .stagger > :nth-child(4) { animation-delay: 210ms; }
-  .stagger > :nth-child(5) { animation-delay: 280ms; }
-  .stagger > :nth-child(6) { animation-delay: 350ms; }
-  .stagger > :nth-child(n + 7) { animation-delay: 420ms; }
+  .stagger > :nth-child(2) { animation-delay: 60ms; }
+  .stagger > :nth-child(3) { animation-delay: 120ms; }
+  .stagger > :nth-child(4) { animation-delay: 180ms; }
+  .stagger > :nth-child(5) { animation-delay: 240ms; }
+  .stagger > :nth-child(6) { animation-delay: 300ms; }
+  .stagger > :nth-child(n + 7) { animation-delay: 360ms; }
 }
 
 @keyframes shimmer {
@@ -840,14 +954,13 @@ input,
 
 @keyframes sheet-in {
   from {
-    transform: translateY(24px);
-    opacity: 0;
+    transform: translateY(100%);
   }
 }
 
 @keyframes dialog-in {
   from {
-    transform: scale(0.97);
+    transform: scale(0.92);
     opacity: 0;
   }
 }
@@ -855,18 +968,22 @@ input,
 @keyframes enter-up {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(20px) scale(0.98);
   }
 }
 
+@keyframes title-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* nome antigo, ainda referido por páginas por migrar */
 @keyframes title-wipe {
   from {
-    clip-path: inset(0 100% 0 0);
-    transform: translateX(-6px);
-  }
-  to {
-    clip-path: inset(0 -4% 0 0);
-    transform: none;
+    opacity: 0;
+    transform: translateY(10px);
   }
 }
 
@@ -1023,36 +1140,12 @@ input,
 
 /* ------------------------------------------------------ paleta de comandos */
 
-.palette-trigger {
-  gap: 8px;
-  padding: 0 12px;
-}
-.palette-trigger__kbd {
-  display: none;
-  padding: 2px 6px;
-  border-radius: 6px;
-  border: 1px solid var(--line-strong);
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  color: var(--ink-2);
-}
-@media (max-width: 639px) {
-  .palette-trigger {
-    width: 44px;
-    padding: 0;
-  }
-  .palette-trigger__label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-}
-@media (min-width: 1024px) {
-  .palette-trigger__kbd {
-    display: inline-block;
-  }
+.palette-trigger__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .palette {

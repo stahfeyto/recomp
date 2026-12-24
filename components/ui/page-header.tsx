@@ -12,13 +12,13 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <header className="flex flex-wrap items-end justify-between gap-4 pb-6 pt-2 sm:pb-8">
-      <div className="grid gap-2">
+    <header className="page-header">
+      <div className="page-header__text">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1 className="page-title text-[clamp(2.25rem,8vw,4rem)]">{title}</h1>
+        <h1 className="page-title">{title}</h1>
         {description && <p className="max-w-xl text-ink-2">{description}</p>}
       </div>
-      {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
+      {actions && <div className="page-header__actions">{actions}</div>}
     </header>
   );
 }

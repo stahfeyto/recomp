@@ -8,7 +8,7 @@ import { useHydrated } from "@/lib/use-hydrated";
 export type Theme = "light" | "dark";
 
 export const THEME_KEY = "recomp-theme";
-const META_COLOR: Record<Theme, string> = { light: "#ffffff", dark: "#0a0910" };
+const META_COLOR: Record<Theme, string> = { light: "#ffffff", dark: "#0c0b11" };
 
 /** Aplica o tema ao documento (atributo em <html>, cor da barra do telemóvel) e guarda-o. */
 export function applyTheme(theme: Theme) {
@@ -36,13 +36,13 @@ export function ThemeToggle() {
   // HTML do servidor e o primeiro render do browser coincidem.
   const [theme, setTheme] = useState<Theme>(() => (typeof document === "undefined" ? "light" : currentTheme()));
 
-  if (!hydrated) return <span className="btn btn--secondary btn--icon" aria-hidden="true" />;
+  if (!hydrated) return <span className="btn btn--icon" aria-hidden="true" />;
 
   const next: Theme = theme === "dark" ? "light" : "dark";
   return (
     <button
       type="button"
-      className="btn btn--secondary btn--icon theme-toggle"
+      className="btn btn--icon theme-toggle"
       aria-label={next === "dark" ? "Mudar para o tema escuro" : "Mudar para o tema claro"}
       title={next === "dark" ? "Tema escuro" : "Tema claro"}
       onClick={() => {

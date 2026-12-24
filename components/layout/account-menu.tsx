@@ -36,7 +36,7 @@ export function AccountMenu() {
       <button
         ref={buttonRef}
         type="button"
-        className="btn btn--secondary btn--icon"
+        className="btn btn--icon"
         aria-label="Menu da conta"
         aria-expanded={open}
         aria-controls={menuId}

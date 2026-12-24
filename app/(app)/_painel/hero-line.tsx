@@ -60,19 +60,17 @@ export function HeroLine({
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="heroline-area" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stopColor="var(--violet-400)" stopOpacity="0.5" />
-              <stop offset="100%" stopColor="var(--violet-400)" stopOpacity="0" />
+              <stop offset="0%" stopColor="currentColor" stopOpacity="0.34" />
+              <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
             </linearGradient>
           </defs>
           <path d={area} fill="url(#heroline-area)" />
-          <path d={line} className="heroline__glow" vectorEffect="non-scaling-stroke" />
           <path d={line} className="heroline__line" vectorEffect="non-scaling-stroke" />
         </svg>
         {daily.map((p, i) => (
           <i key={p.date} className="heroline__dot" style={{ ...at(X(p.date), Y(p.value)), "--i": i } as CSSProperties} />
         ))}
         <span className="heroline__now" style={at(lx, ly)} aria-hidden="true" />
-        <span className="heroline__scan" aria-hidden="true" />
       </span>
       <span className="heroline__dates" aria-hidden="true">
         <span>{formatDayMonth(first.date)}</span>

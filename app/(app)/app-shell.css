@@ -1,90 +1,10 @@
-/* Estrutura da app autenticada: fundo, cabeçalho, dock, área de conteúdo, toasts. */
-
-/* ------------------------------------------------------------- fundo */
-/* Aurora: violeta em cima à esquerda, um sopro de lima em baixo à direita, grain.
-   Gradientes radiais sem filtros e só transformações (leves no telemóvel). */
-
-.app-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  background: var(--paper);
-  pointer-events: none;
-}
-
-.app-bg__blob {
-  position: absolute;
-  border-radius: 50%;
-  will-change: transform;
-}
-
-.app-bg__blob--a {
-  width: 84vmax;
-  height: 84vmax;
-  left: -32vmax;
-  top: -36vmax;
-  background: radial-gradient(closest-side, rgb(125 57 235 / 0.3), rgb(106 43 217 / 0.2) 45%, transparent 72%);
-}
-
-.app-bg__blob--b {
-  width: 64vmax;
-  height: 64vmax;
-  right: -30vmax;
-  top: 16vh;
-  background: radial-gradient(closest-side, rgb(155 107 255 / 0.24), transparent 70%);
-}
-
-.app-bg__blob--c {
-  width: 62vmax;
-  height: 62vmax;
-  left: 34vw;
-  bottom: -38vmax;
-  background: radial-gradient(closest-side, rgb(198 255 51 / 0.14), transparent 70%);
-}
-
-.app-bg__grain {
-  position: absolute;
-  inset: -50%;
-  opacity: 0.05;
-  mix-blend-mode: multiply;
-}
-
-:root[data-theme="dark"] .app-bg__grain {
-  opacity: 0.06;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-
-/* Deriva lenta (só transform: barata no telemóvel). Parada com "reduzir movimento". */
-@media (prefers-reduced-motion: no-preference) {
-  .app-bg__blob--a {
-    animation: drift-a 58s ease-in-out infinite alternate;
-  }
-  .app-bg__blob--b {
-    animation: drift-b 66s ease-in-out infinite alternate;
-  }
-  .app-bg__blob--c {
-    animation: drift-c 74s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes drift-a {
-  to { transform: translate3d(9vw, 7vh, 0) scale(1.08); }
-}
-@keyframes drift-b {
-  to { transform: translate3d(-10vw, -9vh, 0) scale(0.94); }
-}
-@keyframes drift-c {
-  to { transform: translate3d(-8vw, -10vh, 0) scale(1.12); }
-}
+/* Estrutura da app autenticada: cabeçalho flutuante, navegação, área de conteúdo, toasts. */
 
 /* --------------------------------------------------------- cabeçalho */
+/* Sem barra: a marca e uma cápsula de vidro com as ações. O conteúdo passa por
+   baixo e desfoca-se progressivamente (o "scroll edge" do iOS). */
 
 .app-header {
-  width: 100%;
-  max-width: 1200px;
-  margin-inline: auto;
   position: sticky;
   top: 0;
   z-index: 30;
@@ -92,47 +12,76 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: calc(10px + env(safe-area-inset-top)) var(--gutter) 10px;
+  padding: calc(8px + env(safe-area-inset-top)) var(--gutter) 8px;
   isolation: isolate;
+  pointer-events: none;
 }
 
-/* Fundo em vidro de largura total: o conteúdo passa por baixo do cabeçalho sem se
-   misturar com a marca e o botão da conta. */
+.app-header > * {
+  pointer-events: auto;
+}
+
 .app-header::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0 auto 0 50%;
-  width: 100vw;
-  translate: -50% 0;
-  background: rgb(var(--paper-rgb) / 0.74);
-  backdrop-filter: blur(14px) saturate(1.2);
-  border-bottom: 1px solid rgb(var(--ink-rgb) / 0.06);
+  inset: 0 0 -20px 0;
+  background: linear-gradient(rgb(var(--surface-rgb) / 0.92) 30%, rgb(var(--surface-rgb) / 0));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+  pointer-events: none;
 }
 
 .app-header__mark {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  border-radius: 10px;
+  min-height: 48px;
+  border-radius: var(--r-sm);
 }
 
+/* As ações partilham uma só cápsula de vidro. */
 .app-header__actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 2px;
+  margin-left: auto;
+  padding: 4px;
+  border-radius: var(--r-full);
+}
+
+.app-header__actions .btn {
+  --btn-bg: transparent;
+  --btn-bg-hover: rgb(var(--ink-rgb) / 0.08);
+  --btn-fg: var(--on-surface);
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+}
+
+.app-header__actions .btn svg {
+  width: 20px;
+  height: 20px;
 }
 
 /* "Instalar" (só aparece quando a app ainda não está instalada) */
-.install-btn {
-  min-height: 40px;
-  padding: 0 14px;
-  border-radius: 999px;
+.app-header__actions .install-btn {
+  --btn-bg: var(--primary);
+  --btn-bg-hover: color-mix(in oklab, var(--primary), white 10%);
+  --btn-fg: var(--on-primary);
+  width: auto;
+  padding: 0 16px 0 12px;
+  font-size: 0.875rem;
 }
 
-/* ecrãs estreitos: só o ícone (cabe com o botão do tema) */
+.app-header__actions .install-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
 @media (max-width: 440px) {
-  .install-btn {
+  .app-header__actions .install-btn {
     width: 40px;
     padding: 0;
   }
@@ -171,8 +120,8 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--lime-400);
-  color: var(--on-accent);
+  background: var(--tertiary);
+  color: var(--on-tertiary);
   font-weight: 700;
   font-size: 0.875rem;
 }
@@ -185,130 +134,276 @@
 
 .account-menu__panel {
   position: absolute;
-  right: 0;
-  top: calc(100% + 8px);
+  right: -4px;
+  top: calc(100% + 12px);
   min-width: 240px;
   padding: 8px;
-  background: rgb(var(--paper-rgb) / 0.95);
-  border-radius: var(--r-md);
+  border-radius: var(--r-lg);
 }
 
 .account-menu__who {
   display: grid;
   gap: 2px;
-  padding: 8px 10px 10px;
-  border-bottom: 1px solid var(--line);
+  padding: 8px 12px 12px;
+  border-bottom: 1px solid var(--outline-variant);
   margin-bottom: 6px;
 }
 
-.account-menu__item {
+.app-header__actions .account-menu__item {
   justify-content: flex-start;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--r-md);
 }
 
-/* --------------------------------------------------------------- dock */
-/* Cápsula flutuante: ícones; o item ativo abre-se numa pílula lima com o nome. */
+/* ----------------------------------------------------------- navegação */
+/* Telemóvel: barra de separadores em vidro + botão redondo "Registar" ao lado. */
 
-.dock {
+.nav {
   position: fixed;
   z-index: 40;
-  left: 50%;
-  bottom: calc(14px + env(safe-area-inset-bottom));
-  translate: -50% 0;
-  max-width: calc(100vw - 24px);
-  padding: 6px;
-  border-radius: 999px;
-  background: rgb(var(--paper-rgb) / 0.86);
-  backdrop-filter: blur(18px) saturate(1.3);
-  box-shadow:
-    inset 0 1px 0 rgb(var(--ink-rgb) / 0.08),
-    0 0 0 1px rgb(var(--ink-rgb) / 0.08),
-    0 24px 50px -16px rgb(var(--shadow-rgb) / 0.18);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 12px calc(10px + env(safe-area-inset-bottom));
+  pointer-events: none;
 }
 
-.dock__list {
-  display: flex;
-  gap: 2px;
+.nav > * {
+  pointer-events: auto;
+}
+
+/* O conteúdo esbate-se por baixo da barra. */
+.nav::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -20px 0 0 0;
+  background: linear-gradient(rgb(var(--surface-rgb) / 0), rgb(var(--surface-rgb) / 0.88) 70%);
+  pointer-events: none;
+}
+
+.nav__brand {
+  display: none;
+}
+
+.nav__tabs {
+  order: 1;
+  flex: 1 1 auto;
+  max-width: 360px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 4px;
+  border-radius: var(--r-full);
 }
 
-.dock__link {
+.nav__tab {
   position: relative;
   isolation: isolate;
-  display: block;
-  border-radius: 999px;
-  color: var(--ink-2);
-  transition: color var(--m-out) var(--ease);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+  height: 56px;
+  border-radius: var(--r-full);
+  color: var(--on-surface-variant);
+  transition:
+    color var(--m-out) var(--ease),
+    transform 350ms var(--spring-soft);
 }
 
-.dock__inner {
-  display: inline-flex;
-  align-items: center;
-  height: 52px;
-  padding: 0 15px;
+.nav__tab:active {
+  transform: scale(0.92);
+  transition-duration: var(--m-press);
 }
 
-.dock__pill {
+.nav__tab[aria-current="page"] {
+  color: var(--violet-ink);
+}
+
+.nav__pill {
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-radius: inherit;
-  background: var(--lime-400);
-  box-shadow: 0 10px 26px -8px rgb(198 255 51 / 0.8);
+  border-radius: var(--r-full);
+  background: rgb(var(--primary-rgb) / 0.14);
 }
 
-.dock__link[aria-current="page"] {
-  color: var(--on-accent);
+.nav__tab-icon {
+  display: grid;
+  place-items: center;
+}
+
+.nav__tab-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.nav__tab-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Botão de ação: redondo; na página Registar passa a quadrado redondo (forma que muda). */
+.nav__fab {
+  order: 2;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+  background: var(--tertiary);
+  color: var(--on-tertiary);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 -1px 0 rgb(0 0 0 / 0.08),
+    0 1px 2px rgb(var(--shadow-rgb) / 0.12),
+    0 12px 30px -10px rgb(var(--shadow-rgb) / 0.4);
+  transition:
+    border-radius 450ms var(--spring),
+    transform 350ms var(--spring-soft),
+    background var(--m-out) var(--ease);
+}
+
+.nav__fab svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 2.4;
+  transition: transform 450ms var(--spring);
+}
+
+.nav__fab[aria-current="page"] {
+  border-radius: 22px;
+}
+
+.nav__fab[aria-current="page"] svg {
+  transform: rotate(90deg);
+}
+
+.nav__fab:active {
+  transform: scale(0.9);
+  transition-duration: var(--m-press);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .dock__link:not([aria-current="page"]):hover {
-    color: var(--ink);
-    transition-duration: var(--m-in);
+  .nav__fab:hover {
+    background: var(--lime-300);
+  }
+  .nav__tab:not([aria-current="page"]):hover {
+    color: var(--on-surface);
   }
 }
 
-.dock__icon {
-  width: 22px;
-  height: 22px;
-  flex: none;
-}
-
-/* O nome só aparece no item ativo (telemóvel); abre-se com a pílula. */
-.dock__label {
-  max-width: 0;
-  margin-left: 0;
-  opacity: 0;
+.nav__fab-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
-  font-size: 0.875rem;
-  font-weight: 700;
-  transition:
-    max-width 320ms var(--ease),
-    margin-left 320ms var(--ease),
-    opacity 200ms var(--ease);
 }
 
-.dock__link[aria-current="page"] .dock__label {
-  max-width: 120px;
-  margin-left: 8px;
-  opacity: 1;
-}
-
-/* PC: os nomes estão sempre à vista. */
+/* PC: barra lateral (navigation rail). */
 @media (min-width: 1024px) {
-  .dock {
-    bottom: 20px;
+  .nav {
+    top: 0;
+    right: auto;
+    width: var(--rail-w);
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 20px 0;
+    pointer-events: auto;
   }
-  .dock__inner {
+
+  .nav::before {
+    display: none;
+  }
+
+  .nav__brand {
+    display: block;
+    margin-bottom: 28px;
+    border-radius: 12px;
+  }
+
+  .nav__fab {
+    order: 0;
+    width: 56px;
     height: 56px;
-    padding: 0 18px;
+    border-radius: 18px;
+    margin-bottom: 32px;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.55),
+      0 8px 20px -10px rgb(var(--shadow-rgb) / 0.4);
   }
-  .dock__label {
-    max-width: 140px;
-    margin-left: 8px;
-    opacity: 1;
+
+  .nav__fab[aria-current="page"] {
+    border-radius: 28px;
+  }
+
+  .nav__fab svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .nav__tabs.lg {
+    flex: none;
+    width: 100%;
+    max-width: none;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .nav__tab {
+    height: auto;
+    gap: 4px;
+    padding: 0 4px;
+    border-radius: var(--r-md);
+  }
+
+  .nav__tab[aria-current="page"] {
+    color: var(--on-surface);
+  }
+
+  .nav__tab-icon {
+    width: 56px;
+    height: 32px;
+    border-radius: var(--r-full);
+    transition: background var(--m-out) var(--ease);
+  }
+
+  .nav__tab[aria-current="page"] .nav__tab-icon {
+    color: var(--on-primary-container);
+  }
+
+  .nav__tab:not([aria-current="page"]):hover .nav__tab-icon {
+    background: rgb(var(--ink-rgb) / 0.08);
+  }
+
+  .nav__pill {
+    inset: 0 auto auto calc(50% - 28px);
+    width: 56px;
+    height: 32px;
+    background: var(--primary-container);
+  }
+
+  .nav__tab-label {
+    font-size: 0.75rem;
   }
 }
 
@@ -316,15 +411,28 @@
 
 .app-main {
   width: 100%;
-  max-width: 1200px;
+  max-width: 720px;
   margin-inline: auto;
-  padding: 8px var(--gutter) calc(var(--dock-h) + 40px + env(safe-area-inset-bottom));
+  padding: 4px var(--gutter) calc(var(--dock-h) + 48px + env(safe-area-inset-bottom));
   outline: none;
 }
 
 @media (min-width: 1024px) {
+  .app-header,
   .app-main {
-    padding-bottom: calc(var(--dock-h) + 48px);
+    width: auto;
+    max-width: none;
+    margin-inline: var(--rail-w) 0;
+    padding-inline: max(var(--gutter), calc((100vw - var(--rail-w) - 1120px) / 2));
+  }
+  .app-header {
+    padding-top: 16px;
+  }
+  .app-header__mark {
+    display: none;
+  }
+  .app-main {
+    padding-bottom: 64px;
   }
 }
 
@@ -334,7 +442,7 @@
   position: fixed;
   z-index: 60;
   left: 50%;
-  /* acima do dock */
+  /* acima da barra de separadores */
   bottom: calc(var(--dock-h) + 28px + env(safe-area-inset-bottom));
   translate: -50% 0;
   width: min(420px, calc(100vw - 24px));
@@ -357,34 +465,33 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 8px 10px 14px;
-  border-radius: var(--r-md);
+  padding: 10px 8px 10px 12px;
+  border-radius: var(--r-full);
 }
 
 .toast__icon {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   flex: none;
   border-radius: 50%;
 }
 .toast__icon svg {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
 }
 .toast--success .toast__icon {
-  background: var(--lime-400);
-  color: var(--on-accent);
-  box-shadow: 0 0 16px rgb(198 255 51 / 0.6);
+  background: var(--tertiary);
+  color: var(--on-tertiary);
 }
 .toast--error .toast__icon {
-  background: rgb(255 92 108 / 0.18);
-  color: var(--coral-ink);
+  background: var(--error-container);
+  color: var(--on-error-container);
 }
 .toast--info .toast__icon {
-  background: rgb(125 57 235 / 0.15);
-  color: var(--violet-ink);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
 }
 
 .toast__body {
@@ -394,10 +501,12 @@
 .toast__title {
   font-weight: 600;
   font-size: 0.9375rem;
+  line-height: 1.3;
 }
 .toast__desc {
   font-size: 0.8125rem;
-  color: var(--ink-2);
+  line-height: 1.3;
+  color: var(--on-surface-variant);
 }
 .toast__action {
   color: var(--violet-ink);

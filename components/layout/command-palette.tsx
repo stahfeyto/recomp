@@ -42,13 +42,12 @@ export function CommandPaletteTrigger() {
   return (
     <button
       type="button"
-      className="btn btn--secondary palette-trigger"
+      className="btn btn--icon palette-trigger"
       aria-keyshortcuts="Control+K Meta+K"
       onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
     >
       <Search aria-hidden="true" />
       <span className="palette-trigger__label">Procurar</span>
-      <kbd className="palette-trigger__kbd">Ctrl K</kbd>
     </button>
   );
 }

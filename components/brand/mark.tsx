@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { cn } from "@/lib/cn";
 
 /**
@@ -5,6 +6,9 @@ import { cn } from "@/lib/cn";
  * `draw`: os traços desenham-se ao aparecer (login); parado com "reduzir movimento".
  */
 export function Mark({ size = 28, draw = false, className }: { size?: number; draw?: boolean; className?: string }) {
+  // id próprio por instância: há duas marcas na página (cabeçalho e barra lateral)
+  // e a que está escondida não pode ser a dona do gradiente.
+  const bg = useId();
   return (
     <svg
       className={cn("mark", draw && "mark--draw", className)}
@@ -15,12 +19,12 @@ export function Mark({ size = 28, draw = false, className }: { size?: number; dr
       focusable="false"
     >
       <defs>
-        <radialGradient id="mark-bg" cx="35%" cy="28%" r="80%">
+        <radialGradient id={bg} cx="35%" cy="28%" r="80%">
           <stop offset="0" stopColor="#5b2bc4" />
           <stop offset="1" stopColor="#0e0b17" />
         </radialGradient>
       </defs>
-      <rect width="64" height="64" rx="16" fill="url(#mark-bg)" />
+      <rect width="64" height="64" rx="16" fill={`url(#${bg})`} />
       <path
         className="mark__r"
         d="M21 16v33M21 16h13a9.5 9.5 0 0 1 0 19H21"
