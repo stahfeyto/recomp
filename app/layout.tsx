@@ -16,8 +16,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   applicationName: "RECOMP",
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    // "?v=" muda quando o ícone muda: os browsers guardam o favicon por endereço e,
+    // sem isto, continuavam a mostrar o antigo.
+    icon: [{ url: "/icon.svg?v=2", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-touch-icon.png?v=2", sizes: "180x180" }],
   },
   // Aberta a partir do ecrã principal do iPhone: ecrã inteiro, barra de estado escura.
   appleWebApp: { capable: true, title: "RECOMP", statusBarStyle: "black-translucent" },
