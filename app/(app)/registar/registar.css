@@ -257,7 +257,7 @@
   justify-self: start;
   min-height: 44px;
   padding: 0;
-  color: var(--violet-ink);
+  color: var(--primary-ink);
   font-weight: 600;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -276,7 +276,7 @@
   justify-content: center;
   gap: 10px;
   font-weight: 600;
-  color: var(--lime-ink);
+  color: var(--good-ink);
   animation: saved-in 420ms var(--ease-enter) both;
 }
 

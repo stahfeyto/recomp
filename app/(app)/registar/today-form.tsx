@@ -101,7 +101,7 @@ export function TodayForm({ data }: { data: TodayData }) {
         </p>
       )}
 
-      <Button type="submit" variant="lime" size="lg" block loading={pending} disabled={nothing}>
+      <Button type="submit" variant="action" size="lg" block loading={pending} disabled={nothing}>
         {pending ? "A guardar…" : <>Guardar {date === data.today ? "hoje" : formatDayMonth(date)}</>}
       </Button>
 
@@ -118,7 +118,7 @@ export function TodayForm({ data }: { data: TodayData }) {
   );
 }
 
-/** Dez partículas (lima e violeta) a sair do ✓ quando se guarda. */
+/** Dez partículas (verde e azul) a sair do ✓ quando se guarda. */
 function Burst() {
   return (
     <span className="burst" aria-hidden="true">

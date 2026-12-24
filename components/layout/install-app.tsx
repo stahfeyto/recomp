@@ -71,7 +71,7 @@ export function InstallApp() {
 
   return (
     <>
-      <button type="button" className="btn btn--lime btn--sm install-btn" onClick={install}>
+      <button type="button" className="btn btn--action btn--sm install-btn" onClick={install}>
         <Download aria-hidden="true" />
         <span>Instalar</span>
       </button>

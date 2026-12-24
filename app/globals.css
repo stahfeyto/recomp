@@ -51,7 +51,7 @@
   --lg-shadow: 0 1px 2px rgb(var(--shadow-rgb) / 0.08), 0 12px 36px -10px rgb(var(--shadow-rgb) / 0.22);
   --lg-filter: blur(22px) saturate(1.9);
 
-  /* ---- Nomes antigos (ainda usados pelas páginas por migrar) ---- */
+  /* ---- Nomes neutros herdados (papel, tinta, linhas) e variantes das cores ---- */
   --paper: var(--surface);
   --paper-2: var(--sc-low);
   --paper-3: var(--sc);
@@ -59,7 +59,6 @@
   --paper-rgb: var(--surface-rgb);
   --ink: var(--on-surface);
   --ink-2: var(--on-surface-variant);
-  --on-accent: var(--on-tertiary);
 
   /* A ação principal (botão Registar, "Guardar") */
   --action: var(--primary);
@@ -67,17 +66,14 @@
   --hero-bg: #3469ea;
   --hero-glow: #6f9bff;
 
-  --violet-600: #2456d6;
-  --violet-500: var(--primary);
-  --violet-400: #6f9bff;
-  --violet-300: #a9c2ff;
-  --violet-ink: #2456d6;
-  --lime-400: var(--tertiary);
-  --lime-300: #c6f59b;
-  --lime-ink: #3d7a0c;
-  --coral-500: var(--error);
-  --coral-300: #ff93a0;
-  --coral-ink: #c2283d;
+  --primary-strong: #2456d6;
+  --primary-light: #6f9bff;
+  --primary-lighter: #a9c2ff;
+  --primary-ink: #2456d6;
+  --tertiary-light: #c6f59b;
+  --good-ink: #3d7a0c;
+  --error-light: #ff93a0;
+  --bad-ink: #c2283d;
 
   --line: var(--outline-variant);
   --line-strong: var(--outline);
@@ -89,8 +85,8 @@
   --arc-bright: #ffffff;
 
   /* Gráficos */
-  --chart-violet: #3c75f4;
-  --chart-lime: #4f9a12;
+  --chart-primary: #3c75f4;
+  --chart-second: #4f9a12;
   --chart-grid: rgb(var(--ink-rgb) / 0.08);
   --chart-axis: #5a6070;
   --chart-surface: #f4f5f8;
@@ -160,13 +156,13 @@
     inset 0 -1px 0 rgb(0 0 0 / 0.3);
   --lg-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -10px rgb(0 0 0 / 0.7);
 
-  --violet-ink: #a9c2ff;
-  --lime-ink: #aef073;
-  --coral-ink: #ff93a0;
+  --primary-ink: #a9c2ff;
+  --good-ink: #aef073;
+  --bad-ink: #ff93a0;
   --arc-bright: #ffffff;
 
-  --chart-violet: #6f9bff;
-  --chart-lime: #aef073;
+  --chart-primary: #6f9bff;
+  --chart-second: #aef073;
   --chart-grid: rgb(236 238 244 / 0.08);
   --chart-axis: #a2a8b8;
   --chart-surface: #131419;
@@ -203,23 +199,22 @@
   --color-paper-4: var(--paper-4);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
-  --color-violet-600: var(--violet-600);
-  --color-violet-500: var(--violet-500);
-  --color-violet-400: var(--violet-400);
-  --color-violet-300: var(--violet-300);
-  --color-violet-ink: var(--violet-ink);
-  --color-lime-400: var(--lime-400);
-  --color-lime-300: var(--lime-300);
-  --color-lime-ink: var(--lime-ink);
-  --color-coral-500: var(--coral-500);
-  --color-coral-300: var(--coral-300);
-  --color-coral-ink: var(--coral-ink);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-light: var(--primary-light);
+  --color-primary-lighter: var(--primary-lighter);
+  --color-primary-ink: var(--primary-ink);
+  --color-good: var(--tertiary);
+  --color-good-light: var(--tertiary-light);
+  --color-good-ink: var(--good-ink);
+  --color-bad: var(--error);
+  --color-bad-light: var(--error-light);
+  --color-bad-ink: var(--bad-ink);
   --color-line: var(--line);
 
-  /* Macros: proteína = violeta, hidratos = lima, gordura = coral */
-  --color-protein: var(--violet-400);
-  --color-carbs: var(--lime-400);
-  --color-fat: var(--coral-500);
+  /* Macros: proteína = azul, hidratos = verde, gordura = coral */
+  --color-protein: var(--primary-light);
+  --color-carbs: var(--tertiary);
+  --color-fat: var(--error);
 
   --font-sans: var(--font-flex), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-flex), ui-sans-serif, system-ui, sans-serif;
@@ -279,7 +274,7 @@ input,
   outline-offset: 2px;
 }
 :root[data-theme="dark"] :focus-visible {
-  outline-color: var(--violet-300);
+  outline-color: var(--primary-lighter);
 }
 
 ::selection {
@@ -552,7 +547,7 @@ input,
     --btn-fg: var(--on-tertiary);
   }
   /* A ação principal da página (o nome vem do design anterior) */
-  .btn--lime {
+  .btn--action {
     --btn-bg: var(--action);
     --btn-bg-hover: color-mix(in oklab, var(--action), white 10%);
     --btn-fg: var(--on-action);
@@ -606,7 +601,7 @@ input,
   .field__error {
     padding-left: 4px;
     font-size: 0.8125rem;
-    color: var(--coral-ink);
+    color: var(--bad-ink);
   }
 
   .input {
@@ -894,11 +889,11 @@ input,
     width: 14px;
     height: 14px;
   }
-  .type-badge[data-tone="violet"] {
+  .type-badge[data-tone="primary"] {
     background: var(--primary-container);
     color: var(--on-primary-container);
   }
-  .type-badge[data-tone="lime"] {
+  .type-badge[data-tone="good"] {
     background: var(--tertiary-container);
     color: var(--on-tertiary-container);
   }
@@ -926,8 +921,8 @@ input,
     height: 14px;
     flex: none;
   }
-  .delta--good { color: var(--lime-ink); }
-  .delta--bad { color: var(--coral-ink); }
+  .delta--good { color: var(--good-ink); }
+  .delta--bad { color: var(--bad-ink); }
   .delta--same,
   .delta--neutral { color: var(--on-surface-variant); font-weight: 500; }
 
@@ -1044,16 +1039,6 @@ input,
   }
   to {
     transform: scale(1.1) rotate(5deg);
-  }
-}
-
-/* Pulso em lima (um cartão ou campo acabou de mudar) */
-@keyframes lime-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgb(var(--good-rgb) / 0.55);
-  }
-  100% {
-    box-shadow: 0 0 0 14px rgb(var(--good-rgb) / 0);
   }
 }
 
@@ -1206,7 +1191,7 @@ input,
 }
 .palette__input:focus-visible {
   outline: none;
-  border-color: var(--violet-400);
+  border-color: var(--primary-light);
   box-shadow: 0 0 0 3px rgb(var(--primary-rgb) / 0.32);
 }
 .palette__list {

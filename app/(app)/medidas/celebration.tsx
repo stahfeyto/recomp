@@ -24,9 +24,9 @@ export function Celebration() {
                 "--y": `${Math.round(Math.sin(angle) * dist * 0.6)}px`,
                 "--c":
                   i % 3 === 0
-                    ? "var(--lime-400)"
+                    ? "var(--tertiary)"
                     : i % 3 === 1
-                      ? "var(--violet-400)"
+                      ? "var(--primary-light)"
                       : "var(--ink)",
                 animationDelay: `${(i % 4) * 30}ms`,
               } as CSSProperties

@@ -100,7 +100,7 @@ export function DailyAverageChart({
                     {
                       key: "avg",
                       label: r.count >= 4 ? "Média de 7 dias" : r.count === 1 ? "Medição única" : `Média (${r.count} medições)`,
-                      color: CHART.violet,
+                      color: CHART.primary,
                       value: fmt(r.avg),
                     },
                     { key: "v", label: pointLabel, color: CHART.dot, value: fmt(r.value), key_shape: "dot" as const },
@@ -125,10 +125,10 @@ export function DailyAverageChart({
             type="monotone"
             dataKey="avg"
             name="Média de 7 dias"
-            stroke={CHART.violet}
+            stroke={CHART.primary}
             strokeWidth={2}
             dot={false}
-            activeDot={{ r: 5, stroke: CHART.surface, strokeWidth: 2, fill: CHART.violet }}
+            activeDot={{ r: 5, stroke: CHART.surface, strokeWidth: 2, fill: CHART.primary }}
             isAnimationActive={false}
             label={(props) => <EndLabel {...props} lastIndex={last} text={fmt} />}
           />

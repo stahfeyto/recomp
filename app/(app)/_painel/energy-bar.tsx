@@ -6,7 +6,7 @@ type Goal = { label: string; calories: number; proteinG: number; carbsG: number;
 
 /**
  * Barra de energia: as calorias da meta divididas pelos três macros, em segmentos
- * que crescem da esquerda (proteína = violeta, hidratos = lima, gordura = coral).
+ * que crescem da esquerda (proteína = azul, hidratos = verde, gordura = coral).
  */
 export function EnergyBar({ goal, weightKg }: { goal: Goal; weightKg: number | null }) {
   const kcal = { protein: goal.proteinG * 4, carbs: goal.carbsG * 4, fat: goal.fatG * 9 };

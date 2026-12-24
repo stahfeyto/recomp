@@ -220,7 +220,7 @@ function Ritual({ d }: { d: DashboardData }) {
           )}
           <StreakChip days={d.streak} />
           {c && c.daysLeft <= 0 ? (
-            <ButtonLink href="/metas" variant="lime" className="checkin__action">
+            <ButtonLink href="/metas" variant="action" className="checkin__action">
               Ver recomendação <ArrowRight />
             </ButtonLink>
           ) : (
@@ -339,7 +339,7 @@ function TodayTraining({ d }: { d: DashboardData }) {
                     <span className="exercise-list__name">{e.name}</span>
                     <span className="exercise-list__reps num">
                       {[e.sets && `${e.sets} ×`, e.reps].filter(Boolean).join(" ")}
-                      {e.toFailure && <span className="text-lime-ink"> · até à falha</span>}
+                      {e.toFailure && <span className="text-good-ink"> · até à falha</span>}
                     </span>
                   </li>
                 ))}

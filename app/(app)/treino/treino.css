@@ -206,7 +206,7 @@
 .day-card__meta svg {
   width: 14px;
   height: 14px;
-  color: var(--coral-ink);
+  color: var(--bad-ink);
 }
 
 .day-card__empty {

@@ -12,7 +12,7 @@ export function ApplyButton() {
   const { toast } = useToast();
   return (
     <Button
-      variant="lime"
+      variant="action"
       size="lg"
       loading={pending}
       onClick={() =>

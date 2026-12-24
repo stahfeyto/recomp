@@ -137,8 +137,8 @@ export function Evolution({ data }: { data: EvolutionData }) {
           <h2>Cintura vs braço</h2>
           <Legend
             items={[
-              { label: "Cintura (média 7 dias)", color: CHART.violet },
-              { label: "Braço (média D/E)", color: CHART.lime },
+              { label: "Cintura (média 7 dias)", color: CHART.primary },
+              { label: "Braço (média D/E)", color: CHART.second },
             ]}
           />
         </header>
@@ -189,7 +189,7 @@ export function Evolution({ data }: { data: EvolutionData }) {
             <h2>Cintura</h2>
             <Legend
               items={[
-                { label: "Média 7 dias", color: CHART.violet },
+                { label: "Média 7 dias", color: CHART.primary },
                 { label: "Medição", color: CHART.dot, shape: "dot" },
               ]}
             />
@@ -214,7 +214,7 @@ export function Evolution({ data }: { data: EvolutionData }) {
             <h2>Peso</h2>
             <Legend
               items={[
-                { label: "Média 7 dias", color: CHART.violet },
+                { label: "Média 7 dias", color: CHART.primary },
                 { label: "Pesagem", color: CHART.dot, shape: "dot" },
               ]}
             />

@@ -2,12 +2,12 @@ import { formatDayMonth } from "@/lib/format";
 
 /**
  * Cores dos gráficos: vêm dos tokens do tema (claro/escuro) em globals.css.
- * Violeta = série principal (média de 7 dias, medidas); lima = segunda série
- * (braço) e limiares. As variáveis CSS funcionam nos atributos do SVG.
+ * `primary` = série principal (média de 7 dias, medidas); `second` = segunda
+ * série (braço) e limiares. As variáveis CSS funcionam nos atributos do SVG.
  */
 export const CHART = {
-  violet: "var(--chart-violet)",
-  lime: "var(--chart-lime)",
+  primary: "var(--chart-primary)",
+  second: "var(--chart-second)",
   grid: "var(--chart-grid)",
   axis: "var(--chart-axis)",
   surface: "var(--chart-surface)",

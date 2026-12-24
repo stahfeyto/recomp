@@ -71,7 +71,7 @@ export function RatioChart({
                 return (
                   <ChartTooltipBox
                     time={label}
-                    rows={[{ key: "r", label: "Ombros / cintura", color: CHART.violet, value: fmt2(payload[0].payload.ratio) }]}
+                    rows={[{ key: "r", label: "Ombros / cintura", color: CHART.primary, value: fmt2(payload[0].payload.ratio) }]}
                   />
                 );
               }}
@@ -79,10 +79,10 @@ export function RatioChart({
             <Line
               type="linear"
               dataKey="ratio"
-              stroke={CHART.violet}
+              stroke={CHART.primary}
               strokeWidth={2}
-              dot={rows.length <= 12 ? { r: 4, fill: CHART.violet, stroke: CHART.surface, strokeWidth: 2 } : false}
-              activeDot={{ r: 5, stroke: CHART.surface, strokeWidth: 2, fill: CHART.violet }}
+              dot={rows.length <= 12 ? { r: 4, fill: CHART.primary, stroke: CHART.surface, strokeWidth: 2 } : false}
+              activeDot={{ r: 5, stroke: CHART.surface, strokeWidth: 2, fill: CHART.primary }}
               isAnimationActive={false}
               label={(props) => <EndLabel {...props} lastIndex={last} text={fmt2} />}
             />

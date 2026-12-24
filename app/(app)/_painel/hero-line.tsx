@@ -4,7 +4,7 @@ import type { Point } from "@/lib/metrics";
 import { formatDecimal } from "@/lib/number";
 
 /**
- * Linha-herói do Painel: a média de 7 dias (violeta, com brilho, desenha-se ao
+ * Linha-herói do Painel: a média de 7 dias (desenha-se ao
  * entrar), as medições diárias em pontos (entram em cascata), o ponto de hoje em
  * lima a pulsar e um varrimento de luz lento. Os pontos são HTML posicionados em
  * percentagem, por isso não deformam quando o SVG estica.

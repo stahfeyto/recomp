@@ -127,8 +127,8 @@ export function WaistArmChart({
                   <ChartTooltipBox
                     time={label}
                     rows={[
-                      seriesRow("w", "Cintura", CHART.violet, r.waistD, r.waist, r.waistLast, fmt),
-                      seriesRow("a", "Braço (média)", CHART.lime, r.armD, r.arm, r.armLast, fmt),
+                      seriesRow("w", "Cintura", CHART.primary, r.waistD, r.waist, r.waistLast, fmt),
+                      seriesRow("a", "Braço (média)", CHART.second, r.armD, r.arm, r.armLast, fmt),
                     ]}
                   />
                 );
@@ -138,10 +138,10 @@ export function WaistArmChart({
               type="linear"
               dataKey="waistD"
               name="Cintura"
-              stroke={CHART.violet}
+              stroke={CHART.primary}
               strokeWidth={2}
               dot={false}
-              activeDot={{ r: 5, stroke: CHART.surface, strokeWidth: 2, fill: CHART.violet }}
+              activeDot={{ r: 5, stroke: CHART.surface, strokeWidth: 2, fill: CHART.primary }}
               connectNulls
               isAnimationActive={false}
               label={(props) => <EndLabel {...props} lastIndex={lastWaist} text={(v) => fmt(v)} />}
@@ -150,10 +150,10 @@ export function WaistArmChart({
               type="linear"
               dataKey="armD"
               name="Braço"
-              stroke={CHART.lime}
+              stroke={CHART.second}
               strokeWidth={2}
               dot={false}
-              activeDot={{ r: 5, stroke: CHART.surface, strokeWidth: 2, fill: CHART.lime }}
+              activeDot={{ r: 5, stroke: CHART.surface, strokeWidth: 2, fill: CHART.second }}
               connectNulls
               isAnimationActive={false}
               label={(props) => <EndLabel {...props} lastIndex={lastArm} text={(v) => fmt(v)} />}

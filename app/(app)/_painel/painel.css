@@ -134,7 +134,7 @@
 }
 
 .waist .deltas__item[data-tone="bad"] {
-  background: var(--coral-300);
+  background: var(--error-light);
   color: #3d0a12;
 }
 
@@ -276,11 +276,11 @@
 }
 
 :root[data-theme="dark"] .sparkline {
-  color: var(--violet-400);
+  color: var(--primary-light);
 }
 
 :root[data-theme="dark"] .sparkline__dot {
-  background: var(--violet-400);
+  background: var(--primary-light);
 }
 
 .sparkline svg {
@@ -349,7 +349,7 @@
 }
 
 .steps i[data-done] {
-  background: var(--lime-ink);
+  background: var(--good-ink);
   animation: step-fill 500ms var(--spring) calc(300ms + var(--i, 0) * 90ms) both;
 }
 

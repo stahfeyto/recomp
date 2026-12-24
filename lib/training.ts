@@ -1,7 +1,7 @@
 /** Tipos de dia de treino: rótulo e cor (usado no Painel e em /treino). */
 export const TRAINING_TYPES = {
-  treino: { label: "Treino", tone: "violet" },
-  acessorios: { label: "Músculos pequenos", tone: "lime" },
+  treino: { label: "Treino", tone: "primary" },
+  acessorios: { label: "Músculos pequenos", tone: "good" },
   opcional: { label: "Opcional", tone: "ice" },
   descanso: { label: "Descanso", tone: "muted" },
 } as const;

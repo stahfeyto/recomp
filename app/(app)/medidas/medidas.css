@@ -308,7 +308,7 @@
   inset: -6px;
   border-radius: var(--r-full);
   box-shadow:
-    0 0 0 2px var(--lime-400),
+    0 0 0 2px var(--tertiary),
     0 0 32px 4px rgb(var(--good-rgb) / 0.45);
   animation: celebrate-glow 1100ms var(--ease) both;
 }

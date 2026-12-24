@@ -30,8 +30,8 @@ export function MeasureChart({
           <AreaChart responsive style={{ width: "100%", height: "100%" }} data={points} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <defs>
               <linearGradient id={`m-${id}`} x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stopColor={CHART.violet} stopOpacity={0.22} />
-                <stop offset="100%" stopColor={CHART.violet} stopOpacity={0} />
+                <stop offset="0%" stopColor={CHART.primary} stopOpacity={0.22} />
+                <stop offset="100%" stopColor={CHART.primary} stopOpacity={0} />
               </linearGradient>
             </defs>
             <CartesianGrid stroke={CHART.grid} vertical={false} />
@@ -63,7 +63,7 @@ export function MeasureChart({
                 return (
                   <ChartTooltipBox
                     time={t}
-                    rows={[{ key: id, label, color: CHART.violet, value: `${formatDecimal(payload[0].payload.value)} ${unit}` }]}
+                    rows={[{ key: id, label, color: CHART.primary, value: `${formatDecimal(payload[0].payload.value)} ${unit}` }]}
                   />
                 );
               }}
@@ -71,11 +71,11 @@ export function MeasureChart({
             <Area
               type="linear"
               dataKey="value"
-              stroke={CHART.violet}
+              stroke={CHART.primary}
               strokeWidth={2}
               fill={`url(#m-${id})`}
-              dot={points.length <= 10 ? { r: 3, fill: CHART.violet, stroke: CHART.surface, strokeWidth: 2 } : false}
-              activeDot={{ r: 5, stroke: CHART.surface, strokeWidth: 2, fill: CHART.violet }}
+              dot={points.length <= 10 ? { r: 3, fill: CHART.primary, stroke: CHART.surface, strokeWidth: 2 } : false}
+              activeDot={{ r: 5, stroke: CHART.surface, strokeWidth: 2, fill: CHART.primary }}
               isAnimationActive={false}
             />
           </AreaChart>

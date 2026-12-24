@@ -110,7 +110,7 @@
   width: 18px;
   height: 18px;
   vertical-align: -4px;
-  color: var(--violet-ink);
+  color: var(--primary-ink);
 }
 
 .install-steps__n {
@@ -225,7 +225,7 @@
 }
 
 .nav__tab[aria-current="page"] {
-  color: var(--violet-ink);
+  color: var(--primary-ink);
 }
 
 .nav__pill {
@@ -509,7 +509,7 @@
   color: var(--on-surface-variant);
 }
 .toast__action {
-  color: var(--violet-ink);
+  color: var(--primary-ink);
 }
 .toast__action,
 .toast__close {
