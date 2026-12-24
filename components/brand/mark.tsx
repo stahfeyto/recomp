@@ -1,8 +1,13 @@
 import { useId } from "react";
 import { cn } from "@/lib/cn";
 
+/** Os dois traços da marca (num quadro de 64): usados aqui, no ícone da app e na abertura. */
+export const MARK_LEFT = "M16 15C26 24 27 36 22 49";
+export const MARK_RIGHT = "M48 15C38 24 37 36 42 49";
+
 /**
- * Marca do RECOMP: um "R" em traço grosso, com a perna em lima (a ação, a vitória).
+ * Marca do RECOMP: duas curvas que apertam ao meio (ombros largos, cintura
+ * estreita): a silhueta que a app persegue.
  * `draw`: os traços desenham-se ao aparecer (login); parado com "reduzir movimento".
  */
 export function Mark({ size = 28, draw = false, className }: { size?: number; draw?: boolean; className?: string }) {
@@ -19,23 +24,31 @@ export function Mark({ size = 28, draw = false, className }: { size?: number; dr
       focusable="false"
     >
       <defs>
-        <radialGradient id={bg} cx="35%" cy="28%" r="80%">
-          <stop offset="0" stopColor="#5b2bc4" />
-          <stop offset="1" stopColor="#0e0b17" />
-        </radialGradient>
+        <linearGradient id={bg} x1="0.15" y1="0" x2="0.85" y2="1">
+          <stop offset="0" stopColor="#4b78ff" />
+          <stop offset="0.5" stopColor="#2450f5" />
+          <stop offset="1" stopColor="#142fb8" />
+        </linearGradient>
       </defs>
-      <rect width="64" height="64" rx="16" fill={`url(#${bg})`} />
+      <rect width="64" height="64" rx="18" fill={`url(#${bg})`} />
       <path
-        className="mark__r"
-        d="M21 16v33M21 16h13a9.5 9.5 0 0 1 0 19H21"
+        className="mark__l"
+        d={MARK_LEFT}
         pathLength={1}
         fill="none"
-        stroke="#f3f0ff"
+        stroke="#fff"
         strokeWidth="7"
         strokeLinecap="round"
-        strokeLinejoin="round"
       />
-      <path className="mark__leg" d="M32 35l13 14" pathLength={1} fill="none" stroke="#c6ff33" strokeWidth="7" strokeLinecap="round" />
+      <path
+        className="mark__r"
+        d={MARK_RIGHT}
+        pathLength={1}
+        fill="none"
+        stroke="#fff"
+        strokeWidth="7"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }

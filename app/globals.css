@@ -5,36 +5,37 @@
  * Duas referências: Material 3 Expressive (superfícies tonais, papéis de cor,
  * formas muito redondas que mudam ao toque, molas) e iOS (Liquid Glass nas
  * barras flutuantes, listas agrupadas, títulos grandes).
- * Cor: violeta = primária; lima = ação e vitória (sempre com texto escuro);
- * coral = tendência má. Conteúdo em contentores tonais sem bordas; o vidro fica
+ * Cor: azul-cobalto = primária e ação, sobre neutros frios; verde só para o
+ * que correu bem; coral = tendência má. Conteúdo em contentores tonais sem bordas; o vidro fica
  * só no que flutua por cima do conteúdo (barra de separadores, cabeçalho, menus).
  * ========================================================================== */
 
 :root {
-  /* ---- Superfícies (tema claro: branco puro, contentores com um toque de violeta) ---- */
+  /* ---- Superfícies (tema claro: branco puro, contentores em cinza frio) ---- */
   --surface: #ffffff;
-  --sc-low: #f6f3fb;
-  --sc: #f0ecf8;
-  --sc-high: #e9e4f3;
-  --sc-highest: #e1dbee;
+  --sc-low: #f4f5f8;
+  --sc: #edeef3;
+  --sc-high: #e5e7ee;
+  --sc-highest: #dcdfe8;
   --surface-rgb: 255 255 255;
 
-  --on-surface: #17131f;
-  --on-surface-variant: #5f5a70;
-  --ink-rgb: 23 19 31;
-  --shadow-rgb: 40 24 80;
+  --on-surface: #0f1218;
+  --on-surface-variant: #5a6070;
+  --ink-rgb: 15 18 24;
+  --shadow-rgb: 16 24 60;
 
   /* ---- Papéis de cor ---- */
-  --primary: #6b35e0;
+  --primary: #2b59ff;
   --on-primary: #ffffff;
-  --primary-container: #ebe1ff;
-  --on-primary-container: #2a0a6b;
-  --primary-rgb: 107 53 224;
+  --primary-container: #dfe6ff;
+  --on-primary-container: #0a1f6b;
+  --primary-rgb: 43 89 255;
 
-  --tertiary: #c6ff33; /* lima */
-  --on-tertiary: #17210a;
-  --tertiary-container: #e6ffa6;
-  --on-tertiary-container: #2c4400;
+  --tertiary: #3ad685; /* verde: só para o que correu bem */
+  --on-tertiary: #04210f;
+  --good-rgb: 58 214 133;
+  --tertiary-container: #d5f7e3;
+  --on-tertiary-container: #0b4a27;
 
   --error: #ff5c6c;
   --error-container: #ffe0e3;
@@ -60,14 +61,20 @@
   --ink-2: var(--on-surface-variant);
   --on-accent: var(--on-tertiary);
 
-  --violet-600: #5a27cc;
+  /* A ação principal (botão Registar, "Guardar") */
+  --action: var(--primary);
+  --on-action: var(--on-primary);
+  --hero-bg: #2450f5;
+  --hero-glow: #5b8bff;
+
+  --violet-600: #1f47e0;
   --violet-500: var(--primary);
-  --violet-400: #9b6bff;
-  --violet-300: #b99cff;
-  --violet-ink: #5a27cc;
+  --violet-400: #5b80ff;
+  --violet-300: #9db4ff;
+  --violet-ink: #1f47e0;
   --lime-400: var(--tertiary);
-  --lime-300: #d9ff70;
-  --lime-ink: #4f7a00;
+  --lime-300: #6ee5a6;
+  --lime-ink: #0d7a3c;
   --coral-500: var(--error);
   --coral-300: #ff93a0;
   --coral-ink: #c2283d;
@@ -82,14 +89,14 @@
   --arc-bright: #ffffff;
 
   /* Gráficos */
-  --chart-violet: #6b35e0;
-  --chart-lime: #6fa300;
+  --chart-violet: #2b59ff;
+  --chart-lime: #10a05a;
   --chart-grid: rgb(var(--ink-rgb) / 0.08);
-  --chart-axis: #5f5a70;
+  --chart-axis: #5a6070;
   --chart-surface: #ffffff;
-  --chart-annotation: rgb(95 90 112 / 0.45);
-  --chart-threshold: #4f7a00;
-  --chart-dot: rgb(95 90 112 / 0.6);
+  --chart-annotation: rgb(90 96 112 / 0.45);
+  --chart-threshold: #0d7a3c;
+  --chart-dot: rgb(90 96 112 / 0.6);
   --chart-zero: rgb(var(--ink-rgb) / 0.22);
 
   /* ---- Forma (cantos concêntricos: o de dentro = o de fora − a margem) ---- */
@@ -126,47 +133,47 @@
 
 /* ---- Tema escuro ---- */
 :root[data-theme="dark"] {
-  --surface: #0c0b11;
-  --sc-low: #15131c;
-  --sc: #1b1924;
-  --sc-high: #25222f;
-  --sc-highest: #302c3c;
-  --surface-rgb: 12 11 17;
+  --surface: #0a0b0e;
+  --sc-low: #131419;
+  --sc: #191b21;
+  --sc-high: #22252d;
+  --sc-highest: #2d303a;
+  --surface-rgb: 10 11 14;
 
-  --on-surface: #ece7f5;
-  --on-surface-variant: #aaa3bd;
-  --ink-rgb: 236 231 245;
+  --on-surface: #eceef4;
+  --on-surface-variant: #a2a8b8;
+  --ink-rgb: 236 238 244;
   --shadow-rgb: 0 0 0;
 
-  --primary: #7d45f0;
-  --primary-container: #37207a;
-  --on-primary-container: #e9ddff;
-  --primary-rgb: 155 107 255;
+  --primary: #3d68ff;
+  --primary-container: #1a2a6c;
+  --on-primary-container: #dbe3ff;
+  --primary-rgb: 91 128 255;
 
-  --tertiary-container: #33480a;
-  --on-tertiary-container: #d9ff70;
+  --tertiary-container: #0f3a22;
+  --on-tertiary-container: #9af0c0;
   --error-container: #5c1a24;
   --on-error-container: #ffb3bb;
 
-  --lg-bg: rgb(38 35 50 / 0.62);
+  --lg-bg: rgb(36 38 48 / 0.62);
   --lg-edge: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 0 0 1px rgb(255 255 255 / 0.07),
     inset 0 -1px 0 rgb(0 0 0 / 0.3);
   --lg-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -10px rgb(0 0 0 / 0.7);
 
-  --violet-ink: #b99cff;
-  --lime-ink: #c6ff33;
+  --violet-ink: #a9bcff;
+  --lime-ink: #5fe39b;
   --coral-ink: #ff93a0;
-  --arc-bright: #f3f0ff;
+  --arc-bright: #ffffff;
 
-  --chart-violet: #9b6bff;
-  --chart-lime: #c6ff33;
-  --chart-grid: rgb(236 231 245 / 0.08);
-  --chart-axis: #aaa3bd;
-  --chart-surface: #15131c;
-  --chart-annotation: rgb(170 163 189 / 0.45);
-  --chart-threshold: #c6ff33;
-  --chart-dot: rgb(170 163 189 / 0.6);
-  --chart-zero: rgb(236 231 245 / 0.22);
+  --chart-violet: #6f8fff;
+  --chart-lime: #3ad685;
+  --chart-grid: rgb(236 238 244 / 0.08);
+  --chart-axis: #a2a8b8;
+  --chart-surface: #131419;
+  --chart-annotation: rgb(162 168 184 / 0.45);
+  --chart-threshold: #3ad685;
+  --chart-dot: rgb(162 168 184 / 0.6);
+  --chart-zero: rgb(236 238 244 / 0.22);
 
   color-scheme: dark;
 }
@@ -286,13 +293,62 @@ input,
   z-index: 100;
   padding: 12px 20px;
   border-radius: var(--r-full);
-  background: var(--tertiary);
-  color: var(--on-tertiary);
+  background: var(--action);
+  color: var(--on-action);
   font-weight: 600;
   transform: translateY(-200%);
 }
 .skip-link:focus-visible {
   transform: none;
+}
+
+/* ------------------------------------------------------------ números */
+/* Fora das camadas, para ganharem aos estilos base de h2/h3. */
+
+/* Rótulo de um número ("Cintura", "Peso", "Braço"). */
+.stat-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stat-label {
+  font-family: var(--font-sans);
+  font-variation-settings: normal;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+  color: var(--on-surface-variant);
+}
+
+/* Número grande: terminais arredondados, algarismos alinhados. */
+.figure {
+  display: flex;
+  align-items: baseline;
+  gap: 0.1em;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variation-settings: "ROND" 100;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.figure__unit {
+  font-size: 0.32em;
+  font-weight: 700;
+  letter-spacing: 0;
+  opacity: 0.7;
+}
+
+/* ainda sem dados */
+.figure__empty {
+  font-weight: 500;
+  opacity: 0.3;
 }
 
 /* ------------------------------------------------------------- marca */
@@ -315,18 +371,13 @@ input,
   display: block;
   border-radius: 28%;
 }
-/* Login: os traços desenham-se (o "R" primeiro, a perna em lima a seguir). */
-.mark--draw .mark__r,
-.mark--draw .mark__leg {
+/* Login: os traços desenham-se (as duas curvas, de cima para baixo). */
+.mark--draw .mark__l,
+.mark--draw .mark__r {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation: mark-draw 900ms var(--ease-enter) 150ms forwards;
 }
-.mark--draw .mark__leg {
-  animation-duration: 420ms;
-  animation-delay: 900ms;
-}
-
 @keyframes mark-draw {
   to {
     stroke-dashoffset: 0;
@@ -500,11 +551,11 @@ input,
     --btn-bg-hover: #ff7a88;
     --btn-fg: var(--on-tertiary);
   }
-  /* A ação principal da página: lima, texto escuro */
+  /* A ação principal da página (o nome vem do design anterior) */
   .btn--lime {
-    --btn-bg: var(--tertiary);
-    --btn-bg-hover: var(--lime-300);
-    --btn-fg: var(--on-tertiary);
+    --btn-bg: var(--action);
+    --btn-bg-hover: color-mix(in oklab, var(--action), white 10%);
+    --btn-fg: var(--on-action);
   }
   .btn--lg {
     min-height: 56px;
@@ -999,10 +1050,10 @@ input,
 /* Pulso em lima (um cartão ou campo acabou de mudar) */
 @keyframes lime-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgb(198 255 51 / 0.55);
+    box-shadow: 0 0 0 0 rgb(var(--good-rgb) / 0.55);
   }
   100% {
-    box-shadow: 0 0 0 14px rgb(198 255 51 / 0);
+    box-shadow: 0 0 0 14px rgb(var(--good-rgb) / 0);
   }
 }
 
@@ -1018,8 +1069,8 @@ input,
   .skeleton::after {
     display: none;
   }
-  .mark--draw .mark__r,
-  .mark--draw .mark__leg {
+  .mark--draw .mark__l,
+  .mark--draw .mark__r {
     stroke-dashoffset: 0;
     animation: none;
   }
@@ -1063,8 +1114,8 @@ input,
   height: 40px;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle, #f3f0ff 0%, #b99cff 28%, #7d39eb 58%, #3b1a7d 85%);
-  box-shadow: 0 0 60px 20px rgb(125 57 235 / 0.6);
+  background: radial-gradient(circle, #ffffff 0%, #9db4ff 28%, #2b59ff 58%, #0b1a6b 85%);
+  box-shadow: 0 0 60px 20px rgb(var(--primary-rgb) / 0.6);
   transform: translate(-50%, -50%) scale(0.2);
 }
 
@@ -1073,7 +1124,7 @@ input,
   inset: 0;
   z-index: 200;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 50%, #f3f0ff 0%, #b99cff 22%, #7d39eb 50%, #3b1a7d 85%);
+  background: radial-gradient(circle at 50% 50%, #ffffff 0%, #9db4ff 22%, #2b59ff 50%, #0b1a6b 85%);
   -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 14%));
   mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 14%));
 }
@@ -1178,7 +1229,7 @@ input,
 .palette__input:focus-visible {
   outline: none;
   border-color: var(--violet-400);
-  box-shadow: 0 0 0 3px rgb(155 107 255 / 0.32);
+  box-shadow: 0 0 0 3px rgb(var(--primary-rgb) / 0.32);
 }
 .palette__list {
   display: grid;
@@ -1207,8 +1258,8 @@ input,
   color: var(--ink-2);
 }
 .palette__option.is-active {
-  background: rgb(125 57 235 / 0.15);
-  box-shadow: inset 0 0 0 1px rgb(155 107 255 / 0.5);
+  background: rgb(var(--primary-rgb) / 0.15);
+  box-shadow: inset 0 0 0 1px rgb(var(--primary-rgb) / 0.5);
 }
 .palette__option.is-active svg {
   color: var(--ink);

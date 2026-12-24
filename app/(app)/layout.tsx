@@ -4,6 +4,8 @@ import { AccountMenu } from "@/components/layout/account-menu";
 import { CommandPalette, CommandPaletteTrigger } from "@/components/layout/command-palette";
 import { AppNav } from "@/components/layout/app-nav";
 import { InstallApp } from "@/components/layout/install-app";
+import { Launch } from "@/components/layout/launch";
+import { LAUNCH_BOOT } from "@/components/layout/launch-boot";
 import { LoginReveal } from "@/components/layout/login-reveal";
 import { Providers } from "@/components/layout/providers";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
@@ -16,6 +18,9 @@ import "./app-shell.css";
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <Providers>
+      {/* Abertura da app: decidida antes do primeiro paint (ver launch-boot.ts). */}
+      <script dangerouslySetInnerHTML={{ __html: LAUNCH_BOOT }} />
+      <Launch />
       <a href="#conteudo" className="skip-link">
         Saltar para o conteúdo
       </a>

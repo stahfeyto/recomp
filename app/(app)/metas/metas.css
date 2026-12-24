@@ -58,8 +58,8 @@
   gap: 8px 12px;
   padding: 12px 14px;
   border-radius: var(--r-md);
-  background: rgb(198 255 51 / 0.06);
-  border: 1px solid rgb(198 255 51 / 0.2);
+  background: rgb(var(--good-rgb) / 0.06);
+  border: 1px solid rgb(var(--good-rgb) / 0.2);
   font-size: 1.125rem;
 }
 
@@ -344,7 +344,7 @@
 .timeline__item[data-state="active"] .timeline__dot {
   background: var(--lime-400);
   border-color: var(--lime-ink);
-  box-shadow: 0 0 0 4px rgb(198 255 51 / 0.15);
+  box-shadow: 0 0 0 4px rgb(var(--good-rgb) / 0.15);
 }
 
 .timeline__card {
@@ -368,7 +368,7 @@
 }
 
 .timeline__badge--active {
-  background: rgb(198 255 51 / 0.14);
+  background: rgb(var(--good-rgb) / 0.14);
   color: var(--lime-ink);
 }
 
@@ -486,8 +486,8 @@
 }
 
 .atypical__chip[aria-pressed="true"] {
-  background: rgb(125 57 235 / 0.18);
-  border-color: rgb(155 107 255 / 0.8);
+  background: rgb(var(--primary-rgb) / 0.18);
+  border-color: rgb(var(--primary-rgb) / 0.8);
 }
 
 @media (prefers-reduced-motion: reduce) {

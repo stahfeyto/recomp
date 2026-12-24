@@ -120,8 +120,8 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--tertiary);
-  color: var(--on-tertiary);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
   font-weight: 700;
   font-size: 0.875rem;
 }
@@ -261,10 +261,10 @@
   width: 64px;
   height: 64px;
   border-radius: 32px;
-  background: var(--tertiary);
-  color: var(--on-tertiary);
+  background: var(--action);
+  color: var(--on-action);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
     inset 0 -1px 0 rgb(0 0 0 / 0.08),
     0 1px 2px rgb(var(--shadow-rgb) / 0.12),
     0 12px 30px -10px rgb(var(--shadow-rgb) / 0.4);
@@ -296,7 +296,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .nav__fab:hover {
-    background: var(--lime-300);
+    background: color-mix(in oklab, var(--action), white 10%);
   }
   .nav__tab:not([aria-current="page"]):hover {
     color: var(--on-surface);
@@ -342,8 +342,8 @@
     border-radius: 18px;
     margin-bottom: 32px;
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.55),
-      0 8px 20px -10px rgb(var(--shadow-rgb) / 0.4);
+      inset 0 1px 0 rgb(255 255 255 / 0.3),
+      0 8px 20px -8px rgb(var(--primary-rgb) / 0.6);
   }
 
   .nav__fab[aria-current="page"] {
@@ -514,4 +514,233 @@
 .toast__action,
 .toast__close {
   min-height: 44px;
+}
+
+/* ------------------------------------------------------------ abertura */
+/* Uma vez por sessão, quando a app é aberta (html[data-launch], posto antes do
+   primeiro paint). Sequência: as curvas desenham-se e apertam → o nome sobe letra a
+   letra → ondas saem do centro → o ecrã abre-se em íris e o Painel entra. */
+
+.launch {
+  --hole: -12%;
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 70% at 50% 42%, #3f6dff 0%, #2450f5 38%, #1231b4 72%, #0a1c78 100%);
+  color: #fff;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at 50% 44%, transparent var(--hole), #000 calc(var(--hole) + 10%));
+  mask-image: radial-gradient(circle at 50% 44%, transparent var(--hole), #000 calc(var(--hole) + 10%));
+}
+
+html[data-launch] .launch {
+  display: grid;
+  animation: launch-iris 900ms cubic-bezier(0.7, 0, 0.2, 1) 1900ms both;
+}
+
+@keyframes launch-iris {
+  to {
+    --hole: 130%;
+  }
+}
+
+/* luzes que derivam por trás */
+.launch__glow {
+  position: absolute;
+  width: 90vmax;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.launch__glow--a {
+  left: -40vmax;
+  top: -45vmax;
+  background: radial-gradient(closest-side, rgb(120 230 255 / 0.38), transparent);
+  animation: launch-drift-a 2.8s ease-in-out both;
+}
+
+.launch__glow--b {
+  right: -45vmax;
+  bottom: -50vmax;
+  background: radial-gradient(closest-side, rgb(140 120 255 / 0.45), transparent);
+  animation: launch-drift-b 2.8s ease-in-out both;
+}
+
+@keyframes launch-drift-a {
+  from {
+    transform: translate3d(-10%, -8%, 0) scale(0.8);
+  }
+  to {
+    transform: translate3d(22%, 26%, 0) scale(1.15);
+  }
+}
+
+@keyframes launch-drift-b {
+  from {
+    transform: translate3d(10%, 10%, 0) scale(0.8);
+  }
+  to {
+    transform: translate3d(-24%, -28%, 0) scale(1.2);
+  }
+}
+
+/* ondas a sair do centro */
+.launch__wave {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 150px;
+  height: 150px;
+  margin: -75px 0 0 -75px;
+  border-radius: 50%;
+  border: 2px solid rgb(255 255 255 / 0.55);
+  opacity: 0;
+  animation: launch-wave 1300ms cubic-bezier(0.1, 0.6, 0.2, 1) 820ms both;
+}
+
+.launch__wave:nth-of-type(4) {
+  animation-delay: 1000ms;
+}
+
+.launch__wave:nth-of-type(5) {
+  animation-delay: 1180ms;
+}
+
+@keyframes launch-wave {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(7);
+    opacity: 0;
+  }
+}
+
+.launch__stack {
+  position: relative;
+  top: -6%;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  animation: launch-leave 520ms cubic-bezier(0.6, 0, 0.9, 0.4) 1780ms both;
+}
+
+/* no fim, a marca "atravessa" o ecrã */
+@keyframes launch-leave {
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.launch__mark {
+  overflow: visible;
+  filter: drop-shadow(0 10px 40px rgb(8 20 90 / 0.55));
+}
+
+/* as curvas desenham-se de cima para baixo, afastadas, e depois apertam */
+.launch__curve {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation:
+    launch-draw 800ms cubic-bezier(0.3, 0, 0.1, 1) 150ms forwards,
+    launch-squeeze 900ms var(--spring) 850ms both;
+}
+
+.launch__curve--l {
+  --from: -9px;
+}
+
+.launch__curve--r {
+  --from: 9px;
+}
+
+@keyframes launch-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes launch-squeeze {
+  from {
+    transform: translateX(var(--from));
+  }
+}
+
+.launch__name {
+  display: flex;
+  overflow: hidden;
+  padding: 0 4px;
+  font-family: var(--font-display);
+  font-variation-settings: "ROND" 100;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+.launch__name span {
+  display: block;
+  animation: launch-letter 720ms var(--spring) both;
+}
+
+@keyframes launch-letter {
+  from {
+    transform: translateY(115%) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+/* A app entra quando a íris abre. */
+html[data-launch] .app-main {
+  transform-origin: 50% 20vh;
+  animation: launch-content 1000ms var(--spring-soft) 1950ms both;
+}
+
+html[data-launch] .app-header {
+  animation: launch-header 800ms var(--spring-soft) 2150ms both;
+}
+
+html[data-launch] .nav {
+  animation: launch-nav 800ms var(--spring) 2250ms both;
+}
+
+@keyframes launch-content {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.9);
+  }
+}
+
+@keyframes launch-header {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes launch-nav {
+  from {
+    opacity: 0;
+    transform: translateY(140%);
+  }
+}
+
+@media (min-width: 1024px) {
+  @keyframes launch-nav {
+    from {
+      opacity: 0;
+      transform: translateX(-100%);
+    }
+  }
 }

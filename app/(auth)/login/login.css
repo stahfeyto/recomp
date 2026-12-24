@@ -26,12 +26,12 @@
     conic-gradient(
       from 200deg,
       transparent 0deg,
-      rgb(125 57 235 / 0.15) 40deg,
+      rgb(var(--primary-rgb) / 0.15) 40deg,
       var(--violet-400) 110deg,
       var(--arc-bright) 150deg,
       var(--lime-400) 172deg,
       var(--violet-400) 215deg,
-      rgb(125 57 235 / 0.15) 280deg,
+      rgb(var(--primary-rgb) / 0.15) 280deg,
       transparent 320deg
     );
   filter: blur(18px);
@@ -43,7 +43,7 @@
   position: absolute;
   inset: 18%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(125 57 235 / 0.26), transparent);
+  background: radial-gradient(closest-side, rgb(var(--primary-rgb) / 0.26), transparent);
   filter: blur(40px);
 }
 
@@ -65,7 +65,7 @@
 .login-mark {
   margin-bottom: 6px;
   box-shadow:
-    0 18px 50px -12px rgb(125 57 235 / 0.9),
+    0 18px 50px -12px rgb(var(--primary-rgb) / 0.9),
     0 0 0 1px rgb(var(--ink-rgb) / 0.08);
   animation: enter-up 700ms var(--ease-enter) both;
 }
