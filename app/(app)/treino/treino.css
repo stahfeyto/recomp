@@ -1,48 +1,59 @@
-/* /treino: faixa/grelha da semana, cartões dos dias, modal de edição, lista ordenável. */
+/* /treino: a semana (dias redondos por cima, cartões por baixo), a folha de
+   edição do dia e a lista ordenável de exercícios. */
 
-/* ---------------------------------------------------------- atalhos */
+/* ---------------------------------------------------------- dias */
+/* Faixa da semana (calendário do iOS): um círculo por dia; o dia à vista fica
+   preenchido, hoje tem um ponto. */
 
 .week-chips {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
-  padding: 4px;
+  justify-items: center;
+  gap: 2px;
   margin-bottom: 12px;
-  border-radius: var(--r-md);
-  background: var(--field-bg);
-  border: 1px solid rgb(var(--ink-rgb) / 0.16);
 }
 
 .week-chips__btn {
   position: relative;
-  min-height: 44px;
-  border-radius: var(--r-sm);
-  color: var(--ink-2);
-  font-weight: 500;
-  font-size: 0.875rem;
+  width: 44px;
+  height: 52px;
+  border-radius: 22px;
+  color: var(--on-surface-variant);
+  font-weight: 600;
+  font-size: 0.8125rem;
   cursor: pointer;
-  transition: background-color var(--m-out) var(--ease), color var(--m-out) var(--ease);
+  transition:
+    background-color var(--m-out) var(--ease),
+    color var(--m-out) var(--ease),
+    transform 350ms var(--spring-soft);
+}
+
+.week-chips__btn:active {
+  transform: scale(0.9);
 }
 
 .week-chips__btn[aria-current="true"] {
-  background: rgb(var(--primary-rgb) / 0.18);
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1px rgb(var(--primary-rgb) / 0.6);
+  background: var(--primary);
+  color: var(--on-primary);
 }
 
 .week-chips__btn[data-today]::after {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: 6px;
-  width: 4px;
-  height: 4px;
-  margin-left: -2px;
+  bottom: 7px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
   border-radius: 50%;
-  background: var(--lime-400);
+  background: var(--primary);
 }
 
-/* Desktop: os atalhos não são precisos (a semana inteira está à vista). */
+.week-chips__btn[data-today][aria-current="true"]::after {
+  background: var(--on-primary);
+}
+
+/* PC: os atalhos não são precisos (a semana inteira está à vista). */
 @media (min-width: 1024px) {
   .week-chips {
     display: none;
@@ -81,7 +92,7 @@
 @media (min-width: 1024px) {
   .week {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 16px;
     overflow: visible;
     margin-inline: 0;
@@ -93,14 +104,14 @@
 
 .day-card {
   display: flex;
-  min-height: 280px;
+  min-height: 300px;
+  border-radius: 28px;
 }
 
+/* hoje: o único cartão em cor */
 .day-card--today {
-  box-shadow:
-    inset 0 0 0 1px rgb(var(--good-rgb) / 0.45),
-    0 0 40px -12px rgb(var(--good-rgb) / 0.35),
-    0 24px 60px -24px rgb(var(--shadow-rgb) / 0.12);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
 }
 
 .day-card__btn {
@@ -109,22 +120,25 @@
   align-items: flex-start;
   gap: 10px;
   width: 100%;
-  padding: 18px 18px 20px;
+  padding: 20px;
   border-radius: inherit;
   text-align: left;
   cursor: pointer;
-  transition: transform 180ms var(--ease);
+  transition: transform 400ms var(--spring-soft);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .day-card__btn:hover {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
   }
 }
 
+.day-card__btn:active {
+  transform: scale(0.98);
+}
+
 .day-card__btn:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: -2px;
+  outline-offset: -3px;
 }
 
 .day-card__top {
@@ -133,29 +147,40 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  min-height: 28px;
+}
+
+.day-card--today .eyebrow,
+.day-card--today .text-ink-2,
+.day-card--today .day-card__meta {
+  color: inherit;
+  opacity: 0.75;
 }
 
 .day-card__today {
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: var(--r-full);
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  background: rgb(var(--good-rgb) / 0.14);
-  color: var(--lime-ink);
+  background: var(--primary);
+  color: var(--on-primary);
 }
 
 .day-card__title {
-  font-size: 1.375rem;
+  font-size: 1.625rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
 }
 
 .day-card__list {
   display: grid;
-  gap: 2px;
   width: 100%;
-  margin-top: 4px;
-  font-size: 0.875rem;
+  margin-top: 6px;
+  font-size: 0.9375rem;
 }
 
 .day-card__list li {
@@ -163,8 +188,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--line);
+  min-height: 40px;
+  border-top: 1px solid rgb(var(--ink-rgb) / 0.08);
+  font-weight: 500;
 }
 
 .day-card__meta {
@@ -172,30 +198,32 @@
   align-items: center;
   gap: 4px;
   flex: none;
-  color: var(--ink-2);
+  color: var(--on-surface-variant);
   font-size: 0.8125rem;
+  font-weight: 400;
 }
 
 .day-card__meta svg {
   width: 14px;
   height: 14px;
-  color: var(--lime-ink);
+  color: var(--coral-ink);
 }
 
 .day-card__empty {
   margin-top: auto;
   font-size: 0.875rem;
-  color: var(--ink-2);
+  opacity: 0.4;
 }
 
-/* --------------------------------------------------------------- modal */
+/* --------------------------------------------------------------- folha */
 
 .lmodal__backdrop {
   position: fixed;
   inset: 0;
   z-index: 70;
-  background: rgb(var(--shadow-rgb) / 0.45);
-  backdrop-filter: blur(6px);
+  background: rgb(10 8 20 / 0.4);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
 }
 
 .lmodal {
@@ -204,7 +232,8 @@
   inset: 6dvh 0 0 0;
   overflow: hidden;
   border-radius: var(--r-xl) var(--r-xl) 0 0;
-  background: rgb(var(--paper-rgb) / 0.97);
+  background: var(--sc-low);
+  box-shadow: 0 -20px 60px -20px rgb(var(--shadow-rgb) / 0.35);
 }
 
 .lmodal__content {
@@ -220,6 +249,7 @@
     width: min(720px, calc(100vw - 48px));
     max-height: 88dvh;
     border-radius: var(--r-xl);
+    box-shadow: 0 30px 80px -20px rgb(var(--shadow-rgb) / 0.45);
   }
   .lmodal__content {
     max-height: 88dvh;
@@ -230,13 +260,13 @@
 
 .day-editor {
   display: grid;
-  gap: 8px;
-  padding: 18px var(--gutter) calc(32px + env(safe-area-inset-bottom));
+  gap: 12px;
+  padding: 20px var(--gutter) calc(32px + env(safe-area-inset-bottom));
 }
 
 @media (min-width: 768px) {
   .day-editor {
-    padding: 24px 28px 28px;
+    padding: 28px;
   }
 }
 
@@ -245,24 +275,27 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  padding: 0 4px 4px;
 }
 
+/* cada parte do editor é um grupo num contentor mais claro */
 .day-editor__section {
   display: grid;
-  gap: 14px;
-  padding-block: 18px;
-  border-top: 1px solid var(--line);
+  gap: 16px;
+  padding: 18px 16px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
 }
 
-.day-editor__add {
-  padding-bottom: 0;
+:root[data-theme="dark"] .day-editor__section {
+  background: var(--sc);
 }
 
-/* Escolha do tipo de dia */
+/* Escolha do tipo de dia: etiquetas que passam a cápsula quando escolhidas */
 .type-picker {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  gap: 8px;
 }
 
 @media (min-width: 640px) {
@@ -287,15 +320,17 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 48px;
   padding: 0 10px;
   border-radius: var(--r-sm);
-  border: 1px solid rgb(var(--ink-rgb) / 0.16);
-  background: var(--field-bg);
-  color: var(--ink-2);
+  background: var(--sc-high);
+  color: var(--on-surface-variant);
   font-size: 0.875rem;
-  font-weight: 500;
-  transition: background-color var(--m-out) var(--ease), color var(--m-out) var(--ease);
+  font-weight: 600;
+  transition:
+    background-color var(--m-out) var(--ease),
+    color var(--m-out) var(--ease),
+    border-radius 400ms var(--spring-soft);
 }
 
 .type-picker svg {
@@ -304,13 +339,13 @@
 }
 
 .type-picker input:checked + span {
-  color: var(--ink);
-  background: rgb(var(--primary-rgb) / 0.15);
-  border-color: rgb(var(--primary-rgb) / 0.7);
+  border-radius: var(--r-full);
+  background: var(--primary);
+  color: var(--on-primary);
 }
 
 .type-picker input:focus-visible + span {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--on-surface);
   outline-offset: 2px;
 }
 
@@ -340,6 +375,9 @@
 .sortable {
   display: grid;
   gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .sortable__item {
@@ -349,15 +387,20 @@
   gap: 6px;
   padding: 8px 8px 8px 4px;
   border-radius: var(--r-md);
-  background: rgb(var(--ink-rgb) / 0.04);
-  border: 1px solid var(--line);
+  background: var(--sc);
+  transition:
+    box-shadow var(--m-out) var(--ease),
+    background var(--m-out) var(--ease);
+}
+
+:root[data-theme="dark"] .sortable__item {
+  background: var(--sc-high);
 }
 
 .sortable__item[data-dragging] {
   z-index: 2;
-  background: var(--paper-3);
-  border-color: rgb(var(--primary-rgb) / 0.6);
-  box-shadow: 0 16px 40px -12px rgb(var(--shadow-rgb) / 0.14);
+  background: var(--primary-container);
+  box-shadow: 0 16px 40px -12px rgb(var(--shadow-rgb) / 0.35);
 }
 
 .sortable__handle {
@@ -367,7 +410,7 @@
   min-height: 44px;
   flex: none;
   border-radius: var(--r-sm);
-  color: var(--ink-2);
+  color: var(--on-surface-variant);
   cursor: grab;
   touch-action: none;
 }
@@ -399,12 +442,12 @@
   gap: 4px;
   margin-left: 8px;
   padding: 1px 8px;
-  border-radius: 999px;
+  border-radius: var(--r-full);
   font-size: 0.75rem;
   font-weight: 600;
   vertical-align: 2px;
-  background: rgb(var(--good-rgb) / 0.12);
-  color: var(--lime-ink);
+  background: var(--error-container);
+  color: var(--on-error-container);
 }
 
 .failure-tag svg {

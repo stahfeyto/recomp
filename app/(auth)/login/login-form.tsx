@@ -75,7 +75,7 @@ export function LoginForm() {
   const describedBy = state.error ? "login-error" : undefined;
 
   return (
-    <form ref={cardRef} action={action} className="glass glass--strong login-card" noValidate>
+    <form ref={cardRef} action={action} className="login-card" noValidate>
       <input type="hidden" name="from" value={from} />
 
       <TextField

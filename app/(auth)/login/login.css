@@ -1,124 +1,193 @@
-/* Ecrã de login: palco, arco de luz, marca a desenhar-se e wordmark. Cartão,
-   campos e botão vêm do design system (globals.css). */
+/* Login: em cima, o painel azul com a marca a desenhar-se (o mesmo palco da
+   abertura da app); em baixo, uma folha branca com o formulário, que sobe com
+   mola. No PC ficam lado a lado. Campos e botão vêm do design system. */
 
 .login-stage {
-  position: relative;
   display: grid;
-  place-items: center;
+  grid-template-rows: minmax(240px, 1fr) auto;
   min-height: 100dvh;
-  padding: 24px 16px;
-  overflow: hidden;
-  isolation: isolate;
+  background: #2456d6;
 }
 
-/* Arco de luz violeta, com um brilho lima no ponto mais alto (fallback estático da cena 3D). */
-.login-arc {
+/* --------------------------------------------------------------- painel */
+
+.login-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: calc(40px + env(safe-area-inset-top)) 24px 64px;
+  background: radial-gradient(110% 90% at 50% 40%, #5b8ff8 0%, #3c75f4 40%, #2456d6 78%, #17398f 100%);
+  color: #fff;
+}
+
+/* luzes que derivam devagar */
+.login-hero__glow {
   position: absolute;
   z-index: -1;
-  left: 50%;
-  top: 50%;
-  width: min(1100px, 160vw);
+  width: 90vmax;
   aspect-ratio: 1;
-  translate: -50% -38%;
   border-radius: 50%;
-  background:
-    radial-gradient(closest-side, var(--paper) 82%, transparent 84%),
-    conic-gradient(
-      from 200deg,
-      transparent 0deg,
-      rgb(var(--primary-rgb) / 0.15) 40deg,
-      var(--violet-400) 110deg,
-      var(--arc-bright) 150deg,
-      var(--lime-400) 172deg,
-      var(--violet-400) 215deg,
-      rgb(var(--primary-rgb) / 0.15) 280deg,
-      transparent 320deg
-    );
-  filter: blur(18px);
-  opacity: 0.9;
+  will-change: transform;
 }
 
-.login-arc::after {
-  content: "";
-  position: absolute;
-  inset: 18%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(var(--primary-rgb) / 0.26), transparent);
-  filter: blur(40px);
+.login-hero__glow--a {
+  left: -45vmax;
+  top: -50vmax;
+  background: radial-gradient(closest-side, rgb(174 240 115 / 0.3), transparent);
 }
 
-/* Telemóvel: o arco sobe para o brilho ficar acima do wordmark e não atrás do texto. */
-@media (max-width: 640px) {
-  .login-arc {
-    translate: -50% -56%;
+.login-hero__glow--b {
+  right: -50vmax;
+  bottom: -55vmax;
+  background: radial-gradient(closest-side, rgb(120 200 255 / 0.4), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .login-hero__glow--a {
+    animation: login-drift-a 16s ease-in-out infinite alternate;
+  }
+  .login-hero__glow--b {
+    animation: login-drift-b 19s ease-in-out infinite alternate;
   }
 }
 
-.login-content {
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-  width: min(400px, 100%);
+@keyframes login-drift-a {
+  to {
+    transform: translate3d(22%, 24%, 0) scale(1.15);
+  }
 }
 
-/* Marca: entra de baixo e os traços desenham-se (ver .mark--draw em globals.css). */
-.login-mark {
-  margin-bottom: 6px;
-  box-shadow:
-    0 18px 50px -12px rgb(var(--primary-rgb) / 0.9),
-    0 0 0 1px rgb(var(--ink-rgb) / 0.08);
-  animation: enter-up 700ms var(--ease-enter) both;
+@keyframes login-drift-b {
+  to {
+    transform: translate3d(-24%, -26%, 0) scale(1.2);
+  }
+}
+
+/* A marca: as curvas desenham-se afastadas e apertam (ver .mark--draw em globals.css). */
+.login-curves {
+  width: 132px;
+  height: 132px;
+  overflow: visible;
+  filter: drop-shadow(0 10px 36px rgb(12 34 110 / 0.5));
+}
+
+.login-curves path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.login-curves .mark__l {
+  --from: -9px;
+}
+
+.login-curves .mark__r {
+  --from: 9px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .login-curves.mark--draw path {
+    animation:
+      mark-draw 800ms var(--ease-enter) 150ms forwards,
+      login-squeeze 900ms var(--spring) 850ms both;
+  }
+}
+
+@keyframes login-squeeze {
+  from {
+    transform: translateX(var(--from));
+  }
 }
 
 .login-wordmark {
   font-family: var(--font-display);
+  font-variation-settings: "ROND" 100;
   font-weight: 800;
-  font-size: clamp(2.5rem, 9vw, 3.5rem);
-  letter-spacing: -0.04em;
-  line-height: 1;
-  /* legível por cima do cromado claro da cena 3D */
-  text-shadow:
-    0 2px 24px rgb(var(--paper-rgb) / 0.85),
-    0 0 3px rgb(var(--paper-rgb) / 0.6);
-  animation: enter-up 700ms var(--ease-enter) 120ms both;
+  font-size: clamp(2.25rem, 9vw, 3rem);
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  animation: enter-up 800ms var(--spring-soft) 500ms both;
 }
 
-/* Pequeno fundo em vidro: legível por cima de qualquer zona da cena 3D. */
-.login-lead {
-  margin-bottom: 20px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: rgb(var(--paper-rgb) / 0.6);
-  backdrop-filter: blur(8px);
-  color: var(--ink-2);
-  font-size: 0.9375rem;
-  animation: enter-up 700ms var(--ease-enter) 220ms both;
+/* ---------------------------------------------------------------- folha */
+
+.login-sheet {
+  position: relative;
+  z-index: 1;
+  margin-top: -32px;
+  padding: 28px 20px calc(28px + env(safe-area-inset-bottom));
+  border-radius: 32px 32px 0 0;
+  background: var(--surface);
+  animation: login-sheet 800ms var(--spring-soft) 250ms both;
+}
+
+@keyframes login-sheet {
+  from {
+    transform: translateY(100%);
+  }
 }
 
 .login-card {
   display: grid;
-  gap: 18px;
-  width: min(400px, calc(100vw - 32px));
-  padding: 28px 24px 24px;
-  animation: login-enter 700ms var(--ease-enter) 320ms both;
+  gap: 16px;
+  width: min(400px, 100%);
+  margin-inline: auto;
 }
 
 .login-card--placeholder {
-  min-height: 360px;
-  animation: none;
+  min-height: 320px;
 }
 
 .login-error {
   min-height: 1.25rem;
-  margin: -8px 0 -4px;
+  margin: -6px 4px -2px;
   font-size: 0.875rem;
   color: var(--coral-ink);
 }
 
-@keyframes login-enter {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
-    filter: blur(8px);
+/* PC: painel à esquerda, formulário à direita. */
+@media (min-width: 900px) {
+  .login-stage {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .login-hero {
+    padding: 48px;
+  }
+
+  .login-curves {
+    width: 180px;
+    height: 180px;
+  }
+
+  .login-wordmark {
+    font-size: 3.5rem;
+  }
+
+  .login-sheet {
+    display: grid;
+    align-content: center;
+    margin: 0 0 0 -40px;
+    padding: 48px;
+    border-radius: 40px 0 0 40px;
+    animation-name: login-side;
+  }
+
+  @keyframes login-side {
+    from {
+      transform: translateX(100%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-curves.mark--draw path {
+    stroke-dashoffset: 0;
   }
 }

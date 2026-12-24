@@ -1076,28 +1076,6 @@ input,
   }
 }
 
-/* ------------------------------------------------------------------ 3D */
-
-.scene {
-  pointer-events: none;
-}
-.scene canvas {
-  pointer-events: auto;
-}
-.scene--login {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  animation: fade-in 1.2s var(--ease) 150ms both;
-}
-/* Nó do Painel (desktop): cromado violeta/lima a flutuar no canto, com margens
-   negativas para não aumentar o cabeçalho. */
-.scene--orb {
-  width: 240px;
-  height: 240px;
-  margin: -56px -40px -96px 0;
-}
-
 /* --------------------------------------------- transição depois do login */
 
 /* Variável animável para o "buraco" que abre a luz (WAAPI anima-a). */
