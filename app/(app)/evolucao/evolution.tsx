@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { DailyAverageRow } from "@/components/charts/daily-average-chart";
-import { DailyAverageChart, MeasureChart, RatioChart, WaistArmChart } from "@/components/charts/lazy";
+import { DailyAverageChart, HabitChart, MeasureChart, RatioChart, WaistArmChart } from "@/components/charts/lazy";
 import type { MeasurePoint } from "@/components/charts/measure-chart";
 import type { RatioRow } from "@/components/charts/ratio-chart";
 import { CHART } from "@/components/charts/theme";
@@ -10,6 +10,7 @@ import type { GoalMark, WaistArmRow } from "@/components/charts/waist-arm-chart"
 import { SHOULDER_WAIST_IDEAL, isoToTime, periodStart } from "@/lib/calculations";
 import type { EvolutionData } from "@/lib/data/evolution";
 import { formatDate, formatSigned } from "@/lib/format";
+import { formatHabit, habitDayRows } from "@/lib/habits";
 import { MEASURES } from "@/lib/measures";
 import {
   armAverage,
@@ -57,7 +58,17 @@ export function Evolution({ data }: { data: EvolutionData }) {
     const weightPts = weightSeries(data.weights, data.measurements);
     const armPts = seriesOf(data.measurements, armAverage);
 
-    const allDates = [...waistPts, ...weightPts, ...armPts].map((p) => p.date).filter(inRange).sort();
+    // Água e sono (um valor por dia; null se a base ainda não tiver essas tabelas).
+    const habitDays = data.habits?.days ?? [];
+    const habitPts = (key: "waterL" | "sleepH"): Point[] =>
+      habitDays.flatMap((r) => (typeof r[key] === "number" ? [{ date: r.date, value: r[key] }] : []));
+    const waterPts = habitPts("waterL");
+    const sleepPts = habitPts("sleepH");
+
+    const allDates = [...waistPts, ...weightPts, ...armPts, ...waterPts, ...sleepPts]
+      .map((p) => p.date)
+      .filter(inRange)
+      .sort();
     const start = from ?? allDates[0] ?? data.today;
     const domain: [number, number] = [isoToTime(start), isoToTime(data.today)];
 
@@ -110,7 +121,34 @@ export function Evolution({ data }: { data: EvolutionData }) {
       .filter((g) => inRange(g.date))
       .map((g) => ({ t: isoToTime(g.date), label: g.label }));
 
-    return { domain, waistArm, waistRows, weightRows, ratios, perMeasure, goals, start, hasAny: allDates.length > 0 };
+    // Uma linha por dia do período; a média do período só conta os dias com registo.
+    // O eixo começa no primeiro registo do período (ou duas semanas atrás, se for
+    // mais recente), para as barras não ficarem encostadas a um canto.
+    const habit = (pts: Point[]) => {
+      const inPeriod = pts.filter((p) => inRange(p.date));
+      const first = inPeriod[0]?.date ?? data.today;
+      const twoWeeks = periodStart(data.today, 13)!;
+      const begin = [first < twoWeeks ? first : twoWeeks, start].sort().at(-1)!;
+      return {
+        rows: habitDayRows(pts, begin, data.today),
+        days: inPeriod.length,
+        mean: inPeriod.length ? inPeriod.reduce((sum, p) => sum + p.value, 0) / inPeriod.length : null,
+      };
+    };
+
+    return {
+      domain,
+      waistArm,
+      waistRows,
+      weightRows,
+      ratios,
+      perMeasure,
+      goals,
+      start,
+      water: habit(waterPts),
+      sleep: habit(sleepPts),
+      hasAny: allDates.length > 0,
+    };
   }, [data, days]);
 
   const lastWA = view.waistArm.at(-1);
@@ -234,6 +272,74 @@ export function Evolution({ data }: { data: EvolutionData }) {
         </section>
       </div>
 
+      {/* Água e sono */}
+      {data.habits && (
+        <div className="evo-pair">
+          <section className="evo-section">
+            <header className="section-head section-head--row">
+              <h2>Água</h2>
+              <Legend
+                items={[
+                  { label: "Meta cumprida", color: CHART.second, shape: "dot" },
+                  { label: "Média 7 dias", color: "var(--ink)" },
+                  { label: `Meta ${formatHabit(data.habits.waterGoalL)} L`, color: CHART.threshold, shape: "dash" },
+                ]}
+              />
+            </header>
+            {view.water.days > 0 ? (
+              <>
+                <p className="evo-stat">
+                  <span className="figure evo-stat__value">
+                    {formatHabit(Math.round(view.water.mean! * 100) / 100)}
+                    <span className="figure__unit">L / dia</span>
+                  </span>
+                  <span className="chip num">
+                    {view.water.days} {view.water.days === 1 ? "dia" : "dias"}
+                  </span>
+                </p>
+                <HabitChart
+                  rows={view.water.rows}
+                  unit="L"
+                  target={data.habits.waterGoalL}
+                  dayLabel="Água"
+                  label="Água bebida por dia, com a média de 7 dias e a meta."
+                />
+              </>
+            ) : (
+              <EmptyChart />
+            )}
+          </section>
+
+          <section className="evo-section">
+            <header className="section-head section-head--row">
+              <h2>Sono</h2>
+              <Legend
+                items={[
+                  { label: "Por noite", color: CHART.primary, shape: "dot" },
+                  { label: "Média 7 dias", color: "var(--ink)" },
+                ]}
+              />
+            </header>
+            {view.sleep.days > 0 ? (
+              <>
+                <p className="evo-stat">
+                  <span className="figure evo-stat__value">
+                    {formatHabit(Math.round(view.sleep.mean! * 100) / 100)}
+                    <span className="figure__unit">h / noite</span>
+                  </span>
+                  <span className="chip num">
+                    {view.sleep.days} {view.sleep.days === 1 ? "noite" : "noites"}
+                  </span>
+                </p>
+                <HabitChart rows={view.sleep.rows} unit="h" dayLabel="Sono" label="Horas dormidas por noite, com a média de 7 dias." />
+              </>
+            ) : (
+              <EmptyChart />
+            )}
+          </section>
+        </div>
+      )}
+
       {/* Proporção */}
       <section className="evo-section">
         <header className="section-head section-head--row">
@@ -279,14 +385,14 @@ export function Evolution({ data }: { data: EvolutionData }) {
   );
 }
 
-function Legend({ items }: { items: { label: string; color: string; shape?: "line" | "dot" }[] }) {
+function Legend({ items }: { items: { label: string; color: string; shape?: "line" | "dot" | "dash" }[] }) {
   return (
     <ul className="evo-legend">
       {items.map((i) => (
         <li key={i.label}>
           <span
-            className={i.shape === "dot" ? "evo-legend__dot" : "evo-legend__line"}
-            style={{ background: i.color }}
+            className={i.shape === "dot" ? "evo-legend__dot" : i.shape === "dash" ? "evo-legend__dash" : "evo-legend__line"}
+            style={i.shape === "dash" ? { color: i.color } : { background: i.color }}
             aria-hidden="true"
           />
           {i.label}

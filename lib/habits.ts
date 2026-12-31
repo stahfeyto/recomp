@@ -2,6 +2,8 @@
  * Hábitos diários (água e sono): limites, passos e leitura dos valores.
  * Sem dependências de servidor: usado nas ações, nos componentes e nos testes.
  */
+import { isoToTime } from "./calculations";
+import { movingAverage, shiftISODate, type Point } from "./metrics";
 import { parseDecimal } from "./number";
 
 export type HabitKind = "water" | "sleep";
@@ -73,6 +75,41 @@ export function waterProgress(waterL: number | null, goalL: number): number {
 /** "1,75", "7,5", "2": até duas casas, sem zeros a mais. */
 export function formatHabit(n: number): string {
   return new Intl.NumberFormat("pt-PT", { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n);
+}
+
+/** Um dia num gráfico de hábitos: o valor desse dia e a média de 7 dias nesse dia. */
+export type HabitDayRow = {
+  t: number;
+  /** null = dia sem registo (fica sem barra). */
+  value: number | null;
+  avg: number | null;
+  /** Dias com registo na janela de 7 dias (0 quando não há média). */
+  count: number;
+};
+
+/** No máximo este número de dias num gráfico (o resto do histórico fica de fora). */
+export const HABIT_CHART_MAX_DAYS = 400;
+
+/**
+ * Uma linha por dia entre `from` e `to` (inclusive): os dias sem registo vêm com
+ * `value: null`. A média de 7 dias é calculada sobre a série inteira (conta com os
+ * dias antes do período) e só existe nos dias com registo.
+ */
+export function habitDayRows(points: ReadonlyArray<Point>, from: string, to: string): HabitDayRow[] {
+  const byDate = new Map(
+    movingAverage(points).map((ma, i) => [ma.date, { value: points[i].value, avg: ma.value, count: ma.count }]),
+  );
+  const rows: HabitDayRow[] = [];
+  let day = from;
+  // Períodos muito longos: fica-se com os dias mais recentes.
+  if (isoToTime(to) - isoToTime(from) > (HABIT_CHART_MAX_DAYS - 1) * 864e5)
+    day = shiftISODate(to, -(HABIT_CHART_MAX_DAYS - 1));
+  while (day <= to) {
+    const hit = byDate.get(day);
+    rows.push({ t: isoToTime(day), value: hit?.value ?? null, avg: hit?.avg ?? null, count: hit?.count ?? 0 });
+    day = shiftISODate(day, 1);
+  }
+  return rows;
 }
 
 /** Palavra que o utilizador tem de escrever para apagar todas as medidas. */

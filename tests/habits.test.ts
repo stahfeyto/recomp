@@ -247,3 +247,49 @@ describe("apagar todas as medidas", () => {
     expect(await habitsData.getTrackingCounts()).toEqual({ measurements: 2, dailyWeights: 3, habitDays: 1 });
   });
 });
+
+describe("linhas por dia para os gráficos", () => {
+  // A importação é feita aqui para o ficheiro continuar a simular só o que precisa.
+  it("uma linha por dia do período, com null nos dias sem registo", async () => {
+    const { habitDayRows } = await import("@/lib/habits");
+    const rows = habitDayRows(
+      [
+        { date: "2026-12-27", value: 2 },
+        { date: "2026-12-29", value: 3 },
+        { date: "2026-12-31", value: 2.5 },
+      ],
+      "2026-12-26",
+      "2026-12-31",
+    );
+    expect(rows).toHaveLength(6);
+    expect(rows.map((r) => r.value)).toEqual([null, 2, null, 3, null, 2.5]);
+    expect(rows[0]).toMatchObject({ value: null, avg: null, count: 0 });
+    // média de 7 dias: só os dias com registo dentro da janela
+    expect(rows[1]).toMatchObject({ avg: 2, count: 1 });
+    expect(rows[3]).toMatchObject({ avg: 2.5, count: 2 });
+    expect(rows[5]).toMatchObject({ avg: 2.5, count: 3 });
+    // um dia de diferença entre linhas seguidas
+    expect(rows[1].t - rows[0].t).toBe(864e5);
+  });
+
+  it("a média conta com os dias antes do período", async () => {
+    const { habitDayRows } = await import("@/lib/habits");
+    const rows = habitDayRows(
+      [
+        { date: "2026-12-28", value: 1 },
+        { date: "2026-12-31", value: 3 },
+      ],
+      "2026-12-31",
+      "2026-12-31",
+    );
+    expect(rows).toEqual([expect.objectContaining({ value: 3, avg: 2, count: 2 })]);
+  });
+
+  it("sem registos devolve os dias todos vazios; períodos enormes ficam limitados", async () => {
+    const { habitDayRows, HABIT_CHART_MAX_DAYS } = await import("@/lib/habits");
+    expect(habitDayRows([], "2026-12-30", "2026-12-31").every((r) => r.value === null)).toBe(true);
+    const long = habitDayRows([{ date: "2020-01-01", value: 2 }], "2020-01-01", "2026-12-31");
+    expect(long).toHaveLength(HABIT_CHART_MAX_DAYS);
+    expect(long.at(-1)!.t).toBe(Date.parse("2026-12-31T00:00:00Z"));
+  });
+});

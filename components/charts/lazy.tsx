@@ -14,22 +14,27 @@ function placeholder(height: number) {
   return ChartLoading;
 }
 
-export const WaistArmChart = dynamic(
-  () => import("./waist-arm-chart").then((m) => m.WaistArmChart),
-  { ssr: false, loading: placeholder(320) },
-);
+export const WaistArmChart = dynamic(() => import("./waist-arm-chart").then((m) => m.WaistArmChart), {
+  ssr: false,
+  loading: placeholder(320),
+});
 
-export const DailyAverageChart = dynamic(
-  () => import("./daily-average-chart").then((m) => m.DailyAverageChart),
-  { ssr: false, loading: placeholder(260) },
-);
+export const DailyAverageChart = dynamic(() => import("./daily-average-chart").then((m) => m.DailyAverageChart), {
+  ssr: false,
+  loading: placeholder(260),
+});
 
-export const RatioChart = dynamic(
-  () => import("./ratio-chart").then((m) => m.RatioChart),
-  { ssr: false, loading: placeholder(220) },
-);
+export const RatioChart = dynamic(() => import("./ratio-chart").then((m) => m.RatioChart), {
+  ssr: false,
+  loading: placeholder(220),
+});
 
-export const MeasureChart = dynamic(
-  () => import("./measure-chart").then((m) => m.MeasureChart),
-  { ssr: false, loading: placeholder(150) },
-);
+export const MeasureChart = dynamic(() => import("./measure-chart").then((m) => m.MeasureChart), {
+  ssr: false,
+  loading: placeholder(150),
+});
+
+export const HabitChart = dynamic(() => import("./habit-chart").then((m) => m.HabitChart), {
+  ssr: false,
+  loading: placeholder(240),
+});
