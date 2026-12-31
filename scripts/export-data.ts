@@ -23,11 +23,19 @@ async function main() {
     nutrition_goals: schema.nutritionGoals,
     training_days: schema.trainingDays,
     exercises: schema.exercises,
+    daily_habits: schema.dailyHabits,
+    habit_settings: schema.habitSettings,
   } as const;
 
   const data: Record<string, unknown[]> = {};
   for (const [name, table] of Object.entries(tables)) {
-    data[name] = await db.select().from(table as never);
+    try {
+      data[name] = await db.select().from(table as never);
+    } catch (err) {
+      // tabela ainda por criar nesta base (migração por aplicar)
+      console.warn(`  ${name}: indisponível (${err instanceof Error ? err.message.split("\n")[0] : err})`);
+      data[name] = [];
+    }
   }
 
   const stamp = new Date().toISOString().slice(0, 16).replace("T", "-").replace(":", "");

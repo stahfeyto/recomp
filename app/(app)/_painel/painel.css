@@ -527,6 +527,86 @@ a.row__inner:focus-visible {
   }
 }
 
+/* água e sono de hoje: dois ladrilhos que levam ao Registar */
+.habit-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.habit-tile {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  transition: transform 400ms var(--spring-soft);
+}
+
+.habit-tile:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .habit-tile:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.habit-tile__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.habit-tile__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+}
+
+.habit-tile__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.habit-tile__value {
+  flex-wrap: wrap;
+  font-size: clamp(2rem, 9vw, 2.75rem);
+}
+
+.habit-tile__value .figure__unit {
+  font-size: 0.36em;
+}
+
+.habit-tile__bar {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: rgb(var(--ink-rgb) / 0.1);
+  overflow: hidden;
+}
+
+.habit-tile__bar i {
+  display: block;
+  width: var(--p, 0%);
+  height: 100%;
+  border-radius: 5px;
+  background: var(--primary);
+  transform-origin: left;
+  animation: meter-fill 1s var(--spring-soft) 300ms both;
+}
+
+.habit-tile[data-done] .habit-tile__bar i {
+  background: var(--tertiary);
+}
+
+@media (min-width: 768px) {
+  .habit-tiles {
+    gap: 16px;
+    margin-top: 16px;
+  }
+}
+
 /* ----------------------------------------------------------------- semana */
 
 .weekly__grid {

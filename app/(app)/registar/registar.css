@@ -6,6 +6,7 @@
 }
 
 .dial,
+.habits,
 .full {
   display: grid;
   align-content: start;
@@ -21,9 +22,13 @@
   .registar > .page-header {
     grid-column: 1 / -1;
   }
+  .dial,
+  .habits {
+    grid-column: 1;
+  }
   .full {
     grid-column: 2;
-    grid-row: 2 / span 2;
+    grid-row: 2 / span 3;
   }
   .full > .section-head {
     margin-top: 0;
@@ -444,6 +449,165 @@
     animation: none;
   }
   .full-form__section > summary svg {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------ água e sono */
+/* Os mesmos mostradores do peso e da cintura; gravam sozinhos a cada alteração. */
+
+.habit__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.habit__icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.habit__icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.habit__saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--good-ink);
+  animation: saved-in 420ms var(--ease-enter) both;
+}
+
+.habit__saved--busy {
+  color: var(--on-surface-variant);
+  font-weight: 500;
+  animation: none;
+}
+
+.habit__saved svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.6;
+}
+
+/* a meta, que se pode mudar */
+.habit__goal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: var(--r-full);
+  background: rgb(var(--ink-rgb) / 0.07);
+  color: var(--on-surface);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--m-out) var(--ease),
+    transform 350ms var(--spring-soft);
+}
+
+.habit__goal:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .habit__goal:hover {
+    background: rgb(var(--ink-rgb) / 0.12);
+  }
+}
+
+.habit__goal svg {
+  width: 13px;
+  height: 13px;
+  color: var(--on-surface-variant);
+}
+
+/* barra até à meta: azul a encher, verde quando a meta está cumprida */
+.habit__bar {
+  position: relative;
+  height: 16px;
+  margin: 4px 4px 0;
+  border-radius: 8px;
+  background: rgb(var(--ink-rgb) / 0.1);
+  overflow: hidden;
+}
+
+.habit__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--p, 0%);
+  min-width: 0;
+  border-radius: 8px;
+  background: var(--primary);
+  transition:
+    width 600ms var(--spring-soft),
+    background-color 300ms var(--ease);
+}
+
+.habit__bar[data-done] .habit__fill {
+  background: var(--tertiary);
+}
+
+.habit__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 6px 4px 0;
+}
+
+.habit__quick {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.habit__chip {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--r-sm);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-radius 350ms var(--spring-soft),
+    transform 350ms var(--spring-soft);
+}
+
+.habit__chip:active {
+  border-radius: var(--r-full);
+  transform: scale(0.94);
+}
+
+.habit__status {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+.habit__status[data-done] {
+  font-weight: 600;
+  color: var(--good-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .habit__saved {
+    animation: none;
+  }
+  .habit__fill {
     transition: none;
   }
 }

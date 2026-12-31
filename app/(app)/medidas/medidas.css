@@ -343,3 +343,30 @@
     display: none;
   }
 }
+
+/* ------------------------------------------------------------- recomeçar */
+
+.reset__card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.reset__text {
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+}
+
+.reset__dialog {
+  display: grid;
+  gap: 16px;
+}
+
+.reset__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}

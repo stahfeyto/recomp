@@ -1,4 +1,4 @@
-import { ArrowRight, BicepsFlexed, Check, ChevronRight, Dumbbell, Ruler, Weight } from "lucide-react";
+import { ArrowRight, BicepsFlexed, Check, ChevronRight, Droplet, Dumbbell, Moon, Ruler, Weight } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Suspense, type CSSProperties } from "react";
@@ -11,6 +11,7 @@ import { StreakChip } from "@/components/ui/streak";
 import { SHOULDER_WAIST_IDEAL, WAIST_HEIGHT_HEALTHY } from "@/lib/calculations";
 import { getDashboardData, type DashboardData } from "@/lib/data/dashboard";
 import { formatDateWeekday, formatDayMonth, formatSigned } from "@/lib/format";
+import { formatHabit, waterProgress } from "@/lib/habits";
 import {
   RELIABILITY_LABEL,
   TREND_LABEL,
@@ -230,7 +231,49 @@ function Ritual({ d }: { d: DashboardData }) {
           )}
         </div>
       </div>
+      {d.habits.available && <HabitTiles h={d.habits} />}
     </section>
+  );
+}
+
+/** Água e sono de hoje, em dois ladrilhos que levam ao Registar. */
+function HabitTiles({ h }: { h: DashboardData["habits"] }) {
+  const progress = waterProgress(h.waterL, h.waterGoalL);
+  return (
+    <div className="habit-tiles">
+      <Link href="/registar#habitos" className="card habit-tile" data-done={progress >= 1 || undefined}>
+        <span className="habit-tile__head">
+          <span className="row__lead habit-tile__icon" aria-hidden="true">
+            <Droplet />
+          </span>
+          <span className="stat-label">Água</span>
+        </span>
+        <span className="figure habit-tile__value">
+          {h.waterL !== null ? formatHabit(h.waterL) : <span className="figure__empty">0</span>}
+          <span className="figure__unit">/ {formatHabit(h.waterGoalL)} L</span>
+        </span>
+        <span
+          className="habit-tile__bar"
+          role="img"
+          aria-label={`${Math.round(progress * 100)}% da meta de água`}
+          style={{ "--p": `${progress * 100}%` } as CSSProperties}
+        >
+          <i />
+        </span>
+      </Link>
+      <Link href="/registar#habitos" className="card habit-tile">
+        <span className="habit-tile__head">
+          <span className="row__lead habit-tile__icon" aria-hidden="true">
+            <Moon />
+          </span>
+          <span className="stat-label">Sono</span>
+        </span>
+        <span className="figure habit-tile__value">
+          {h.sleepH !== null ? formatHabit(h.sleepH) : <span className="figure__empty">—</span>}
+          {h.sleepH !== null && <span className="figure__unit">h</span>}
+        </span>
+      </Link>
+    </div>
   );
 }
 

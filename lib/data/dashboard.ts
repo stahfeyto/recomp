@@ -16,6 +16,7 @@ import {
   streakDays,
 } from "@/lib/metrics";
 import { requireSession } from "@/lib/session";
+import { readHabitsToday } from "./habits";
 
 /** Tudo o que o Painel precisa; os cálculos vêm todos de lib/metrics.ts. */
 export async function getDashboardData() {
@@ -24,7 +25,8 @@ export async function getDashboardData() {
   const today = todayISO();
   const weekday = weekdayMondayFirst();
 
-  const [profileRows, measurements, dailyWeights, goals, days] = await Promise.all([
+  const [profileRows, measurements, dailyWeights, goals, days, habits] = await Promise.all([
+    // (a última entrada: água e sono de hoje; tolera a tabela ainda não existir)
     db.select().from(schema.profile).limit(1),
     db.select().from(schema.measurements).orderBy(asc(schema.measurements.date)),
     db
@@ -34,6 +36,7 @@ export async function getDashboardData() {
       .orderBy(asc(schema.dailyWeights.date)),
     db.select().from(schema.nutritionGoals).orderBy(desc(schema.nutritionGoals.effectiveFrom)),
     db.select().from(schema.trainingDays).where(eq(schema.trainingDays.weekday, weekday)).limit(1),
+    readHabitsToday(today),
   ]);
 
   const day = days[0] ?? null;
@@ -122,6 +125,7 @@ export async function getDashboardData() {
           })),
         }
       : null,
+    habits,
     waistSpark: spark(waistPts),
     weightSpark: spark(weightPts),
     waistDaily: daily(waistPts),

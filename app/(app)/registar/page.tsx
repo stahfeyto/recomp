@@ -5,17 +5,20 @@ import { Suspense } from "react";
 import { PageHeader } from "@/components/ui/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StreakChip } from "@/components/ui/streak";
+import { getHabitsToday } from "@/lib/data/habits";
 import { getTodayData } from "@/lib/data/measurements";
 import { MeasurementForm } from "../medidas/measurement-form";
 import "../medidas/medidas.css";
 import "./registar.css";
+import { Habits } from "./habits";
 import { TodayForm } from "./today-form";
 
 export const metadata: Metadata = { title: "Registar · RECOMP" };
 
 /**
- * Registar: dois mostradores (peso e cintura, botões ± e número grande) e as
- * medidas completas da semana em grupos que abrem. No PC ficam lado a lado.
+ * Registar: dois mostradores (peso e cintura, botões ± e número grande), a água
+ * e o sono do dia (gravam sozinhos) e as medidas completas da semana em grupos
+ * que abrem. No PC ficam lado a lado.
  */
 export default function RegistarPage() {
   return (
@@ -29,7 +32,7 @@ export default function RegistarPage() {
 }
 
 async function RegistarContent() {
-  const data = await getTodayData();
+  const [data, habits] = await Promise.all([getTodayData(), getHabitsToday()]);
   return (
     <>
       <section className="dial" aria-labelledby="dial-title">
@@ -39,6 +42,15 @@ async function RegistarContent() {
         </header>
         <TodayForm data={data} />
       </section>
+
+      {habits.available && (
+        <section className="habits" id="habitos" aria-labelledby="habits-title">
+          <header className="section-head">
+            <h2 id="habits-title">Água e sono</h2>
+          </header>
+          <Habits key={habits.today} data={habits} />
+        </section>
+      )}
 
       <section className="full" aria-labelledby="full-title">
         <header className="section-head">

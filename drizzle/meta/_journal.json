@@ -15,6 +15,13 @@
       "when": 1795357712338,
       "tag": "0001_checkin_weeks",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798742472811,
+      "tag": "0002_habits",
+      "breakpoints": true
     }
   ]
 }

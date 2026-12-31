@@ -169,6 +169,34 @@ export const checkinWeeks = pgTable(
   (t) => [uniqueIndex("checkin_weeks_week_uq").on(t.weekStart)],
 );
 
+/** Litros ou horas: numeric(4,2) lido como número em JS. */
+const small = (name: string) => numeric(name, { precision: 4, scale: 2, mode: "number" });
+
+/**
+ * Registo diário de hábitos: água bebida (litros) e horas dormidas na noite
+ * anterior. Uma linha por dia; cada campo é opcional. Tabela nova: acrescentada
+ * sem alterar nenhuma das existentes.
+ */
+export const dailyHabits = pgTable(
+  "daily_habits",
+  {
+    id: serial("id").primaryKey(),
+    date: date("date", { mode: "string" }).notNull(),
+    waterL: small("water_l"),
+    sleepH: small("sleep_h"),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [uniqueIndex("daily_habits_date_uq").on(t.date)],
+);
+
+/** Definições dos hábitos (uma linha, id = 1): a meta diária de água. */
+export const habitSettings = pgTable("habit_settings", {
+  id: smallint("id").primaryKey().default(1),
+  waterGoalL: small("water_goal_l").notNull(),
+  updatedAt: updatedAt(),
+});
+
 export type Measurement = typeof measurements.$inferSelect;
 export type NewMeasurement = typeof measurements.$inferInsert;
 export type DailyWeight = typeof dailyWeights.$inferSelect;
@@ -176,3 +204,4 @@ export type NutritionGoal = typeof nutritionGoals.$inferSelect;
 export type TrainingDay = typeof trainingDays.$inferSelect;
 export type Exercise = typeof exercises.$inferSelect;
 export type Profile = typeof profile.$inferSelect;
+export type DailyHabit = typeof dailyHabits.$inferSelect;

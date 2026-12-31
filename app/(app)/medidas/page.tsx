@@ -4,14 +4,19 @@ import { Suspense } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
+import { getTrackingCounts } from "@/lib/data/habits";
 import { getMeasurementsPageData } from "@/lib/data/measurements";
 import { DailyWeightCard } from "./daily-weight";
 import { MeasurementHistory } from "./history";
+import { ResetTracking } from "./reset";
 import "./medidas.css";
 
 export const metadata: Metadata = { title: "Histórico · RECOMP" };
 
-/** Histórico de medidas e pesagens, com editar e apagar. O registo diário está em /registar. */
+/**
+ * Histórico de medidas e pesagens, com editar e apagar, e o "Recomeçar" (apagar
+ * tudo). O registo diário está em /registar.
+ */
 export default function MedidasPage() {
   return (
     <div className="stagger">
@@ -31,26 +36,29 @@ export default function MedidasPage() {
 }
 
 async function MedidasContent() {
-  const data = await getMeasurementsPageData();
+  const [data, counts] = await Promise.all([getMeasurementsPageData(), getTrackingCounts()]);
   return (
-    <div className="medidas">
-      <section aria-labelledby="historico-h" className="medidas__list">
-        <header className="section-head section-head--first section-head--row">
-          <h2 id="historico-h">Medidas</h2>
-          <span className="chip num">
-            {data.measurements.length} {data.measurements.length === 1 ? "registo" : "registos"}
-          </span>
-        </header>
-        <MeasurementHistory rows={data.measurements} today={data.today} />
-      </section>
+    <>
+      <div className="medidas">
+        <section aria-labelledby="historico-h" className="medidas__list">
+          <header className="section-head section-head--first section-head--row">
+            <h2 id="historico-h">Medidas</h2>
+            <span className="chip num">
+              {data.measurements.length} {data.measurements.length === 1 ? "registo" : "registos"}
+            </span>
+          </header>
+          <MeasurementHistory rows={data.measurements} today={data.today} />
+        </section>
 
-      <DailyWeightCard
-        today={data.today}
-        weekly={data.weekly}
-        todayWeight={data.todayWeight}
-        recent={data.dailyWeights}
-      />
-    </div>
+        <DailyWeightCard
+          today={data.today}
+          weekly={data.weekly}
+          todayWeight={data.todayWeight}
+          recent={data.dailyWeights}
+        />
+      </div>
+      <ResetTracking counts={counts} />
+    </>
   );
 }
 
