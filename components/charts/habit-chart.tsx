@@ -7,10 +7,18 @@ import { ChartTooltipBox } from "./chart-tooltip";
 import { EndLabel } from "./end-label";
 import { CHART, axisTick, chartMargin, timeTick } from "./theme";
 
+/** Passo "redondo" para eixos grandes (flexões): 10, 20, 25, 50, 100… com cerca de 4 marcas. */
+function niceStep(top: number): number {
+  const raw = top / 4;
+  const pow = 10 ** Math.floor(Math.log10(raw));
+  const unit = raw / pow;
+  return (unit <= 1 ? 1 : unit <= 2 ? 2 : unit <= 2.5 ? 2.5 : unit <= 5 ? 5 : 10) * pow;
+}
+
 type TP = { active?: boolean; label?: number; payload?: Array<{ payload: HabitDayRow }> };
 
 /**
- * Um hábito por dia (água em litros, sono em horas): uma barra por dia e a média
+ * Um hábito por dia (água em litros, sono em horas, flexões): uma barra por dia e a média
  * de 7 dias em linha. Com `target` (a meta de água) desenha a linha da meta (a
  * tracejado; o valor vai na legenda da página) e pinta de verde os dias que a
  * cumpriram. Os dias sem registo ficam sem barra.
@@ -25,7 +33,8 @@ export function HabitChart({
 }: {
   /** Um ponto por dia do período, com `value: null` nos dias sem registo. */
   rows: HabitDayRow[];
-  unit: "L" | "h";
+  /** "" para contagens sem unidade (flexões). */
+  unit: "L" | "h" | "";
   target?: number;
   /** Nome da barra no tooltip, ex.: "Água", "Sono". */
   dayLabel: string;
@@ -33,11 +42,11 @@ export function HabitChart({
   /** Descrição para leitores de ecrã. */
   label: string;
 }) {
-  const fmt = (v: number) => `${formatHabit(v)} ${unit}`;
+  const fmt = (v: number) => (unit ? `${formatHabit(v)} ${unit}` : formatHabit(v));
   const lastAvg = rows.findLastIndex((r) => r.avg !== null);
   // Eixo com marcas certas: de 1 em 1 até 4, de 2 em 2 até 8, depois de 3 em 3 ou de 6 em 6.
   const top = Math.max(target ?? 0, ...rows.map((r) => r.value ?? 0), 1);
-  const step = top <= 4 ? 1 : top <= 8 ? 2 : top <= 12 ? 3 : 6;
+  const step = top <= 4 ? 1 : top <= 8 ? 2 : top <= 12 ? 3 : top <= 24 ? 6 : niceStep(top);
   const ticks = Array.from({ length: Math.ceil((top + 0.01) / step) + 1 }, (_, i) => i * step);
 
   return (

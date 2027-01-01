@@ -1,21 +1,32 @@
 /**
- * Hábitos diários (água e sono): limites, passos e leitura dos valores.
+ * Hábitos diários (água, sono e flexões): limites, passos e leitura dos valores.
  * Sem dependências de servidor: usado nas ações, nos componentes e nos testes.
  */
 import { isoToTime } from "./calculations";
 import { movingAverage, shiftISODate, type Point } from "./metrics";
 import { parseDecimal } from "./number";
 
-export type HabitKind = "water" | "sleep";
+export type HabitKind = "water" | "sleep" | "pushups";
 
 export const HABITS = {
   water: { label: "Água", unit: "L", min: 0, max: 15, step: 0.25 },
   sleep: { label: "Sono", unit: "h", min: 0, max: 24, step: 0.5 },
+  // sem unidade: é uma contagem, sempre em números inteiros
+  pushups: { label: "Flexões", unit: "", min: 0, max: 2000, step: 5 },
 } as const;
+
+/** Hábitos que só aceitam números inteiros. */
+const WHOLE: Record<HabitKind, boolean> = { water: false, sleep: false, pushups: true };
+const EXAMPLE: Record<HabitKind, string> = { water: "1,5", sleep: "7,5", pushups: "20" };
+const withUnit = (text: string, unit: string) => (unit ? `${text} ${unit}` : text);
 
 /** Meta de água por omissão, até o utilizador escolher a sua. */
 export const DEFAULT_WATER_GOAL_L = 2.5;
 export const WATER_GOAL = { min: 0.5, max: 10, step: 0.25 } as const;
+
+/** Meta de flexões por omissão (a que o utilizador pediu: 50 por dia). */
+export const DEFAULT_PUSHUPS_GOAL = 50;
+export const PUSHUPS_GOAL = { min: 1, max: 1000 } as const;
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -37,8 +48,10 @@ export function parseHabitValue(kind: HabitKind, raw: string): Parsed<number | n
   const h = HABITS[kind];
   if (raw.trim() === "") return { ok: true, value: null };
   const n = parseDecimal(raw);
-  if (n === null) return { ok: false, error: `Escreve um número, por exemplo ${kind === "water" ? "1,5" : "7,5"}.` };
-  if (n < h.min || n > h.max) return { ok: false, error: `Entre ${h.min} e ${h.max} ${h.unit}.` };
+  if (n === null) return { ok: false, error: `Escreve um número, por exemplo ${EXAMPLE[kind]}.` };
+  if (WHOLE[kind] && !Number.isInteger(n))
+    return { ok: false, error: `Escreve um número inteiro, por exemplo ${EXAMPLE[kind]}.` };
+  if (n < h.min || n > h.max) return { ok: false, error: `${withUnit(`Entre ${h.min} e ${h.max}`, h.unit)}.` };
   return { ok: true, value: round2(n) };
 }
 
@@ -47,7 +60,8 @@ export function checkHabitValue(kind: HabitKind, value: unknown): Parsed<number 
   const h = HABITS[kind];
   if (value === null) return { ok: true, value: null };
   if (typeof value !== "number" || !Number.isFinite(value)) return { ok: false, error: "Valor inválido." };
-  if (value < h.min || value > h.max) return { ok: false, error: `Entre ${h.min} e ${h.max} ${h.unit}.` };
+  if (WHOLE[kind] && !Number.isInteger(value)) return { ok: false, error: "Valor inválido." };
+  if (value < h.min || value > h.max) return { ok: false, error: `${withUnit(`Entre ${h.min} e ${h.max}`, h.unit)}.` };
   return { ok: true, value: round2(value) };
 }
 
@@ -60,16 +74,25 @@ export function parseWaterGoal(raw: string): Parsed<number> {
   return { ok: true, value: round2(n) };
 }
 
+export function parsePushupsGoal(raw: string): Parsed<number> {
+  const n = parseDecimal(raw);
+  if (n === null || !Number.isInteger(n))
+    return { ok: false, error: "Escreve a meta em flexões por dia, por exemplo 50." };
+  if (n < PUSHUPS_GOAL.min || n > PUSHUPS_GOAL.max)
+    return { ok: false, error: `Entre ${PUSHUPS_GOAL.min} e ${PUSHUPS_GOAL.max}.` };
+  return { ok: true, value: n };
+}
+
 /** Soma um passo (ou um valor rápido) sem sair dos limites nem acumular erros de vírgula. */
 export function stepHabit(kind: HabitKind, current: number | null, delta: number): number {
   const h = HABITS[kind];
   return round2(Math.min(h.max, Math.max(h.min, (current ?? 0) + delta)));
 }
 
-/** Fração da meta de água cumprida, entre 0 e 1. */
-export function waterProgress(waterL: number | null, goalL: number): number {
-  if (!waterL || goalL <= 0) return 0;
-  return Math.min(1, waterL / goalL);
+/** Fração da meta cumprida (água ou flexões), entre 0 e 1. */
+export function goalProgress(value: number | null, goal: number): number {
+  if (!value || goal <= 0) return 0;
+  return Math.min(1, value / goal);
 }
 
 /** "1,75", "7,5", "2": até duas casas, sem zeros a mais. */

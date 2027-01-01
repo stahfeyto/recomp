@@ -527,7 +527,7 @@ a.row__inner:focus-visible {
   }
 }
 
-/* água e sono de hoje: dois ladrilhos que levam ao Registar */
+/* água, flexões e sono de hoje: ladrilhos que levam ao Registar */
 .habit-tiles {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -600,10 +600,31 @@ a.row__inner:focus-visible {
   background: var(--tertiary);
 }
 
+/* telemóvel: água e flexões lado a lado, o sono por baixo a toda a largura */
+.habit-tile--wide {
+  grid-column: 1 / -1;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.habit-tile--wide .habit-tile__value {
+  justify-self: end;
+}
+
 @media (min-width: 768px) {
   .habit-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
     margin-top: 16px;
+  }
+  .habit-tile--wide {
+    grid-column: auto;
+    grid-template-columns: none;
+    align-items: normal;
+  }
+  .habit-tile--wide .habit-tile__value {
+    justify-self: start;
   }
 }
 

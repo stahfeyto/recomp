@@ -1,4 +1,15 @@
-import { ArrowRight, BicepsFlexed, Check, ChevronRight, Droplet, Dumbbell, Moon, Ruler, Weight } from "lucide-react";
+import {
+  ArrowRight,
+  BicepsFlexed,
+  Check,
+  ChevronRight,
+  ChevronsUp,
+  Droplet,
+  Dumbbell,
+  Moon,
+  Ruler,
+  Weight,
+} from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Suspense, type CSSProperties } from "react";
@@ -11,7 +22,7 @@ import { StreakChip } from "@/components/ui/streak";
 import { SHOULDER_WAIST_IDEAL, WAIST_HEIGHT_HEALTHY } from "@/lib/calculations";
 import { getDashboardData, type DashboardData } from "@/lib/data/dashboard";
 import { formatDateWeekday, formatDayMonth, formatSigned } from "@/lib/format";
-import { formatHabit, waterProgress } from "@/lib/habits";
+import { formatHabit, goalProgress } from "@/lib/habits";
 import {
   RELIABILITY_LABEL,
   TREND_LABEL,
@@ -236,9 +247,10 @@ function Ritual({ d }: { d: DashboardData }) {
   );
 }
 
-/** Água e sono de hoje, em dois ladrilhos que levam ao Registar. */
+/** Água, flexões e sono de hoje, em ladrilhos que levam ao Registar. */
 function HabitTiles({ h }: { h: DashboardData["habits"] }) {
-  const progress = waterProgress(h.waterL, h.waterGoalL);
+  const progress = goalProgress(h.waterL, h.waterGoalL);
+  const pushProgress = goalProgress(h.pushups, h.pushupsGoal);
   return (
     <div className="habit-tiles">
       <Link href="/registar#habitos" className="card habit-tile" data-done={progress >= 1 || undefined}>
@@ -261,7 +273,27 @@ function HabitTiles({ h }: { h: DashboardData["habits"] }) {
           <i />
         </span>
       </Link>
-      <Link href="/registar#habitos" className="card habit-tile">
+      <Link href="/registar#habitos" className="card habit-tile" data-done={pushProgress >= 1 || undefined}>
+        <span className="habit-tile__head">
+          <span className="row__lead habit-tile__icon" aria-hidden="true">
+            <ChevronsUp />
+          </span>
+          <span className="stat-label">Flexões</span>
+        </span>
+        <span className="figure habit-tile__value">
+          {h.pushups !== null ? formatHabit(h.pushups) : <span className="figure__empty">0</span>}
+          <span className="figure__unit">/ {formatHabit(h.pushupsGoal)}</span>
+        </span>
+        <span
+          className="habit-tile__bar"
+          role="img"
+          aria-label={`${Math.round(pushProgress * 100)}% da meta de flexões`}
+          style={{ "--p": `${pushProgress * 100}%` } as CSSProperties}
+        >
+          <i />
+        </span>
+      </Link>
+      <Link href="/registar#habitos" className="card habit-tile habit-tile--wide">
         <span className="habit-tile__head">
           <span className="row__lead habit-tile__icon" aria-hidden="true">
             <Moon />

@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Droplet, Minus, Moon, Pencil, Plus } from "lucide-react";
+import { Check, ChevronsUp, Droplet, Minus, Moon, Pencil, Plus } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useId, useRef, useState, useTransition, type CSSProperties, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
@@ -11,14 +11,16 @@ import type { HabitsToday } from "@/lib/data/habits";
 import {
   HABITS,
   formatHabit,
+  goalProgress,
   parseHabitValue,
+  parsePushupsGoal,
   parseWaterGoal,
   stepHabit,
-  waterProgress,
   type HabitKind,
+  type Parsed,
 } from "@/lib/habits";
 import { haptic } from "@/lib/haptics";
-import { saveHabit, saveWaterGoal } from "./habit-actions";
+import { saveHabit, savePushupsGoal, saveWaterGoal, type HabitResult } from "./habit-actions";
 
 /** Espera depois do último toque antes de gravar (ms): vários toques seguidos = uma gravação. */
 const SAVE_DELAY = 600;
@@ -129,7 +131,7 @@ function HabitDial({
       <motion.button
         type="button"
         className="stepper__btn"
-        aria-label={`${delta < 0 ? "Menos" : "Mais"} ${stepText} ${h.unit}`}
+        aria-label={`${delta < 0 ? "Menos" : "Mais"} ${stepText} ${h.unit}`.trim()}
         whileTap={{ scale: 0.88 }}
         transition={{ type: "spring", stiffness: 650, damping: 30 }}
         onClick={() => habit.add(delta)}
@@ -140,7 +142,7 @@ function HabitDial({
   );
 
   return (
-    <div className="stepper habit" data-kind={kind}>
+    <div className="stepper habit" data-kind={kind} data-unitless={h.unit ? undefined : ""}>
       <div className="stepper__head">
         <label htmlFor={id} className="stepper__label habit__label">
           <span className="habit__icon" aria-hidden="true">
@@ -156,16 +158,18 @@ function HabitDial({
           <input
             id={id}
             className="input input--xl"
-            inputMode="decimal"
+            inputMode={h.unit ? "decimal" : "numeric"}
             autoComplete="off"
             placeholder="0"
             value={habit.text}
             aria-invalid={habit.error ? true : undefined}
             onChange={(e) => habit.write(e.target.value)}
           />
-          <span className="input-affix__unit" aria-hidden="true">
-            {h.unit}
-          </span>
+          {h.unit && (
+            <span className="input-affix__unit" aria-hidden="true">
+              {h.unit}
+            </span>
+          )}
         </div>
         {button(h.step)}
       </div>
@@ -175,28 +179,59 @@ function HabitDial({
   );
 }
 
-/** Água de hoje: mostrador, atalhos, barra até à meta e a meta (que se pode mudar). */
-function Water({ data }: { data: HabitsToday }) {
-  const habit = useHabit("water", data.today, data.waterL);
+/** O que muda entre os hábitos com meta (água e flexões). */
+type GoalHabitConfig = {
+  kind: "water" | "pushups";
+  icon: ReactNode;
+  /** Valores dos atalhos "+…". */
+  quick: number[];
+  /** Título do diálogo da meta e rótulo do campo. */
+  goalTitle: string;
+  goalLabel: string;
+  /** Nome para leitores de ecrã, ex.: "Água bebida face à meta". */
+  barLabel: string;
+  parseGoal: (raw: string) => Parsed<number>;
+  saveGoal: (value: number) => Promise<HabitResult>;
+  /** Mensagem depois de mudar a meta, ex.: "Meta de água: 3 L". */
+  goalSaved: (value: number) => string;
+};
+
+const withUnit = (text: string, unit: string) => (unit ? `${text} ${unit}` : text);
+
+/** Um hábito com meta: mostrador, atalhos, barra até à meta e a meta (que se pode mudar). */
+function GoalHabit({
+  config,
+  date,
+  initial,
+  initialGoal,
+}: {
+  config: GoalHabitConfig;
+  date: string;
+  initial: number | null;
+  initialGoal: number;
+}) {
+  const { kind } = config;
+  const unit = HABITS[kind].unit;
+  const habit = useHabit(kind, date, initial);
   const { toast } = useToast();
-  const [goal, setGoal] = useState(data.waterGoalL);
+  const [goal, setGoal] = useState(initialGoal);
   const [open, setOpen] = useState(false);
-  const [goalText, setGoalText] = useState(formatHabit(data.waterGoalL));
+  const [goalText, setGoalText] = useState(formatHabit(initialGoal));
   const [goalError, setGoalError] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
-  const progress = waterProgress(habit.value, goal);
+  const progress = goalProgress(habit.value, goal);
   const done = progress >= 1;
   const left = Math.max(0, Math.round((goal - (habit.value ?? 0)) * 100) / 100);
 
   function submitGoal() {
-    const parsed = parseWaterGoal(goalText);
+    const parsed = config.parseGoal(goalText);
     if (!parsed.ok) {
       setGoalError(parsed.error);
       return;
     }
     start(async () => {
-      const res = await saveWaterGoal(parsed.value);
+      const res = await config.saveGoal(parsed.value);
       if (!res.ok) {
         setGoalError(res.message);
         return;
@@ -204,15 +239,15 @@ function Water({ data }: { data: HabitsToday }) {
       setGoal(parsed.value);
       setOpen(false);
       haptic(10);
-      toast({ variant: "success", title: `Meta de água: ${formatHabit(parsed.value)} L` });
+      toast({ variant: "success", title: config.goalSaved(parsed.value) });
     });
   }
 
   return (
     <>
       <HabitDial
-        kind="water"
-        icon={<Droplet />}
+        kind={kind}
+        icon={config.icon}
         habit={habit}
         action={
           <button
@@ -224,7 +259,7 @@ function Water({ data }: { data: HabitsToday }) {
               setOpen(true);
             }}
           >
-            Meta {formatHabit(goal)} L <Pencil aria-hidden="true" />
+            Meta {withUnit(formatHabit(goal), unit)} <Pencil aria-hidden="true" />
           </button>
         }
       >
@@ -232,7 +267,7 @@ function Water({ data }: { data: HabitsToday }) {
           className="habit__bar"
           data-done={done || undefined}
           role="progressbar"
-          aria-label="Água bebida face à meta"
+          aria-label={config.barLabel}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(progress * 100)}
@@ -242,19 +277,23 @@ function Water({ data }: { data: HabitsToday }) {
         </div>
         <div className="habit__foot">
           <span className="habit__quick">
-            {[0.5, 1].map((n) => (
+            {config.quick.map((n) => (
               <button key={n} type="button" className="habit__chip" onClick={() => habit.add(n)}>
-                +{formatHabit(n)} L
+                +{withUnit(formatHabit(n), unit)}
               </button>
             ))}
           </span>
           <span className="habit__status num" data-done={done || undefined}>
-            {habit.state === "saving" ? "A guardar…" : done ? "Meta cumprida" : `Faltam ${formatHabit(left)} L`}
+            {habit.state === "saving"
+              ? "A guardar…"
+              : done
+                ? "Meta cumprida"
+                : `${left === 1 && !unit ? "Falta" : "Faltam"} ${withUnit(formatHabit(left), unit)}`}
           </span>
         </div>
       </HabitDial>
 
-      <Dialog open={open} onClose={() => setOpen(false)} title="Meta de água" size="sm">
+      <Dialog open={open} onClose={() => setOpen(false)} title={config.goalTitle} size="sm">
         <form
           className="grid gap-4"
           onSubmit={(e) => {
@@ -263,9 +302,9 @@ function Water({ data }: { data: HabitsToday }) {
           }}
         >
           <TextField
-            label="Litros por dia"
-            name="waterGoal"
-            unit="L"
+            label={config.goalLabel}
+            name={`${kind}Goal`}
+            unit={unit || undefined}
             size="xl"
             decimal
             value={goalText}
@@ -284,17 +323,42 @@ function Water({ data }: { data: HabitsToday }) {
   );
 }
 
+const WATER: GoalHabitConfig = {
+  kind: "water",
+  icon: <Droplet />,
+  quick: [0.5, 1],
+  goalTitle: "Meta de água",
+  goalLabel: "Litros por dia",
+  barLabel: "Água bebida face à meta",
+  parseGoal: parseWaterGoal,
+  saveGoal: saveWaterGoal,
+  goalSaved: (v) => `Meta de água: ${formatHabit(v)} L`,
+};
+
+const PUSHUPS: GoalHabitConfig = {
+  kind: "pushups",
+  icon: <ChevronsUp />,
+  quick: [10, 20],
+  goalTitle: "Meta de flexões",
+  goalLabel: "Flexões por dia",
+  barLabel: "Flexões feitas face à meta",
+  parseGoal: parsePushupsGoal,
+  saveGoal: savePushupsGoal,
+  goalSaved: (v) => `Meta de flexões: ${formatHabit(v)} por dia`,
+};
+
 /** Horas dormidas na última noite. */
 function Sleep({ data }: { data: HabitsToday }) {
   const habit = useHabit("sleep", data.today, data.sleepH);
   return <HabitDial kind="sleep" icon={<Moon />} habit={habit} />;
 }
 
-/** Água e sono de hoje, no Registar. Gravam sozinhos, sem botão. */
+/** Água, sono e flexões de hoje, no Registar. Gravam sozinhos, sem botão. */
 export function Habits({ data }: { data: HabitsToday }) {
   return (
     <div className="today-form">
-      <Water data={data} />
+      <GoalHabit config={WATER} date={data.today} initial={data.waterL} initialGoal={data.waterGoalL} />
+      <GoalHabit config={PUSHUPS} date={data.today} initial={data.pushups} initialGoal={data.pushupsGoal} />
       <Sleep data={data} />
     </div>
   );

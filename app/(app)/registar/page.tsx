@@ -16,8 +16,8 @@ import { TodayForm } from "./today-form";
 export const metadata: Metadata = { title: "Registar · RECOMP" };
 
 /**
- * Registar: dois mostradores (peso e cintura, botões ± e número grande), a água
- * e o sono do dia (gravam sozinhos) e as medidas completas da semana em grupos
+ * Registar: dois mostradores (peso e cintura, botões ± e número grande), os
+ * hábitos do dia (água, flexões e sono, que gravam sozinhos) e as medidas completas da semana em grupos
  * que abrem. No PC ficam lado a lado.
  */
 export default function RegistarPage() {
@@ -46,7 +46,7 @@ async function RegistarContent() {
       {habits.available && (
         <section className="habits" id="habitos" aria-labelledby="habits-title">
           <header className="section-head">
-            <h2 id="habits-title">Água e sono</h2>
+            <h2 id="habits-title">Hábitos</h2>
           </header>
           <Habits key={habits.today} data={habits} />
         </section>

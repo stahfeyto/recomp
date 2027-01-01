@@ -43,7 +43,8 @@ export type ResetResult = { ok: true; snapshot: TrackingSnapshot } | { ok: false
 
 /**
  * Apaga TODOS os registos de acompanhamento: medidas, pesagens diárias e os dias
- * de água e sono. Não toca em metas, plano de treino, perfil nem na meta de água.
+ * de hábitos (água, sono, flexões). Não toca em metas, plano de treino, perfil
+ * nem nas metas dos hábitos.
  * Só corre com a palavra de confirmação certa e devolve uma cópia do que apagou.
  */
 export async function resetTracking(confirmation: string): Promise<ResetResult> {

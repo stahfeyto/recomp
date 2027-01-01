@@ -456,6 +456,11 @@
 /* ------------------------------------------------------------ água e sono */
 /* Os mesmos mostradores do peso e da cintura; gravam sozinhos a cada alteração. */
 
+/* sem unidade (flexões): o número fica centrado a sério */
+.habit[data-unitless] .stepper__input .input {
+  padding-inline: 8px;
+}
+
 .habit__label {
   display: inline-flex;
   align-items: center;

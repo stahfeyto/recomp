@@ -173,8 +173,8 @@ export const checkinWeeks = pgTable(
 const small = (name: string) => numeric(name, { precision: 4, scale: 2, mode: "number" });
 
 /**
- * Registo diário de hábitos: água bebida (litros) e horas dormidas na noite
- * anterior. Uma linha por dia; cada campo é opcional. Tabela nova: acrescentada
+ * Registo diário de hábitos: água bebida (litros), horas dormidas na noite
+ * anterior e flexões feitas. Uma linha por dia; cada campo é opcional. Tabela nova: acrescentada
  * sem alterar nenhuma das existentes.
  */
 export const dailyHabits = pgTable(
@@ -184,16 +184,19 @@ export const dailyHabits = pgTable(
     date: date("date", { mode: "string" }).notNull(),
     waterL: small("water_l"),
     sleepH: small("sleep_h"),
+    /** Flexões feitas nesse dia (total). */
+    pushups: integer("pushups"),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
   (t) => [uniqueIndex("daily_habits_date_uq").on(t.date)],
 );
 
-/** Definições dos hábitos (uma linha, id = 1): a meta diária de água. */
+/** Definições dos hábitos (uma linha, id = 1): as metas diárias de água e de flexões. */
 export const habitSettings = pgTable("habit_settings", {
   id: smallint("id").primaryKey().default(1),
   waterGoalL: small("water_goal_l").notNull(),
+  pushupsGoal: integer("pushups_goal").notNull().default(50),
   updatedAt: updatedAt(),
 });
 

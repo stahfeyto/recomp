@@ -32,7 +32,7 @@ function download(snapshot: TrackingSnapshot): boolean {
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /**
- * "Recomeçar": apaga todas as medidas, pesagens e dias de água e sono, para voltar
+ * "Recomeçar": apaga todas as medidas, pesagens e dias de hábitos, para voltar
  * a seguir tudo do zero. Pede a palavra de confirmação e guarda uma cópia antes.
  */
 export function ResetTracking({ counts }: { counts: TrackingCounts }) {
@@ -89,7 +89,7 @@ export function ResetTracking({ counts }: { counts: TrackingCounts }) {
             : [
                 counts.measurements > 0 && plural(counts.measurements, "registo de medidas", "registos de medidas"),
                 counts.dailyWeights > 0 && plural(counts.dailyWeights, "pesagem", "pesagens"),
-                counts.habitDays > 0 && plural(counts.habitDays, "dia de água e sono", "dias de água e sono"),
+                counts.habitDays > 0 && plural(counts.habitDays, "dia de hábitos", "dias de hábitos"),
               ]
                 .filter(Boolean)
                 .join(" · ")}
@@ -103,7 +103,7 @@ export function ResetTracking({ counts }: { counts: TrackingCounts }) {
         open={open}
         onClose={close}
         title="Apagar todas as medidas?"
-        description="Apaga as medidas, as pesagens e os dias de água e sono. Metas, treino e perfil ficam. Não dá para anular."
+        description="Apaga as medidas, as pesagens e os hábitos (água, sono e flexões). Metas, treino e perfil ficam. Não dá para anular."
         size="sm"
       >
         <div className="reset__dialog">

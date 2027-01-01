@@ -5,6 +5,7 @@
  */
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  DEFAULT_PUSHUPS_GOAL,
   DEFAULT_WATER_GOAL_L,
   RESET_WORD,
   checkHabitValue,
@@ -12,7 +13,8 @@ import {
   parseHabitValue,
   parseWaterGoal,
   stepHabit,
-  waterProgress,
+  goalProgress,
+  parsePushupsGoal,
 } from "@/lib/habits";
 
 let signedIn = true;
@@ -102,11 +104,33 @@ describe("leitura dos valores", () => {
     expect(stepHabit("sleep", 7, 0.5)).toBe(7.5);
   });
 
-  it("progresso da água entre 0 e 1", () => {
-    expect(waterProgress(null, 3)).toBe(0);
-    expect(waterProgress(1.5, 3)).toBe(0.5);
-    expect(waterProgress(4, 3)).toBe(1);
-    expect(waterProgress(1, 0)).toBe(0);
+  it("progresso face à meta entre 0 e 1", () => {
+    expect(goalProgress(null, 3)).toBe(0);
+    expect(goalProgress(1.5, 3)).toBe(0.5);
+    expect(goalProgress(4, 3)).toBe(1);
+    expect(goalProgress(1, 0)).toBe(0);
+    expect(goalProgress(30, 50)).toBe(0.6);
+  });
+
+  it("flexões: só números inteiros, entre 0 e 2000", () => {
+    expect(parseHabitValue("pushups", "35")).toEqual({ ok: true, value: 35 });
+    expect(parseHabitValue("pushups", "")).toEqual({ ok: true, value: null });
+    expect(parseHabitValue("pushups", "12,5").ok).toBe(false);
+    expect(parseHabitValue("pushups", "-5").ok).toBe(false);
+    expect(parseHabitValue("pushups", "2001").ok).toBe(false);
+    expect(checkHabitValue("pushups", 50)).toEqual({ ok: true, value: 50 });
+    expect(checkHabitValue("pushups", 10.5).ok).toBe(false);
+    expect(stepHabit("pushups", null, 5)).toBe(5);
+    expect(stepHabit("pushups", 45, 10)).toBe(55);
+    expect(stepHabit("pushups", 3, -5)).toBe(0);
+  });
+
+  it("meta de flexões: inteiro entre 1 e 1000", () => {
+    expect(parsePushupsGoal("50")).toEqual({ ok: true, value: 50 });
+    expect(parsePushupsGoal("0").ok).toBe(false);
+    expect(parsePushupsGoal("50,5").ok).toBe(false);
+    expect(parsePushupsGoal("5000").ok).toBe(false);
+    expect(parsePushupsGoal("").ok).toBe(false);
   });
 
   it("formata à portuguesa sem zeros a mais", () => {
@@ -125,6 +149,39 @@ describe("gravar água e sono", () => {
     const rows = await db.select().from(schema.dailyHabits);
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({ date: "2026-12-31", waterL: 2.25, sleepH: 7.5 });
+  });
+
+  it("as flexões ficam na mesma linha do dia, sem tocar na água nem no sono", async () => {
+    await habitActions.saveHabit("water", "2026-12-31", 2);
+    await habitActions.saveHabit("sleep", "2026-12-31", 7);
+    expect(await habitActions.saveHabit("pushups", "2026-12-31", 20)).toEqual({ ok: true });
+    expect(await habitActions.saveHabit("pushups", "2026-12-31", 50)).toEqual({ ok: true });
+    const rows = await db.select().from(schema.dailyHabits);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ waterL: 2, sleepH: 7, pushups: 50 });
+
+    expect((await habitActions.saveHabit("pushups", "2026-12-31", 12.5)).ok).toBe(false);
+    expect((await habitActions.saveHabit("pushups", "2026-12-31", 99999)).ok).toBe(false);
+    expect((await habitActions.saveHabit("outro" as never, "2026-12-31", 1)).ok).toBe(false);
+    expect((await db.select().from(schema.dailyHabits))[0].pushups).toBe(50);
+  });
+
+  it("a meta de flexões começa em 50 e pode ser mudada sem mexer na de água", async () => {
+    expect(DEFAULT_PUSHUPS_GOAL).toBe(50);
+    expect((await habitsData.getHabitsToday()).pushupsGoal).toBe(50);
+
+    // sem linha de definições: nasce com a meta de água por omissão
+    expect(await habitActions.savePushupsGoal(60)).toEqual({ ok: true });
+    expect(await habitsData.getHabitsToday()).toMatchObject({ pushupsGoal: 60, waterGoalL: DEFAULT_WATER_GOAL_L });
+
+    await habitActions.saveWaterGoal(3);
+    await habitActions.savePushupsGoal(80);
+    expect(await habitsData.getHabitsToday()).toMatchObject({ pushupsGoal: 80, waterGoalL: 3 });
+    expect(await db.select().from(schema.habitSettings)).toHaveLength(1);
+
+    expect((await habitActions.savePushupsGoal(0)).ok).toBe(false);
+    expect((await habitActions.savePushupsGoal(12.5)).ok).toBe(false);
+    expect((await habitsData.getHabitsToday()).pushupsGoal).toBe(80);
   });
 
   it("null apaga só esse valor", async () => {
@@ -156,7 +213,9 @@ describe("gravar água e sono", () => {
       today: "2026-12-31",
       waterL: 1.25,
       sleepH: null,
+      pushups: null,
       waterGoalL: 3.5,
+      pushupsGoal: 50,
     });
 
     expect((await habitActions.saveWaterGoal(0.1)).ok).toBe(false);
@@ -168,6 +227,7 @@ describe("gravar água e sono", () => {
     signedIn = false;
     await expect(habitActions.saveHabit("water", "2026-12-31", 1)).rejects.toThrow();
     await expect(habitActions.saveWaterGoal(3)).rejects.toThrow();
+    await expect(habitActions.savePushupsGoal(60)).rejects.toThrow();
     expect(await db.select().from(schema.dailyHabits)).toHaveLength(0);
   });
 });
@@ -183,8 +243,8 @@ describe("apagar todas as medidas", () => {
       { date: "2026-12-30", weightKg: 65.2 },
       { date: "2026-12-31", weightKg: 65.1 },
     ]);
-    await db.insert(schema.dailyHabits).values({ date: "2026-12-31", waterL: 2, sleepH: 7 });
-    await db.insert(schema.habitSettings).values({ id: 1, waterGoalL: 3 });
+    await db.insert(schema.dailyHabits).values({ date: "2026-12-31", waterL: 2, sleepH: 7, pushups: 40 });
+    await db.insert(schema.habitSettings).values({ id: 1, waterGoalL: 3, pushupsGoal: 60 });
     await db.insert(schema.nutritionGoals).values({
       effectiveFrom: "2026-11-08",
       calories: 2200,
@@ -218,6 +278,7 @@ describe("apagar todas as medidas", () => {
     expect(res.snapshot.tables.measurements).toHaveLength(2);
     expect(res.snapshot.tables.daily_weights).toHaveLength(3);
     expect(res.snapshot.tables.daily_habits).toHaveLength(1);
+    expect(res.snapshot.tables.daily_habits[0]).toMatchObject({ waterL: 2, sleepH: 7, pushups: 40 });
     expect(res.snapshot.tables.measurements[0]).toMatchObject({ date: "2026-12-29", waistCm: 84 });
 
     expect(await habitsData.getTrackingCounts()).toEqual({ measurements: 0, dailyWeights: 0, habitDays: 0 });
@@ -229,6 +290,7 @@ describe("apagar todas as medidas", () => {
     expect(await db.select().from(schema.nutritionGoals)).toHaveLength(1);
     const [settings] = await db.select().from(schema.habitSettings);
     expect(settings.waterGoalL).toBe(3);
+    expect(settings.pushupsGoal).toBe(60);
   });
 
   it("a exportação é só leitura", async () => {

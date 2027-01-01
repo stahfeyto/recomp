@@ -60,12 +60,13 @@ export function Evolution({ data }: { data: EvolutionData }) {
 
     // Água e sono (um valor por dia; null se a base ainda não tiver essas tabelas).
     const habitDays = data.habits?.days ?? [];
-    const habitPts = (key: "waterL" | "sleepH"): Point[] =>
+    const habitPts = (key: "waterL" | "sleepH" | "pushups"): Point[] =>
       habitDays.flatMap((r) => (typeof r[key] === "number" ? [{ date: r.date, value: r[key] }] : []));
     const waterPts = habitPts("waterL");
     const sleepPts = habitPts("sleepH");
+    const pushupPts = habitPts("pushups");
 
-    const allDates = [...waistPts, ...weightPts, ...armPts, ...waterPts, ...sleepPts]
+    const allDates = [...waistPts, ...weightPts, ...armPts, ...waterPts, ...sleepPts, ...pushupPts]
       .map((p) => p.date)
       .filter(inRange)
       .sort();
@@ -147,6 +148,7 @@ export function Evolution({ data }: { data: EvolutionData }) {
       start,
       water: habit(waterPts),
       sleep: habit(sleepPts),
+      pushups: habit(pushupPts),
       hasAny: allDates.length > 0,
     };
   }, [data, days]);
@@ -338,6 +340,44 @@ export function Evolution({ data }: { data: EvolutionData }) {
             )}
           </section>
         </div>
+      )}
+
+      {/* Flexões */}
+      {data.habits && (
+        <section className="evo-section">
+          <header className="section-head section-head--row">
+            <h2>Flexões</h2>
+            <Legend
+              items={[
+                { label: "Meta cumprida", color: CHART.second, shape: "dot" },
+                { label: "Média 7 dias", color: "var(--ink)" },
+                { label: `Meta ${formatHabit(data.habits.pushupsGoal)}`, color: CHART.threshold, shape: "dash" },
+              ]}
+            />
+          </header>
+          {view.pushups.days > 0 ? (
+            <>
+              <p className="evo-stat">
+                <span className="figure evo-stat__value">
+                  {formatHabit(Math.round(view.pushups.mean!))}
+                  <span className="figure__unit">/ dia</span>
+                </span>
+                <span className="chip num">
+                  {view.pushups.days} {view.pushups.days === 1 ? "dia" : "dias"}
+                </span>
+              </p>
+              <HabitChart
+                rows={view.pushups.rows}
+                unit=""
+                target={data.habits.pushupsGoal}
+                dayLabel="Flexões"
+                label="Flexões feitas por dia, com a média de 7 dias e a meta."
+              />
+            </>
+          ) : (
+            <EmptyChart />
+          )}
+        </section>
       )}
 
       {/* Proporção */}

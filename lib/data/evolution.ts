@@ -2,11 +2,11 @@ import "server-only";
 import { asc } from "drizzle-orm";
 import { getDb, schema } from "@/db";
 import { todayISO } from "@/lib/dates";
-import { DEFAULT_WATER_GOAL_L } from "@/lib/habits";
+import { DEFAULT_PUSHUPS_GOAL, DEFAULT_WATER_GOAL_L } from "@/lib/habits";
 import { requireSession } from "@/lib/session";
 
 /**
- * Água e sono por dia e a meta de água. Se as tabelas ainda não existirem nesta
+ * Água, sono e flexões por dia e as metas. Se as tabelas ainda não existirem nesta
  * base (migração por aplicar), devolve `null`: a página fica sem esses gráficos.
  */
 async function readHabitHistory() {
@@ -14,12 +14,24 @@ async function readHabitHistory() {
     const db = await getDb();
     const [days, [settings]] = await Promise.all([
       db
-        .select({ date: schema.dailyHabits.date, waterL: schema.dailyHabits.waterL, sleepH: schema.dailyHabits.sleepH })
+        .select({
+          date: schema.dailyHabits.date,
+          waterL: schema.dailyHabits.waterL,
+          sleepH: schema.dailyHabits.sleepH,
+          pushups: schema.dailyHabits.pushups,
+        })
         .from(schema.dailyHabits)
         .orderBy(asc(schema.dailyHabits.date)),
-      db.select({ waterGoalL: schema.habitSettings.waterGoalL }).from(schema.habitSettings).limit(1),
+      db
+        .select({ waterGoalL: schema.habitSettings.waterGoalL, pushupsGoal: schema.habitSettings.pushupsGoal })
+        .from(schema.habitSettings)
+        .limit(1),
     ]);
-    return { days, waterGoalL: settings?.waterGoalL ?? DEFAULT_WATER_GOAL_L };
+    return {
+      days,
+      waterGoalL: settings?.waterGoalL ?? DEFAULT_WATER_GOAL_L,
+      pushupsGoal: settings?.pushupsGoal ?? DEFAULT_PUSHUPS_GOAL,
+    };
   } catch (err) {
     console.warn("[daily_habits] indisponível:", err instanceof Error ? err.message : err);
     return null;

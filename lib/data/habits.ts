@@ -2,7 +2,7 @@ import "server-only";
 import { count, eq } from "drizzle-orm";
 import { getDb, schema } from "@/db";
 import { todayISO } from "@/lib/dates";
-import { DEFAULT_WATER_GOAL_L } from "@/lib/habits";
+import { DEFAULT_PUSHUPS_GOAL, DEFAULT_WATER_GOAL_L } from "@/lib/habits";
 import { requireSession } from "@/lib/session";
 
 export type HabitsToday = {
@@ -11,12 +11,15 @@ export type HabitsToday = {
   today: string;
   waterL: number | null;
   sleepH: number | null;
+  pushups: number | null;
   waterGoalL: number;
+  pushupsGoal: number;
 };
 
 /**
- * Água e sono de hoje e a meta de água. Se as tabelas ainda não existirem nesta
- * base, devolve `available: false` em vez de partir a página.
+ * Água, sono e flexões de hoje e as metas. Se as tabelas (ou as colunas mais
+ * recentes) ainda não existirem nesta base, devolve `available: false` em vez de
+ * partir a página.
  */
 export async function readHabitsToday(today: string): Promise<HabitsToday> {
   try {
@@ -30,11 +33,21 @@ export async function readHabitsToday(today: string): Promise<HabitsToday> {
       today,
       waterL: row?.waterL ?? null,
       sleepH: row?.sleepH ?? null,
+      pushups: row?.pushups ?? null,
       waterGoalL: settings?.waterGoalL ?? DEFAULT_WATER_GOAL_L,
+      pushupsGoal: settings?.pushupsGoal ?? DEFAULT_PUSHUPS_GOAL,
     };
   } catch (err) {
     console.warn("[daily_habits] indisponível:", err instanceof Error ? err.message : err);
-    return { available: false, today, waterL: null, sleepH: null, waterGoalL: DEFAULT_WATER_GOAL_L };
+    return {
+      available: false,
+      today,
+      waterL: null,
+      sleepH: null,
+      pushups: null,
+      waterGoalL: DEFAULT_WATER_GOAL_L,
+      pushupsGoal: DEFAULT_PUSHUPS_GOAL,
+    };
   }
 }
 
