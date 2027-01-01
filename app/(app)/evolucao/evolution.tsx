@@ -1,10 +1,12 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { DailyAverageRow } from "@/components/charts/daily-average-chart";
 import { DailyAverageChart, HabitChart, MeasureChart, RatioChart, WaistArmChart } from "@/components/charts/lazy";
 import type { MeasurePoint } from "@/components/charts/measure-chart";
 import type { RatioRow } from "@/components/charts/ratio-chart";
+import { ButtonLink } from "@/components/ui/button";
 import { CHART } from "@/components/charts/theme";
 import type { GoalMark, WaistArmRow } from "@/components/charts/waist-arm-chart";
 import { SHOULDER_WAIST_IDEAL, isoToTime, periodStart } from "@/lib/calculations";
@@ -154,6 +156,19 @@ export function Evolution({ data }: { data: EvolutionData }) {
   }, [data, days]);
 
   const lastWA = view.waistArm.at(-1);
+
+  // Sem nenhum registo (app acabada de começar ou reiniciada): um só convite, em vez de
+  // uma página de gráficos vazios.
+  if (data.measurements.length === 0 && data.weights.length === 0 && (data.habits?.days.length ?? 0) === 0) {
+    return (
+      <div className="card evo-start">
+        <p className="evo-start__text">Os gráficos aparecem aqui assim que houver registos.</p>
+        <ButtonLink href="/registar" variant="action">
+          Registar hoje <ArrowRight />
+        </ButtonLink>
+      </div>
+    );
+  }
 
   return (
     <div className="evo">
@@ -393,6 +408,7 @@ export function Evolution({ data }: { data: EvolutionData }) {
       </section>
 
       {/* Medidas semanais */}
+      {view.perMeasure.length > 0 && (
       <section aria-labelledby="medidas-h" className="evo-group">
         <header className="section-head">
           <h2 id="medidas-h">Medidas semanais</h2>
@@ -419,6 +435,7 @@ export function Evolution({ data }: { data: EvolutionData }) {
           })}
         </div>
       </section>
+      )}
 
       <Comparator measurements={data.measurements} weights={data.weights} heightCm={data.heightCm} today={data.today} />
     </div>

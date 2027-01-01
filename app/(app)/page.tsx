@@ -130,6 +130,11 @@ function Hero({ d }: { d: DashboardData }) {
           {w && <span className="figure__unit">cm</span>}
         </p>
         {w && <Deltas s={w} k="waistCm" unit="cm" />}
+        {!w && (
+          <ButtonLink href="/registar" className="waist__cta">
+            Registar hoje <ArrowRight />
+          </ButtonLink>
+        )}
         <HeroLine average={d.waistSpark} daily={d.waistDaily} unit="cm" label="Cintura nas últimas 8 semanas: média de 7 dias e medições diárias" />
       </section>
 
@@ -362,6 +367,8 @@ function WeeklyStat({
 }
 
 function Weekly({ d }: { d: DashboardData }) {
+  // Sem nenhuma medida semanal ainda: a secção não aparece (três ladrilhos vazios não dizem nada).
+  if (!d.arm && !d.chest && !d.shoulders) return null;
   return (
     <section aria-labelledby="weekly-title">
       <header className="section-head">
@@ -468,6 +475,7 @@ function Goals({ d }: { d: DashboardData }) {
 /* ------------------------------------------------------------ proporções */
 
 function Ratios({ d }: { d: DashboardData }) {
+  if (!d.shoulderWaist && !d.waistHeight) return null;
   return (
     <section aria-labelledby="ratios-title">
       <header className="section-head">

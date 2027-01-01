@@ -146,6 +146,16 @@
   font-size: 0.4em;
 }
 
+.evo-start {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.evo-start__text {
+  color: var(--on-surface-variant);
+}
+
 .evo-empty {
   display: grid;
   min-height: 140px;
@@ -275,6 +285,16 @@
   overflow-x: auto;
 }
 
+/* cinco colunas não cabem num telemóvel: a tabela mantém a largura e desliza */
+.evo-table table {
+  min-width: 460px;
+}
+
+.evo-table th,
+.evo-table td {
+  white-space: nowrap;
+}
+
 .evo-table summary {
   display: inline-flex;
   align-items: center;
@@ -341,6 +361,59 @@ select.input {
   background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
   background-size: 5px 5px;
   background-repeat: no-repeat;
+}
+
+/* Telemóvel: a tabela "Antes / Agora" passa a blocos — o nome da medida numa
+   linha e, por baixo, antes, agora e a diferença lado a lado (em quatro colunas
+   de tabela os valores partiam a meio). */
+@media (max-width: 639px) {
+  .comparator,
+  .comparator tbody {
+    display: block;
+  }
+  .comparator thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .comparator tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: 6px 12px;
+    padding: 12px 2px;
+    border-bottom: 1px solid var(--line);
+  }
+  .comparator tbody th,
+  .comparator td {
+    padding: 0;
+    border: 0;
+  }
+  .comparator tbody th {
+    grid-column: 1 / -1;
+    font-weight: 600;
+  }
+  .comparator td::before {
+    display: block;
+    margin-bottom: 1px;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .comparator td:nth-of-type(1)::before {
+    content: "Antes";
+  }
+  .comparator td:nth-of-type(2)::before {
+    content: "Agora";
+  }
+  .comparator td:nth-of-type(3)::before {
+    content: "Diferença";
+  }
+  .comparator td .num,
+  .comparator td .delta {
+    white-space: nowrap;
+  }
 }
 
 /* Telemóvel: filtro em 4 colunas iguais; nomes das metas escondidos dentro dos

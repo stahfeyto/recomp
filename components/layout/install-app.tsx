@@ -64,9 +64,15 @@ export function InstallApp() {
       return;
     }
     haptic(8);
-    await prompt.prompt();
-    const { outcome } = await prompt.userChoice;
-    if (outcome === "accepted") setPrompt(null);
+    try {
+      await prompt.prompt();
+      const { outcome } = await prompt.userChoice;
+      if (outcome === "accepted") setPrompt(null);
+    } catch {
+      // O browser recusou o pedido (já usado, ou sem gesto): ficam os passos à mão.
+      setPrompt(null);
+      setOpen(true);
+    }
   }
 
   return (

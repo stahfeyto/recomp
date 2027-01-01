@@ -15,7 +15,10 @@ import { deleteMeasurement, restoreMeasurement } from "./actions";
 import { DeltaBadge } from "@/components/ui/delta-badge";
 import { MeasurementForm } from "./measurement-form";
 
-/** Histórico dos registos semanais (mais recente primeiro), com editar e apagar. */
+/** Quantos registos aparecem de cada vez. */
+const PAGE = 14;
+
+/** Histórico dos registos (mais recente primeiro), com editar e apagar. */
 export function MeasurementHistory({
   rows,
   today,
@@ -25,6 +28,8 @@ export function MeasurementHistory({
 }) {
   const [editing, setEditing] = useState<MeasurementRow | null>(null);
   const [confirming, setConfirming] = useState<MeasurementRow | null>(null);
+  // Com medições diárias a lista cresce depressa: mostra os mais recentes e o resto a pedido.
+  const [shown, setShown] = useState(PAGE);
   const [pending, startTransition] = useTransition();
   const { toast } = useToast();
 
@@ -64,7 +69,7 @@ export function MeasurementHistory({
   return (
     <>
       <ol className="history">
-        {rows.map((row) => {
+        {rows.slice(0, shown).map((row) => {
           const previous = lastKnownValues(rows, { beforeDate: row.date });
           const shown = MEASURES.filter((m) => typeof row[m.key] === "number");
           return (
@@ -118,6 +123,12 @@ export function MeasurementHistory({
           );
         })}
       </ol>
+
+      {rows.length > shown && (
+        <Button variant="secondary" block className="history__more" onClick={() => setShown((n) => n + PAGE * 2)}>
+          Mostrar mais ({rows.length - shown})
+        </Button>
+      )}
 
       <Dialog
         open={editing !== null}

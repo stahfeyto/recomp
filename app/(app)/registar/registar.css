@@ -180,10 +180,11 @@
   border-radius: 22px;
   background: transparent;
   text-align: center;
-  padding-inline: 8px 40px;
+  /* cabe "101,5" num ecrã de 360 px sem cortar */
+  padding-inline: 4px 34px;
   font-family: var(--font-display);
   font-variation-settings: "ROND" 100;
-  font-size: clamp(2.75rem, 13vw, 3.75rem);
+  font-size: clamp(2.25rem, 11vw, 3.75rem);
   font-weight: 800;
   letter-spacing: -0.035em;
 }
@@ -202,6 +203,11 @@
 /* Valor pré-preenchido de outro dia: ainda não conta até ser confirmado */
 .stepper[data-pending] .input {
   color: rgb(var(--ink-rgb) / 0.35);
+}
+
+/* sem valores anteriores a dica fica vazia: não ocupa espaço */
+.stepper__hint:empty {
+  display: none;
 }
 
 .stepper__hint {
@@ -355,101 +361,12 @@
   }
 }
 
-/* --------------------------------------------- formulário completo em grupos */
-
-.full-form {
-  display: grid;
-  gap: 12px;
-}
-
-.full-form > .field {
-  padding: 16px;
-  border-radius: var(--r-lg);
-  background: var(--sc-low);
-}
-
-.full-form__section {
-  border-radius: var(--r-lg);
-  background: var(--sc-low);
-  overflow: hidden;
-}
-
-.full-form__section > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 60px;
-  padding: 0 16px 0 20px;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  cursor: pointer;
-  list-style: none;
-  transition: background var(--m-out) var(--ease);
-}
-
-.full-form__section > summary::-webkit-details-marker {
-  display: none;
-}
-
-.full-form__section > summary:active {
-  background: rgb(var(--ink-rgb) / 0.05);
-}
-
-/* a seta vive num círculo que roda ao abrir */
-.full-form__section > summary svg {
-  box-sizing: content-box;
-  width: 20px;
-  height: 20px;
-  padding: 6px;
-  border-radius: 50%;
-  background: rgb(var(--ink-rgb) / 0.06);
-  color: var(--on-surface-variant);
-  transition: transform 450ms var(--spring);
-}
-
-.full-form__section[open] > summary svg {
-  transform: rotate(180deg);
-}
-
-.full-form__section > summary:focus-visible {
-  outline-offset: -3px;
-  border-radius: var(--r-lg);
-}
-
-.full-form__fields {
-  display: grid;
-  gap: 16px;
-  padding: 4px 16px 20px;
-}
-
-.full-form__section[open] .full-form__fields {
-  animation: fields-in 450ms var(--spring-soft) both;
-}
-
-@keyframes fields-in {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-}
-
-@media (min-width: 640px) {
-  .full-form__fields {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .today-form__saved,
   .today-form__check,
   .stepper__flash,
-  .burst i,
-  .full-form__section[open] .full-form__fields {
+  .burst i {
     animation: none;
-  }
-  .full-form__section > summary svg {
-    transition: none;
   }
 }
 
@@ -509,8 +426,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 32px;
-  padding: 0 12px;
+  min-height: 40px;
+  padding: 0 14px;
   border-radius: var(--r-full);
   background: rgb(var(--ink-rgb) / 0.07);
   color: var(--on-surface);
@@ -580,7 +497,8 @@
 }
 
 .habit__chip {
-  min-height: 36px;
+  min-height: 44px;
+  min-width: 56px;
   padding: 0 14px;
   border-radius: var(--r-sm);
   background: var(--primary-container);

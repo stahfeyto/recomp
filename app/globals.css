@@ -277,6 +277,14 @@ input,
   outline-color: var(--primary-lighter);
 }
 
+/* Os campos desenham o seu próprio anel de foco por dentro: sem isto ficavam com
+   dois anéis (este vive fora das camadas, por isso ganhava ao "outline: none" dos
+   componentes). */
+.input:focus-visible,
+.palette__input:focus-visible {
+  outline: none;
+}
+
 ::selection {
   background: rgb(var(--primary-rgb) / 0.26);
 }
@@ -1182,17 +1190,16 @@ input,
 .palette__input {
   width: 100%;
   height: 52px;
-  padding: 0 14px 0 42px;
-  border-radius: var(--r-md);
-  border: 1px solid rgb(var(--ink-rgb) / 0.16);
-  background: var(--field-bg);
+  padding: 0 16px 0 44px;
+  border-radius: var(--r-full);
+  border: 0;
+  background: var(--sc-high);
   color: var(--ink);
   font-size: 1rem;
 }
 .palette__input:focus-visible {
   outline: none;
-  border-color: var(--primary-light);
-  box-shadow: 0 0 0 3px rgb(var(--primary-rgb) / 0.32);
+  box-shadow: inset 0 0 0 2px var(--primary);
 }
 .palette__list {
   display: grid;
@@ -1210,9 +1217,10 @@ input,
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 44px;
-  padding: 0 12px;
-  border-radius: var(--r-sm);
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: var(--r-md);
+  font-weight: 500;
   cursor: pointer;
 }
 .palette__option svg {
@@ -1221,11 +1229,11 @@ input,
   color: var(--ink-2);
 }
 .palette__option.is-active {
-  background: rgb(var(--primary-rgb) / 0.15);
-  box-shadow: inset 0 0 0 1px rgb(var(--primary-rgb) / 0.5);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
 }
 .palette__option.is-active svg {
-  color: var(--ink);
+  color: inherit;
 }
 .palette__empty {
   padding: 16px 12px;

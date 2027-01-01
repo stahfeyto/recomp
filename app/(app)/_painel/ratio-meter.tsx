@@ -30,6 +30,7 @@ export function RatioMeter({
   return (
     <div
       className={goodBelow ? "ratio-meter ratio-meter--zone" : "ratio-meter"}
+      data-mark={m > 68 ? "end" : m < 32 ? "start" : undefined}
       style={{ "--v": `${v}%`, "--m": `${m}%` } as CSSProperties}
       role="img"
       aria-label={`${fmt2(value)} numa escala de ${fmt2(min)} a ${fmt2(max)}; ${markLabel} ${fmt2(mark)}.`}

@@ -72,16 +72,28 @@
 }
 
 /* factos em ladrilhos claros dentro do cartão */
+/* telemóvel estreito: um por linha (em duas colunas os valores partiam a meio) */
 .assistant__facts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 480px) {
+  .assistant__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
   .assistant__facts {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+.assistant__facts .num,
+.assistant__facts .delta {
+  white-space: nowrap;
 }
 
 .assistant__facts > div {

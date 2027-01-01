@@ -224,6 +224,7 @@ function StepperField({
             className="input input--xl"
             inputMode="decimal"
             autoComplete="off"
+            placeholder="0,0"
             value={state.text}
             aria-invalid={error ? true : undefined}
             aria-describedby={hintId}
@@ -251,9 +252,7 @@ function StepperField({
           <>
             Último: <span className="num">{fmt1(last.value)} {unit}</span> · {formatDayMonth(last.date)}
           </>
-        ) : (
-          "—"
-        )}
+        ) : null}
         {week && (
           <span className="stepper__week">
             {" "}

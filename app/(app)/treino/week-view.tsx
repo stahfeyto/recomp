@@ -104,7 +104,7 @@ export function WeekView({ week, todayWeekday }: { week: TrainingDayRow[]; today
                   <ol className="day-card__list">
                     {d.exercises.map((e) => (
                       <li key={e.id}>
-                        <span className="min-w-0 truncate">{e.name}</span>
+                        <span className="day-card__name">{e.name}</span>
                         <span className="day-card__meta num">
                           {exerciseSummary(e)}
                           {e.toFailure && <Flame aria-label="até à falha" />}

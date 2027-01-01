@@ -114,6 +114,112 @@
   }
 }
 
+/* --------------------------------------------- formulário completo em grupos */
+/* Usado no Registar e no diálogo "Editar" do Histórico. */
+
+.full-form {
+  display: grid;
+  gap: 12px;
+}
+
+.full-form > .field {
+  padding: 16px;
+  border-radius: var(--r-lg);
+  background: var(--sc-low);
+}
+
+.full-form__section {
+  border-radius: var(--r-lg);
+  background: var(--sc-low);
+  overflow: hidden;
+}
+
+.full-form__section > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  padding: 0 16px 0 20px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  transition: background var(--m-out) var(--ease);
+}
+
+.full-form__section > summary::-webkit-details-marker {
+  display: none;
+}
+
+.full-form__section > summary:active {
+  background: rgb(var(--ink-rgb) / 0.05);
+}
+
+/* a seta vive num círculo que roda ao abrir */
+.full-form__section > summary svg {
+  box-sizing: content-box;
+  width: 20px;
+  height: 20px;
+  padding: 6px;
+  border-radius: 50%;
+  background: rgb(var(--ink-rgb) / 0.06);
+  color: var(--on-surface-variant);
+  transition: transform 450ms var(--spring);
+}
+
+.full-form__section[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+.full-form__section > summary:focus-visible {
+  outline-offset: -3px;
+  border-radius: var(--r-lg);
+}
+
+.full-form__fields {
+  display: grid;
+  gap: 16px;
+  padding: 4px 16px 20px;
+}
+
+.full-form__section[open] .full-form__fields {
+  animation: fields-in 450ms var(--spring-soft) both;
+}
+
+@keyframes fields-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (min-width: 640px) {
+  .full-form__fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .full-form__section[open] .full-form__fields {
+    animation: none;
+  }
+  .full-form__section > summary svg {
+    transition: none;
+  }
+}
+
+/* dentro do diálogo de edição o fundo já é tonal: os grupos ficam mais claros */
+.dialog .full-form > .field,
+.dialog .full-form__section {
+  background: var(--surface);
+}
+
+:root[data-theme="dark"] .dialog .full-form > .field,
+:root[data-theme="dark"] .dialog .full-form__section {
+  background: var(--sc);
+}
+
 /* ---------------------------------------------------------------- página */
 /* Telemóvel: registos e, por baixo, a pesagem diária. PC: a pesagem ao lado, fixa. */
 
@@ -158,6 +264,10 @@
   padding: 12px 12px 20px 20px;
   border-radius: var(--r-lg);
   background: var(--sc-low);
+}
+
+.history__more {
+  margin-top: 12px;
 }
 
 .history__empty {

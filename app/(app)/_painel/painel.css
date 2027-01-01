@@ -72,6 +72,15 @@
   font-size: clamp(5rem, 25vw, 8.5rem);
 }
 
+/* sem medidas ainda: o primeiro passo está no próprio cartão */
+.waist .waist__cta {
+  --btn-bg: #fff;
+  --btn-bg-hover: rgb(255 255 255 / 0.9);
+  --btn-fg: #0b2a6f;
+  justify-self: start;
+  margin-bottom: 4px;
+}
+
 .weight {
   display: grid;
   gap: 14px;
@@ -763,6 +772,7 @@ a.row__inner:focus-visible {
 .exercise-list__name {
   min-width: 0;
   font-weight: 600;
+  line-height: 1.3;
 }
 
 .exercise-list__reps {
@@ -770,6 +780,27 @@ a.row__inner:focus-visible {
   flex: none;
   font-size: 0.875rem;
   color: var(--on-surface-variant);
+}
+
+/* telemóvel: o nome a toda a largura e as séries por baixo (os nomes compridos
+   ficavam espremidos numa coluna estreita) */
+@media (max-width: 519px) {
+  .exercise-list li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 2px;
+    align-items: start;
+    padding-block: 10px;
+  }
+  .exercise-list__n {
+    grid-row: 1 / span 2;
+  }
+  .exercise-list__name,
+  .exercise-list__reps {
+    grid-column: 2;
+    margin-left: 0;
+  }
 }
 
 .card__foot {
@@ -1018,6 +1049,16 @@ a.row__inner:focus-visible {
   color: var(--on-surface);
   font-weight: 600;
   white-space: nowrap;
+}
+
+/* marca perto de uma ponta: o rótulo encosta para dentro, para não se sobrepor
+   ao mínimo ou ao máximo da escala */
+.ratio-meter[data-mark="end"] .ratio-meter__mark-label {
+  translate: calc(-100% + 3px) 0;
+}
+
+.ratio-meter[data-mark="start"] .ratio-meter__mark-label {
+  translate: -3px 0;
 }
 
 /* ------------------------------------------------- revelar ao fazer scroll */
