@@ -29,6 +29,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: "#ffffff",
   colorScheme: "light",
+  // A página ocupa o ecrã inteiro do telemóvel, incluindo a zona do relógio e a da
+  // barra de baixo (sem isto ficavam duas faixas brancas, bem visíveis na animação de
+  // abertura). O cabeçalho, a navegação e as folhas já deixam essa margem com
+  // env(safe-area-inset-*).
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

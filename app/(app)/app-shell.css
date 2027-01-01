@@ -132,13 +132,26 @@
   position: relative;
 }
 
-.account-menu__panel {
+/* Fundo opaco, sem vidro: o painel vive dentro da cápsula de ações, que já tem
+   vidro, e no iPhone um vidro dentro de outro não desfoca nada (ficava quase
+   transparente, com a página a ver-se por trás). */
+.account-menu__panel.glass--strong {
   position: absolute;
   right: -4px;
   top: calc(100% + 12px);
   min-width: 240px;
   padding: 8px;
   border-radius: var(--r-lg);
+  background: var(--surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow:
+    0 0 0 1px var(--outline-variant),
+    var(--lg-shadow);
+}
+
+:root[data-theme="dark"] .account-menu__panel.glass--strong {
+  background: var(--sc-high);
 }
 
 .account-menu__who {
