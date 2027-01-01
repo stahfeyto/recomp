@@ -14,7 +14,15 @@ function lanAddresses(): string[] {
     .map((i) => i!.address);
 }
 
+/**
+ * Identifica este build: o commit na Vercel, ou a hora do arranque fora dela.
+ * Fica escrito no código (cliente e servidor) e em /version.json, para a app
+ * instalada perceber quando há uma versão nova.
+ */
+const buildVersion = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? `local-${Date.now()}`;
+
 const nextConfig: NextConfig = {
+  env: { BUILD_VERSION: buildVersion },
   cacheComponents: true,
   partialPrefetching: true,
   // Só em desenvolvimento; em produção a lista fica vazia.

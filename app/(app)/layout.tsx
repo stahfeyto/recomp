@@ -9,6 +9,7 @@ import { LAUNCH_BOOT } from "@/components/layout/launch-boot";
 import { LoginReveal } from "@/components/layout/login-reveal";
 import { Providers } from "@/components/layout/providers";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { VersionWatch } from "@/components/layout/version-watch";
 import "./app-shell.css";
 
 /**
@@ -40,6 +41,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
       <AppNav />
       <CommandPalette />
       <LoginReveal />
+      <VersionWatch />
 
       <main id="conteudo" className="app-main" tabIndex={-1}>
         {children}
