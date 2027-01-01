@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useToast } from "@/components/ui/toast";
+import { isMidInteraction } from "@/lib/busy";
 
 /** A versão com que esta página foi construída (posta no código no build, ver next.config.ts). */
 const CURRENT = process.env.BUILD_VERSION ?? "";
@@ -10,13 +11,6 @@ const MIN_GAP = 60_000;
 /** Com a app aberta e parada, verifica de vez em quando (ms). */
 const EVERY = 15 * 60_000;
 const RELOADED_KEY = "recomp:reloaded-for";
-
-/** Há alguma coisa a meio que um recarregar estragava? (diálogo aberto ou texto a ser escrito) */
-function busy(): boolean {
-  if (document.querySelector("dialog[open], .lmodal")) return true;
-  const el = document.activeElement;
-  return el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement;
-}
 
 /**
  * A app instalada no telemóvel fica aberta dias seguidos e não dava pelas versões
@@ -65,7 +59,7 @@ export function VersionWatch() {
         window.location.reload();
       };
 
-      if (!busy()) {
+      if (!isMidInteraction()) {
         reload();
       } else if (!warned) {
         warned = true;

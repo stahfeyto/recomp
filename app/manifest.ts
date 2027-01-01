@@ -11,7 +11,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#ffffff",
+    // O ecrã que o Android mostra enquanto a app arranca: o mesmo azul da animação de abertura.
+    background_color: "#3c75f4",
     theme_color: "#ffffff",
     icons: [
       { src: "/icon-192.png?v=2", sizes: "192x192", type: "image/png", purpose: "any" },
